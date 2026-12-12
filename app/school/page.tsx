@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation"
+
+import { permanentRedirect } from "next/navigation"
 
 export default function SchoolRedirectPage() {
-  redirect("/headspa-franchise")
+  permanentRedirect("/naishoku")
 }
