@@ -1,6 +1,4 @@
-
 import type { Metadata } from "next"
-import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { MetricsBar } from "@/components/metrics-bar"
@@ -49,28 +47,32 @@ const contactHref = "/company#contact"
 
 const services = [
   {
+    id: "ec-fulfillment",
     english: "EC FULFILLMENT",
     title: "EC物流・発送代行",
     text: "注文に応じたピッキング・梱包・送り状作成・発送。日々のEC出荷をお任せいただけます。",
-    image: "/images/seo-section-365-fulfillment.webp",
+    image: "/images/gami-ec-shipping.webp",
   },
   {
+    id: "gift",
     english: "GIFT FULFILLMENT",
     title: "ギフト梱包・発送",
     text: "季節ギフト・記念品・ノベルティの詰め合わせ、包装、カード封入、個別発送。",
-    image: null,
+    image: "/images/gami-gift-packing.webp",
   },
   {
+    id: "spot",
     english: "BULK SHIPPING",
     title: "スポット・大量発送",
     text: "キャンペーン商品・トレーディングカード・グッズなどの一斉発送。大量案件もご相談ください。",
-    image: "/images/seo-section-japan-fulfillment.webp",
+    image: "/images/gami-bulk-shipping.webp",
   },
   {
+    id: "kitting",
     english: "VALUE-ADDED SERVICES",
     title: "検品・セット組み",
     text: "袋詰め・シール貼り・特典封入・セット組みなど、発送前の作業にも対応します。",
-    image: "/images/seo-case-inspection.webp",
+    image: "/images/gami-kitting.webp",
   },
 ]
 
@@ -166,7 +168,7 @@ export default function LogisticsPage() {
               <h1 className="mt-5 text-[clamp(1.9rem,6vw,3.5rem)] font-black leading-[1.4] tracking-tight">
                 <span className="block">発送代行・EC物流。</span>
                 <span className="block text-amber-400">
-                  早く、柔軟に。
+                  早く返す。早く動く。
                 </span>
               </h1>
 
@@ -180,12 +182,12 @@ export default function LogisticsPage() {
                 全国どこからでもご相談ください。
               </p>
 
-              <Link
+              <a
                 href={contactHref}
                 className={`${button} mt-7 w-full sm:w-auto`}
               >
                 ご相談・お見積り →
-              </Link>
+              </a>
 
             </div>
 
@@ -230,44 +232,24 @@ export default function LogisticsPage() {
               {services.map((item) => (
                 <article
                   key={item.title}
-                  className="min-w-0 overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]"
+                  id={item.id}
+                  className="scroll-mt-24 min-w-0 overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]"
                 >
 
-                  {item.image ? (
-                    <figure>
-                      <img
-                        src={item.image}
-                        alt={`${item.title}のイメージ`}
-                        width={1536}
-                        height={1024}
-                        loading="lazy"
-                        decoding="async"
-                        className="aspect-[16/9] w-full object-cover"
-                      />
-                      <figcaption className="px-5 pt-2 text-[10px] text-zinc-500">
-                        サービスイメージ
-                      </figcaption>
-                    </figure>
-                  ) : (
-                    <div className="flex aspect-[16/9] items-center justify-center bg-zinc-950">
-
-                      <svg
-                        viewBox="0 0 80 80"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-24 w-24 text-amber-400"
-                        aria-hidden="true"
-                      >
-                        <rect x="12" y="31" width="56" height="13" rx="2" />
-                        <path d="M17 44v25h46V44M40 31v38" />
-                        <path d="M40 31C13 31 13 7 26 11c9 3 14 20 14 20ZM40 31C67 31 67 7 54 11c-9 3-14 20-14 20Z" />
-                      </svg>
-
-                    </div>
-                  )}
+                  <figure>
+                    <img
+                      src={item.image}
+                      alt={`${item.title}のイメージ`}
+                      width={1279}
+                      height={720}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                    <figcaption className="px-5 pt-2 text-[10px] text-zinc-500">
+                      サービスイメージ（生成画像）
+                    </figcaption>
+                  </figure>
 
                   <div className="p-5 sm:p-6">
 
@@ -291,16 +273,16 @@ export default function LogisticsPage() {
             </div>
 
             <p className="mt-6 text-sm leading-7 text-zinc-600">
-              商品写真撮影・在庫管理・返品対応なども、
-              必要な工程に合わせてご相談いただけます。
+              在庫管理・返品対応なども、必要な工程に合わせてご相談いただけます。
+              商品写真撮影などの付帯業務もご相談可能です。
             </p>
 
-            <Link
+            <a
               href="/naishoku"
               className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4"
             >
               内職・検品・流通加工の詳細 →
-            </Link>
+            </a>
 
           </div>
         </section>
@@ -342,7 +324,7 @@ export default function LogisticsPage() {
               配送先や契約条件に合わせてご案内します。
             </p>
 
-            <h3 className="mt-8 text-lg font-bold">
+            <h3 id="products" className="scroll-mt-24 mt-8 text-lg font-bold">
               主な取扱商品
             </h3>
 
@@ -363,7 +345,7 @@ export default function LogisticsPage() {
         </section>
 
         {/* OSAKA ADVANTAGE */}
-        <section className="bg-white py-12 sm:py-16">
+        <section id="operations-365" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className={`${container} grid gap-7 lg:grid-cols-2 lg:items-center`}>
 
             <div>
@@ -417,7 +399,7 @@ export default function LogisticsPage() {
         </section>
 
         {/* CASE STUDY */}
-        <section className="py-12 sm:py-16">
+        <section id="case-studies" className="scroll-mt-24 py-12 sm:py-16">
           <div className={container}>
 
             <p className={label}>CASE STUDY</p>
@@ -466,12 +448,12 @@ export default function LogisticsPage() {
               ※配送日数・対応条件は各事例における内容です。
             </p>
 
-            <Link
+            <a
               href="/#case-studies"
               className="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4"
             >
               その他の導入事例 →
-            </Link>
+            </a>
 
           </div>
         </section>
@@ -521,7 +503,7 @@ export default function LogisticsPage() {
         </section>
 
         {/* CONTACT */}
-        <section className="bg-zinc-950 py-12 text-white sm:py-16">
+        <section id="contact" className="scroll-mt-24 bg-zinc-950 py-12 text-white sm:py-16">
           <div className={`${container} text-center`}>
 
             <p className="text-xs font-bold tracking-[0.18em] text-amber-400">
@@ -546,12 +528,12 @@ export default function LogisticsPage() {
               そちらをもとに比較・ご提案することも可能です。
             </p>
 
-            <Link
+            <a
               href={contactHref}
               className={`${button} mt-7 w-full sm:w-auto`}
             >
               無料お見積り・物流のご相談 →
-            </Link>
+            </a>
 
           </div>
         </section>
