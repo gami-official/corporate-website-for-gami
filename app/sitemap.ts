@@ -52,6 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
 
+    // 段ボール・梱包資材
+    {
+      url: `${baseUrl}/danbo`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+
     // 会社概要・物流お問い合わせ
     {
       url: `${baseUrl}/company`,
