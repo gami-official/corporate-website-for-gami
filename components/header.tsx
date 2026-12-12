@@ -1,7 +1,6 @@
 
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, X, ArrowUpRight } from "lucide-react"
@@ -73,6 +72,7 @@ export function Header() {
 
   function isActive(href: string) {
     if (href.includes("#")) return false
+
     if (href === "/" || href === "/international") {
       return pathname === href
     }
@@ -86,11 +86,15 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6">
 
         {/* LOGO */}
-        <Link
+        <a
           href={isInternational ? "/international" : "/"}
           onClick={closeMenu}
           className="flex min-w-0 items-center gap-2 sm:gap-3"
-          aria-label={isInternational ? "GAMI Home" : "株式会社GAMI トップページ"}
+          aria-label={
+            isInternational
+              ? "GAMI Home"
+              : "株式会社GAMI トップページ"
+          }
         >
           {!logoError && (
             <img
@@ -114,18 +118,22 @@ export function Header() {
                 : "〜上へ。前へ。〜"}
             </span>
           </div>
-        </Link>
+        </a>
 
         {/* DESKTOP NAVIGATION */}
         <nav
-          aria-label={isInternational ? "Main navigation" : "メインナビゲーション"}
+          aria-label={
+            isInternational
+              ? "Main navigation"
+              : "メインナビゲーション"
+          }
           className="hidden items-center gap-5 xl:flex"
         >
           {navLinks.map((link) => {
             const active = isActive(link.href)
 
             return (
-              <Link
+              <a
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
@@ -136,43 +144,45 @@ export function Header() {
                 }`}
               >
                 {link.label}
-              </Link>
+              </a>
             )
           })}
 
-          <Link
+          <a
             href={languageHref}
             className="inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-full border border-black/15 px-4 py-2 text-[11px] font-bold text-zinc-700 transition hover:border-amber-500 hover:bg-amber-50"
           >
             {isInternational ? "日本語" : "ENGLISH"}
-          </Link>
+          </a>
 
-          <Link
+          <a
             href={contactHref}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-amber-500 px-5 py-3 text-xs font-bold text-zinc-950 transition hover:bg-amber-400"
           >
             {contactLabel}
+
             <ArrowUpRight
               aria-hidden="true"
               className="h-4 w-4 shrink-0"
             />
-          </Link>
+          </a>
         </nav>
 
         {/* MOBILE HEADER */}
         <div className="flex shrink-0 items-center gap-2 xl:hidden">
 
-          <Link
+          <a
             href={contactHref}
             onClick={closeMenu}
             className="inline-flex min-h-[44px] items-center justify-center gap-1 whitespace-nowrap rounded-full bg-amber-500 px-3 py-2 text-[11px] font-bold text-zinc-950 transition hover:bg-amber-400 sm:px-5 sm:text-sm"
           >
             {isInternational ? "CONTACT" : "お見積り"}
+
             <ArrowUpRight
               aria-hidden="true"
               className="h-3.5 w-3.5 shrink-0"
             />
-          </Link>
+          </a>
 
           <button
             id="mobile-menu-button"
@@ -182,15 +192,25 @@ export function Header() {
             aria-controls={isOpen ? "mobile-navigation" : undefined}
             aria-label={
               isInternational
-                ? isOpen ? "Close menu" : "Open menu"
-                : isOpen ? "メニューを閉じる" : "メニューを開く"
+                ? isOpen
+                  ? "Close menu"
+                  : "Open menu"
+                : isOpen
+                  ? "メニューを閉じる"
+                  : "メニューを開く"
             }
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-zinc-950 transition hover:bg-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-600"
           >
             {isOpen ? (
-              <X aria-hidden="true" className="h-5 w-5" />
+              <X
+                aria-hidden="true"
+                className="h-5 w-5"
+              />
             ) : (
-              <Menu aria-hidden="true" className="h-5 w-5" />
+              <Menu
+                aria-hidden="true"
+                className="h-5 w-5"
+              />
             )}
           </button>
 
@@ -202,18 +222,26 @@ export function Header() {
       {isOpen && (
         <nav
           id="mobile-navigation"
-          aria-label={isInternational ? "Mobile navigation" : "モバイルナビゲーション"}
-          className="max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-white px-4 py-4 shadow-xl xl:hidden"
+          aria-label={
+            isInternational
+              ? "Mobile navigation"
+              : "モバイルナビゲーション"
+          }
+          className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-white px-4 py-4 shadow-xl xl:hidden"
         >
           <div className="mx-auto max-w-2xl">
 
             <ul className="divide-y divide-black/10">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <a
                     href={link.href}
                     onClick={closeMenu}
-                    aria-current={isActive(link.href) ? "page" : undefined}
+                    aria-current={
+                      isActive(link.href)
+                        ? "page"
+                        : undefined
+                    }
                     className={`flex min-h-[52px] items-center justify-between gap-3 px-3 py-4 text-sm font-bold transition hover:bg-amber-50 ${
                       isActive(link.href)
                         ? "text-amber-800"
@@ -228,22 +256,23 @@ export function Header() {
                     >
                       →
                     </span>
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
 
-            <Link
+            <a
               href={languageHref}
               onClick={closeMenu}
               className="mt-4 flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-black/15 px-5 py-3 text-xs font-bold tracking-wide text-zinc-700 hover:border-amber-500"
             >
               {isInternational ? "日本語サイト" : "ENGLISH"}
+
               <ArrowUpRight
                 aria-hidden="true"
                 className="h-4 w-4"
               />
-            </Link>
+            </a>
 
           </div>
         </nav>
