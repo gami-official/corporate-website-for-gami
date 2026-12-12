@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 import { MetricsBar } from "@/components/metrics-bar"
 
 const pageTitle = "大阪の発送代行・EC物流・内職・検品｜株式会社GAMI"
-const pageDescription = "発送代行・EC物流、内職・検品・ギフト梱包・商品撮影。大阪府守口市の自社倉庫から全国へ。365日発送対応、海外企業の国内物流もご相談ください。"
+const pageDescription = "発送代行・EC物流、内職・検品・ギフト梱包。大阪府守口市の自社倉庫から全国へ。365日発送対応、海外企業の国内物流もご相談ください。"
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -140,12 +140,11 @@ export default function HomePage() {
           <div className={container}>
             <p className={label}>OUR SERVICES</p>
             <h2 className={heading}>GAMIの物流サービス</h2>
-            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+            <div className="mt-7 grid gap-5 md:grid-cols-3">
               {[
                 { id: "fulfillment", number: "02", title: "発送代行・EC物流", image: "seo-section-365-fulfillment.webp", text: "日々のEC出荷から小型商品の大量発送まで。ピッキング・梱包・送り状作成をお任せください。", detail: "ネコポス・ゆうパケット・60〜100サイズを中心に対応。", href: "/logistics" },
                 { id: "inspection", number: "04", title: "内職・検品・流通加工", image: "seo-case-inspection.webp", text: "検品・袋詰め・封入・シール貼り・タグ付け。保管や発送を伴わない作業だけのご依頼も歓迎します。", detail: "スポット・短期・継続案件に対応。", href: "/naishoku" },
                 { id: "gifts", number: "09", title: "ギフト発送・セット組み", image: "seo-section-logistics-team.webp", text: "季節ギフト・記念品・ノベルティ・限定商品などの詰め合わせ、包装、個別発送。", detail: "仕様・資材・納期に合わせてご提案。", href: "/logistics" },
-                { id: "photography", number: "10", title: "商品写真撮影", image: null, text: "ECサイトや商品紹介用の写真撮影。入荷した商品の検品・撮影・発送をまとめてご相談いただけます。", detail: "撮影仕様・納品形式は個別相談。", href: "/company#contact" },
               ].map(item => (
                 <article id={item.id} key={item.id} className="scroll-mt-24 overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]">
                   <span id={`service-${item.number}`} className="block scroll-mt-24" />
@@ -155,7 +154,7 @@ export default function HomePage() {
                     <h3 className="text-xl font-bold leading-relaxed [word-break:auto-phrase]">{item.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-zinc-700">{item.text}</p>
                     <p className="mt-2 text-xs leading-6 text-zinc-500">{item.detail}</p>
-                    <Link href={item.href} className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800">{item.id === "photography" ? "撮影について相談する" : "詳しく見る"} →</Link>
+                    <Link href={item.href} className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800">詳しく見る →</Link>
                   </div>
                 </article>
               ))}
