@@ -1,7 +1,7 @@
 
 "use client"
 
-import { useEffect, useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import type { FormEvent } from "react"
 
 declare global {
@@ -14,16 +14,12 @@ type Language = "ja" | "en"
 type ContactFormProps = { language?: Language }
 
 const inquiryTypes = [
-  {
-    value: "販路拡大・ビジネスマッチングの相談",
-    ja: "販路拡大・ビジネスマッチングの相談",
-    en: "Sales channel expansion / business matching",
-  },
-  {
-    value: "協業・パートナーシップの相談",
-    ja: "協業・パートナーシップの相談",
-    en: "Business collaboration / partnership",
-  },
+  { value: "ギフト梱包・発送の相談", ja: "ギフト梱包・発送の相談", en: "Gift packing and fulfillment" },
+  { value: "商品写真撮影の相談", ja: "商品写真撮影の相談", en: "Product photography" },
+  { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "国際物流・輸出入・日本国内物流拠点の相談", en: "International logistics / import, export and Japan inventory base" },
+  { value: "物流会社からの作業外注の相談", ja: "物流会社からの作業外注の相談", en: "Outsourcing for logistics providers" },
+  { value: "物流費・作業費の比較見積り", ja: "物流費・作業費の比較見積り", en: "Logistics cost comparison" },
+
   {
     value: "物流・発送代行の相談",
     ja: "物流・発送代行の相談",
@@ -195,6 +191,13 @@ const beautyFields = [
   }
 ]
 
+const generalFields = [
+  { name: "product", ja: "商品・商材", en: "Product type", placeholderJa: "例：雑貨・カード", placeholderEn: "e.g. merchandise or cards" },
+  { name: "dimensions", ja: "商品サイズ・重量", en: "Product dimensions and weight", placeholderJa: "例：10×15cm、100g", placeholderEn: "e.g. 10 × 15 cm, 100 g" },
+  { name: "quantity", ja: "作業数量・発送件数", en: "Quantity / shipment volume", placeholderJa: "例：月500件／一括5万個", placeholderEn: "e.g. 500 orders/month or 50,000 units" },
+  { name: "schedule", ja: "希望納期・開始時期", en: "Target deadline or start date", placeholderJa: "例：来月／未定", placeholderEn: "e.g. next month / undecided" },
+]
+
 const priceFields = [
   {
     "name": "current_price",
@@ -222,83 +225,64 @@ const priceFields = [
 const inputClass =
   "w-full min-w-0 rounded-xl border border-black/15 bg-white px-4 py-3 text-base text-black outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
 
-const logiUrl =
-  "https://nishinihon-logi.jp/?utm_source=gami&utm_medium=referral&utm_campaign=logistics_contact"
-
 const copy = {
   ja: {
     title: "小さなご依頼も、大規模案件も。まずはご相談ください。",
     intro:
-      "物流・資材のお見積りから販路拡大・協業のご相談まで。内容が未定でも大丈夫です。会社名と電話番号は任意です。",
-    legend: "物流・販路拡大・協業のご相談フォーム",
+      "内職・検品・流通加工・ギフト発送・商品撮影・保管・EC物流・国際物流のお見積りを承ります。案件詳細が未定でもご相談ください。",
+    legend: "物流業務のご相談フォーム",
     name: "お名前（必須）",
     namePlaceholder: "山田 太郎",
-    company: "会社名・屋号（任意）",
-    companyPlaceholder: "個人事業の方もご相談いただけます",
+    company: "会社名・屋号（必須）",
+    companyPlaceholder: "株式会社〇〇／屋号",
     email: "メールアドレス（必須）",
     phone: "電話番号（任意）",
     type: "相談の種類（必須）",
     choose: "選択してください",
-    message: "ご相談内容（必須）",
+    message: "その他のご相談内容（任意）",
     messagePlaceholder:
       "例：商品の検品・梱包・発送を相談したいです。\n商品：雑貨\n数量：月50件／一括10万件など\n作業：検品・セット組み・封入\n希望時期：未定\n\n分かる範囲の記入で大丈夫です。",
     missing:
-      "お名前・メールアドレス・相談の種類・ご相談内容をご入力ください。",
+      "会社名・屋号、お名前、メールアドレス、相談の種類をご入力のうえ、確認欄にチェックしてください。",
     failed:
-      "送信できませんでした。再度お試しいただくか、下記のメール・電話からご連絡ください。",
+      "送信できませんでした。再度お試しいただくか、会社概要記載の連絡先へご連絡ください。",
     sending: "送信中…",
     submit: "この内容で問い合わせる",
     privacy:
       "入力いただいた情報は、ご相談への対応・連絡に使用します。",
-    fallback: "お急ぎの場合や送信できない場合はこちら。",
-    phoneLink: "電話：06-6115-9935",
-    mailLink: "メール：info@gamigami.email",
     success: "ご相談を受け付けました。",
     successDescription:
-      "内容を確認し、担当よりご連絡します。お急ぎの場合は、お電話でもご相談いただけます。",
-    asideTitle: "物流の依頼先選びから相談したい方へ",
-    asideDescription:
-      "対応エリアや作業内容など、条件に合う依頼先を探したい場合は、GAMIが運営する「西日本ロジナビ」もご活用ください。",
-    asideLink: "西日本ロジナビを見る ↗",
+      "内容を確認し、担当よりご連絡します。",
   },
   en: {
     title:
       "From small shipments to large-scale projects — talk to us.",
     intro:
-      "Ask about logistics, sales channels or business partnerships. Early-stage inquiries are welcome. Company name and phone number are optional.",
-    legend: "Logistics and business partnership inquiry form",
+      "Request a quote for inspection, kitting, gift fulfillment, photography, storage, ecommerce fulfillment or international logistics. Early-stage inquiries are welcome.",
+    legend: "Logistics inquiry form",
     name: "Your name (required)",
     namePlaceholder: "Your full name",
-    company: "Company name (optional)",
+    company: "Company or business name (required)",
     companyPlaceholder: "Company or business name",
     email: "Email address (required)",
     phone: "Phone number (optional)",
     type: "Inquiry type (required)",
     choose: "Please select",
-    message: "Project details (required)",
+    message: "Additional project details (optional)",
     messagePlaceholder:
       "For example:\nProducts: Trading cards or merchandise\nVolume: 50 orders/month or 100,000 mailings\nServices: Inspection, packing and domestic shipping\nTarget start date: To be confirmed\n\nPlease share whatever details are available.",
     missing:
-      "Please enter your name, email address, inquiry type and project details.",
+      "Please enter your company or business name, name, email address and inquiry type, and confirm the logistics-only checkbox.",
     failed:
-      "We could not send your inquiry. Please try again or contact us by email or phone.",
+      "We could not send your inquiry. Please try again or use the contact details on our company page.",
     sending: "Sending…",
     submit: "Send inquiry",
     privacy:
       "We use the information you provide to respond to your inquiry.",
-    fallback:
-      "For urgent inquiries or if the form does not work:",
-    phoneLink: "Phone: +81-6-6115-9935",
-    mailLink: "Email: info@gamigami.email",
     success:
       "Thank you. Your inquiry has been received.",
     successDescription:
-      "Our team will review your request and get back to you. For urgent matters, please call us.",
-    asideTitle:
-      "Looking for a logistics provider in Japan?",
-    asideDescription:
-      "You can also explore Nishinihon Logi Navi, a logistics directory operated by GAMI (Japanese-language website).",
-    asideLink: "Visit Nishinihon Logi Navi ↗",
+      "Our team will review your request and get back to you.",
   },
 } as const
 
@@ -306,6 +290,7 @@ export function ContactForm({
   language = "ja",
 }: ContactFormProps) {
   const id = useId()
+  const sendingRef = useRef(false)
   const [submitted, setSubmitted] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [error, setError] = useState("")
@@ -315,7 +300,6 @@ export function ContactForm({
   const isTransportQuote = inquiryType === "全国チャーター・輸送費のお見積り"
   const isBeautyQuote = inquiryType === "化粧品・美容商材の検品・セット組み"
   const isSpecialQuote = isCardboardQuote || isTransportQuote || isBeautyQuote
-  const isBusinessInquiry = inquiryType === "販路拡大・ビジネスマッチングの相談" || inquiryType === "協業・パートナーシップの相談"
   const projectFields = isTransportQuote ? transportFields : isBeautyQuote ? beautyFields : []
 
   useEffect(() => {
@@ -325,11 +309,14 @@ export function ContactForm({
       beauty: "化粧品・美容商材の検品・セット組み",
       cardboard: "ダンボール単体のお見積り",
       education: "教材・パンフレット発送の相談",
-      matching: "販路拡大・ビジネスマッチングの相談",
-      business: "販路拡大・ビジネスマッチングの相談",
-      growth: "販路拡大・ビジネスマッチングの相談",
-      partnership: "協業・パートナーシップの相談",
-      collaboration: "協業・パートナーシップの相談",
+      gift: "ギフト梱包・発送の相談",
+      photography: "商品写真撮影の相談",
+      international: "国際物流・輸出入・日本国内物流拠点の相談",
+      logistics: "物流・発送代行の相談",
+      warehouse: "倉庫保管・流通加工の相談",
+      naishoku: "シール貼り・セット組み・内職作業の相談",
+      spot: "スポット出荷・急ぎ案件の相談",
+      bulk: "大量発送・封入・梱包の相談",
     }
     const applyInquiry = () => {
       const value = selections[new URLSearchParams(window.location.search).get("inquiry") || ""]
@@ -344,27 +331,25 @@ export function ContactForm({
     ? language === "ja"
       ? "例：ダンボールのみの見積りを希望します。\n箱の内寸：縦×横×高さ（mm）／宅配60サイズなど\n必要数量：500枚\n納品先：大阪府守口市\n希望納期：未定\n印刷の有無：なし\n\nサイズが未定でも、入れる商品や現在の箱について分かる範囲でお知らせください。"
       : "Please quote cardboard boxes only.\nInternal dimensions (L × W × H, mm):\nQuantity:\nDelivery location:\nRequired delivery date:\nPrinting requirements:\n\nIf dimensions are undecided, please describe your products or current boxes."
-    : isBusinessInquiry
-      ? language === "ja"
-        ? "例：自社商品の新たな販売先を探しています。\n商品・サービス：\n希望する取引先・協業内容：\n現在の販路・課題：\n希望時期：未定\n\n分かる範囲でご記入ください。ご紹介や取引成立をお約束するものではありません。"
-        : "For example:\nProducts or services:\nPartners or sales channels sought:\nCurrent challenges:\nPreferred timing:\n\nPlease share what you know. Introductions and business outcomes are not guaranteed."
-      : t.messagePlaceholder
+    : t.messagePlaceholder
 
   async function handleSubmit(
     event: FormEvent<HTMLFormElement>
   ) {
     event.preventDefault()
-    if (isSending) return
+    if (sendingRef.current) return
 
     const form = event.currentTarget
     const formData = new FormData(form)
 
     const notes = String(formData.get("message") || "").trim()
-    const detailFields = isCardboardQuote ? cardboardFields : projectFields
+    const detailFields = isCardboardQuote ? cardboardFields : [...generalFields, ...projectFields]
     const detailLines = [...detailFields, ...priceFields].flatMap((field) => {
       const value = String(formData.get(field.name) || "").trim()
       return value ? [`${field[language]}: ${value}`] : []
     })
+    const projectKind = String(formData.get("project_kind") || "").trim()
+    if (projectKind) detailLines.push(`${language === "ja" ? "案件形態" : "Project type"}: ${projectKind}`)
     const quotedDetails = detailLines.join("\n")
     const combinedMessage = [notes, quotedDetails].filter(Boolean).join("\n\n")
     const payload = {
@@ -373,20 +358,22 @@ export function ContactForm({
       email: String(formData.get("email") || "").trim(),
       phone: String(formData.get("phone") || "").trim(),
       type: String(formData.get("type") || ""),
-      message: combinedMessage || (isSpecialQuote ? (language === "ja" ? `${inquiryType}について相談希望。詳細は担当者と相談したいです。` : "Quote requested. I would like to discuss the details with your team.") : ""),
+      message: combinedMessage || (language === "ja" ? `${inquiryType}について相談希望。詳細は担当者と相談したいです。` : "Quote requested. I would like to discuss the details with your team."),
     }
 
     if (
+      !payload.company ||
       !payload.name ||
       !payload.email ||
       !payload.type ||
       !payload.message ||
-      (!isSpecialQuote && !notes)
+      formData.get("logistics_confirmation") !== "yes"
     ) {
       setError(t.missing)
       return
     }
 
+    sendingRef.current = true
     setIsSending(true)
     setError("")
 
@@ -413,14 +400,18 @@ export function ContactForm({
       // 既存のGTMイベントを維持
       // GTM側でgenerate_leadを設定する
       // 二重計測を防ぐため別イベントは送信しない
-      window.dataLayer = window.dataLayer || []
+      try {
+        window.dataLayer = window.dataLayer || []
 
-      window.dataLayer.push({
+        window.dataLayer.push({
         event: "gami_contact_submit",
         form_language: language,
         inquiry_type: payload.type,
         form_name: "logistics_contact",
-      })
+        })
+      } catch {
+        // Analytics failure must not change a confirmed submission.
+      }
 
       setSubmitted(true)
       form.reset()
@@ -428,18 +419,11 @@ export function ContactForm({
     } catch {
       setError(t.failed)
     } finally {
+      sendingRef.current = false
       setIsSending(false)
     }
   }
 
-  function trackLogiClick() {
-    window.dataLayer = window.dataLayer || []
-
-    window.dataLayer.push({
-      event: "gami_loginavi_click",
-      link_url: logiUrl,
-    })
-  }
 
   if (submitted) {
     return (
@@ -457,14 +441,6 @@ export function ContactForm({
           {t.successDescription}
         </p>
 
-        <a
-          href="tel:0661159935"
-          className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full border border-black/15 px-6 py-3 text-sm font-bold"
-        >
-          {language === "ja"
-            ? "06-6115-9935"
-            : "+81-6-6115-9935"}
-        </a>
       </div>
     )
   }
@@ -527,6 +503,7 @@ export function ContactForm({
               name="company"
               type="text"
               autoComplete="organization"
+              required
               maxLength={200}
               className={inputClass}
               placeholder={t.companyPlaceholder}
@@ -609,6 +586,27 @@ export function ContactForm({
             </select>
           </div>
 
+          {!isCardboardQuote && (
+            <div className="space-y-4 rounded-2xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5">
+              <h4 className="font-bold">{language === "ja" ? "案件の詳細（すべて任意）" : "Project information (all optional)"}</h4>
+              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+                {generalFields.map(field => (
+                  <div key={field.name} className="min-w-0">
+                    <label htmlFor={`${id}-${field.name}`} className="mb-2 block text-sm font-semibold">{field[language]}</label>
+                    <input id={`${id}-${field.name}`} name={field.name} maxLength={200} className={inputClass} placeholder={language === "ja" ? field.placeholderJa : field.placeholderEn} />
+                  </div>
+                ))}
+              </div>
+              <label htmlFor={`${id}-project-kind`} className="block text-sm font-semibold">{language === "ja" ? "案件形態（任意）" : "Project type (optional)"}</label>
+              <select id={`${id}-project-kind`} name="project_kind" className={inputClass} defaultValue="">
+                <option value="">{language === "ja" ? "未定・選択なし" : "Undecided / not selected"}</option>
+                <option value="スポット / One-time">{language === "ja" ? "スポット・単発" : "One-time project"}</option>
+                <option value="継続 / Ongoing">{language === "ja" ? "継続・定期" : "Ongoing fulfillment"}</option>
+                <option value="短期 / Short-term">{language === "ja" ? "短期・繁忙期" : "Short-term / peak season"}</option>
+              </select>
+            </div>
+          )}
+
           {isCardboardQuote && (
             <div className="space-y-5 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5">
               <div>
@@ -674,12 +672,20 @@ export function ContactForm({
             <textarea
               id={`${id}-message`}
               name="message"
-              required={!isSpecialQuote}
+
               rows={6}
               maxLength={5000}
               className={`${inputClass} resize-y leading-7`}
               placeholder={isSpecialQuote ? (language === "ja" ? "補足や現在お困りのこと、ご希望などがあればお知らせください。" : "Tell us about intended use, printing or other requirements.") : messagePlaceholder}
             />
+          </div>
+
+          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+            <p className="text-sm font-bold leading-7">{language === "ja" ? "物流業務のご相談・お見積り専用です。営業・勧誘を目的とした送信はご遠慮ください。" : "For logistics service inquiries and quotations only. Sales solicitations are not accepted."}</p>
+            <label className="mt-3 flex items-start gap-3 text-sm leading-6">
+              <input type="checkbox" name="logistics_confirmation" value="yes" required className="mt-1 h-5 w-5 shrink-0 accent-amber-600" />
+              <span>{language === "ja" ? "物流業務の依頼・相談であり、営業・勧誘ではありません。（必須）" : "I confirm this is a logistics service inquiry, not a sales solicitation. (Required)"}</span>
+            </label>
           </div>
 
           {error && (
@@ -694,7 +700,7 @@ export function ContactForm({
           <button
             type="submit"
             disabled={isSending}
-            className="flex min-h-[54px] w-full items-center justify-center rounded-full bg-amber-500 px-5 py-4 text-sm font-bold text-white transition hover:bg-amber-600 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-[54px] w-full items-center justify-center rounded-full bg-amber-500 px-5 py-4 text-sm font-bold text-zinc-950 transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSending ? t.sending : t.submit}
           </button>
@@ -704,48 +710,8 @@ export function ContactForm({
           {t.privacy}
         </p>
 
-        <div className="mt-5 border-t border-black/10 pt-5 text-sm leading-7">
-          <p className="text-zinc-600">
-            {t.fallback}
-          </p>
-
-          <a
-            href="tel:0661159935"
-            className="mt-2 inline-block font-semibold underline underline-offset-4"
-          >
-            {t.phoneLink}
-          </a>
-
-          <br />
-
-          <a
-            href="mailto:info@gamigami.email"
-            className="inline-block break-all font-semibold underline underline-offset-4"
-          >
-            {t.mailLink}
-          </a>
-        </div>
       </form>
 
-      <aside className="mt-6 rounded-2xl border border-black/10 bg-[#f8f8f6] p-5 sm:p-6">
-        <h3 className="text-base font-bold leading-7">
-          {t.asideTitle}
-        </h3>
-
-        <p className="mt-3 text-sm leading-7 text-zinc-600">
-          {t.asideDescription}
-        </p>
-
-        <a
-          href={logiUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={trackLogiClick}
-          className="mt-4 inline-flex min-h-[48px] items-center text-sm font-semibold text-zinc-800 underline underline-offset-4"
-        >
-          {t.asideLink}
-        </a>
-      </aside>
     </div>
   )
 }
