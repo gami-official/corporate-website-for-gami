@@ -1,14 +1,69 @@
+
 import type { MetadataRoute } from "next"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.gamigami.net"
-  const languageAlternates = { ja: `${baseUrl}/`, en: `${baseUrl}/international`, "x-default": `${baseUrl}/` }
+
+  const languageAlternates = {
+    ja: `${baseUrl}/`,
+    en: `${baseUrl}/international`,
+    "x-default": `${baseUrl}/`,
+  }
+
   return [
-    { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1, alternates: { languages: languageAlternates } },
-    { url: `${baseUrl}/company`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/headspa-franchise`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/franchise-contact`, changeFrequency: "yearly", priority: 0.5 },
-    { url: `${baseUrl}/international`, changeFrequency: "weekly", priority: 0.8, alternates: { languages: languageAlternates } },
-    { url: `${baseUrl}/international/contact`, changeFrequency: "yearly", priority: 0.5 },
+    // トップページ
+    {
+      url: `${baseUrl}/`,
+      changeFrequency: "weekly",
+      priority: 1.0,
+      alternates: {
+        languages: languageAlternates,
+      },
+    },
+
+    // 内職・検品・流通加工
+    {
+      url: `${baseUrl}/naishoku`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+
+    // 発送代行・EC物流・ギフト発送
+    {
+      url: `${baseUrl}/logistics`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+
+    // 倉庫保管・小ロット保管
+    {
+      url: `${baseUrl}/warehouse`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+
+    // 国際物流・海外企業向け英語ページ
+    {
+      url: `${baseUrl}/international`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      alternates: {
+        languages: languageAlternates,
+      },
+    },
+
+    // 会社概要・物流お問い合わせ
+    {
+      url: `${baseUrl}/company`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+
+    // 海外企業向けお問い合わせ
+    {
+      url: `${baseUrl}/international/contact`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ]
 }
