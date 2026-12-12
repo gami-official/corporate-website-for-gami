@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect, useId, useRef, useState } from "react"
@@ -22,13 +21,13 @@ const inquiryTypes = [
   { value: "スポット出荷・急ぎ案件の相談", ja: "スポット・急ぎ案件", en: "One-time or urgent shipments" },
   { value: "物流費・作業費の比較見積り", ja: "コスト・スピード・比較見積り", en: "Logistics cost comparison" },
   { value: "倉庫保管・流通加工の相談", ja: "商品保管・在庫管理", en: "Warehousing and value-added services" },
-  { value: "商品写真撮影の相談", ja: "商品写真撮影", en: "Product photography" },
   { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材", en: "Cosmetics and beauty product inspection / kitting" },
   { value: "物流会社からの作業外注の相談", ja: "物流会社からの作業外注", en: "Outsourcing for logistics providers" },
   { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "国際物流・輸出入", en: "International logistics / import, export and Japan inventory base" },
   { value: "365日対応・土日祝・年末年始の出荷相談", ja: "365日発送", en: "365-day fulfillment / weekend and New Year dispatch" },
   { value: "全国チャーター・輸送費のお見積り", ja: "輸送・チャーター便", en: "Nationwide charter transport / freight quote" },
   { value: "ダンボール単体のお見積り", ja: "段ボールのお見積り", en: "Cardboard boxes only — request a quote" },
+  { value: "商品写真撮影の相談", ja: "商品写真撮影（付帯業務）", en: "Product photography (add-on service)" },
   { value: "依頼内容がまだ決まっていない", ja: "依頼内容が未定", en: "Requirements not yet finalized" },
   { value: "その他の物流相談", ja: "その他の物流相談", en: "Other logistics inquiries" },
 ]
