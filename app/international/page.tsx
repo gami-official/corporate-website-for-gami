@@ -6,14 +6,16 @@ import { Footer } from "@/components/footer"
 import { MetricsBar } from "@/components/metrics-bar"
 
 export const metadata: Metadata = {
-  title: { absolute: "Japan Fulfillment & 3PL Services | Warehousing & Shipping | GAMI" },
+  title: { absolute: "Japan Fulfillment & 3PL | Local Inventory, Kitting & Shipping | GAMI" },
   description:
-    "Japan fulfillment and 3PL partner based in Osaka. Warehousing, pick and pack, nationwide shipping, inspection, kitting, PR kits and one-time bulk mailing projects. Request a quote.",
+    "Store inventory in Japan and ship locally with GAMI in Osaka. Small-product fulfillment, inspection, gift packing, kitting, product photography, bulk shipping and import/export coordination. One-time and ongoing projects welcome.",
   keywords: [
     "Japan fulfillment", "Japan 3PL", "Japan warehousing", "Japan shipping partner",
     "fulfillment services Japan", "Japan pick and pack", "Japan domestic shipping",
     "Japan logistics partner", "Japan PR kit fulfillment", "Japan bulk mailing",
     "Osaka fulfillment center", "Japan ecommerce fulfillment",
+    "Japan local inventory", "Japan gift fulfillment", "Japan kitting services",
+    "Japan returns handling", "Japan product photography", "Japan import logistics",
   ],
   alternates: {
     canonical: "https://www.gamigami.net/international",
@@ -30,14 +32,14 @@ export const metadata: Metadata = {
     siteName: "GAMI",
     title: "Japan Fulfillment & 3PL Services | GAMI",
     description:
-      "Osaka-based Japan logistics partner for warehousing, pick and pack, domestic shipping, PR kits and one-time distribution projects.",
+      "Import in bulk, store in Osaka and ship locally in Japan. Inspection, kitting, gift packing and small-product fulfillment.",
     images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "GAMI Japan Fulfillment & 3PL" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Japan Fulfillment & 3PL Services | GAMI",
     description:
-      "Warehousing, pick and pack, nationwide shipping and project-based fulfillment in Japan. Based in Osaka.",
+      "Local inventory, inspection, gift packing, kitting and small-product fulfillment in Japan. Based in Osaka.",
     images: ["/ogp.jpg"],
   },
 }
@@ -88,13 +90,11 @@ const services = [
     title: "Cosmetics & Beauty Products",
     body: "Container and product inspection, kitting, gift sets, packing and domestic shipping. A partner company operating within the same Osaka warehouse holds the relevant cosmetics manufacturing license. We review regulated work with that company before confirming availability.",
   },
-  {
-    number: "08",
-    image: "seo-charter-transport.webp",
-    title: "Nationwide Charter Transport",
-    body: "Charter transport across Japan through our carrier network, from light vehicles to large trucks. Pickup, delivery, cargo and vehicle requirements are reviewed before quotation.",
-  },
 
+  { number: "08", image: "seo-section-education-kitting.webp", title: "Gift Packing & Kitting", body: "Gift boxes, PR kits, promotional sets, inserts and recipient-specific packing. Assembly-only projects and shipping-inclusive projects are both welcome." },
+  { number: "09", image: null, title: "Product Photography", body: "Product photography for ecommerce and product listings can be arranged alongside inspection, storage and shipping. Scope, number of images and delivery format are agreed individually." },
+  { number: "10", image: null, title: "Import & Export Coordination", body: "We discuss consolidated inbound shipments, export arrangements and domestic inventory planning with appropriate logistics partners. Customs, importer responsibilities and regulated goods are confirmed separately." },
+  { number: "11", image: null, title: "Returns & Replacement Fulfillment", body: "Local returns receiving, inspection and replacement shipping from Japan-based inventory can be arranged under an agreed scope. Special products and disposal or overseas returns require separate review." },
 ]
 
 const caseStudies = [
@@ -205,9 +205,11 @@ const industries = [
   "E-commerce",
   "Fashion & Apparel",
   "Beauty & Cosmetics",
-  "Consumer Goods",
+  "Small Consumer Goods",
   "Imported Products",
-  "Food Products",
+  "Trading Cards & Collectibles",
+  "Gifts & Promotional Merchandise",
+  "Logistics Companies & Printing Businesses",
   "Startups",
   "International Brands",
   "Schools & Learning Centers",
@@ -242,13 +244,20 @@ const steps = [
 ]
 
 const faq = [
+  { q: "Why store inventory in Japan instead of shipping each order from overseas?", a: "Consolidated imports and local inventory may reduce repeated international freight, shorten delivery times and make local returns easier. We compare total costs including inbound freight, import charges, storage, processing and domestic shipping based on your project." },
+  { q: "Can GAMI act as the importer of record or handle customs clearance?", a: "Import and export arrangements can be discussed with appropriate logistics partners. The importer of record, customs broker, Incoterms, duties, taxes and product compliance responsibilities must be agreed individually before shipment. GAMI does not automatically assume these responsibilities." },
+  { q: "Can we outsource only inspection, gift packing or kitting?", a: "Yes. One-time manual work, inspection, labeling, gift packing and assembly-only projects are welcome, without an ongoing storage or fulfillment commitment." },
+  { q: "Can you handle large quantities of small products?", a: "Yes, we welcome high-volume inquiries for small products, including campaigns and bulk mailings. Capacity, quality requirements and deadlines are reviewed before acceptance." },
+  { q: "Can you handle local returns and replacements?", a: "We can discuss receiving returns, checking items and sending replacement products from local stock. Handling of defective or regulated products, disposal and overseas return shipments requires a separate review." },
+  { q: "Can you record serial numbers and work with our order system?", a: "We can discuss outbound serial-number recording, shipment tracking, CSV exchange or agreed customer-system workflows. Compatibility, full inbound-to-outbound traceability and any integration costs must be reviewed separately." },
+  { q: "Do you offer product photography?", a: "Yes. Product photography can be requested alongside logistics services. Please share the intended use, number of shots and delivery requirements for a quotation." },
   {
     q: "Can you inspect and assemble cosmetics and beauty product sets?",
     a: "Yes. We can discuss container inspection, appearance and quantity checks, kitting, gift sets, packing and domestic shipping. A partner company operating within the same Osaka warehouse holds the relevant cosmetics manufacturing license. We confirm whether regulated work can be handled under that company’s license before accepting the project.",
   },
   {
-    q: "Can you arrange charter transport across Japan?",
-    a: "Yes. Through our nationwide carrier network and Type I Freight Forwarding Business registration, we can discuss light vehicles, 2-ton and 4-ton trucks, large trucks and other vehicle requirements. Availability and pricing depend on the route, dates, cargo, vehicle equipment and loading or unloading conditions.",
+    q: "Can you arrange transport for our logistics project?",
+    a: "Yes. Through our carrier network and Type I Freight Forwarding Business registration, we can discuss domestic transport supporting your logistics project. Availability and pricing depend on the route, dates, cargo and handling conditions.",
   },
   {
     q: "Do we need to share our current logistics costs?",
@@ -407,13 +416,11 @@ export default function InternationalPage() {
                 Japan Fulfillment &amp; 3PL | Osaka, Japan
               </p>
               <h1 className="mx-auto mt-5 max-w-5xl text-[clamp(2.05rem,9vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.045em] sm:mt-7 sm:text-6xl lg:text-7xl">
-                Ship to Japan.
-                <span className="mt-1 block text-amber-400">We Handle the Rest.</span>
+                Store in Japan.
+                <span className="mt-1 block text-amber-400">Ship Locally.</span>
               </h1>
               <p className="mx-auto mt-6 max-w-3xl text-sm leading-7 text-white/85 sm:mt-7 sm:text-lg sm:leading-9">
-                From overseas inventory receiving and Osaka warehousing to inspection,
-                packing and nationwide delivery. One-time PR campaigns, bulk mailing
-                and ongoing ecommerce fulfillment — tailored to your project.
+                Consolidate inventory in our Osaka warehouse instead of shipping every order from overseas. Inspection, kitting, gift packing and domestic fulfillment for small products — from one-time projects to ongoing ecommerce operations.
               </p>
               <p className="mx-auto mt-5 max-w-2xl text-xs font-semibold leading-6 text-amber-200 sm:text-sm">
                 365-day dispatch arrangements available, including weekends and holidays.
@@ -434,13 +441,49 @@ export default function InternationalPage() {
                 </a>
               </div>
               <p className="mt-5 text-xs leading-6 text-white/65">
-                English inquiries welcome · Small and large projects considered
+                English inquiries welcome · Small products · One-time and ongoing projects
               </p>
             </div>
           </div>
         </section>
 
         <MetricsBar language="en" />
+
+        {/* LOCAL INVENTORY MODEL */}
+        <section id="local-fulfillment" aria-labelledby="local-fulfillment-title" className="scroll-mt-24 bg-zinc-950 py-14 text-white sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-400">Your Local Logistics Base in Japan</p>
+            <h2 id="local-fulfillment-title" className="mt-4 text-[clamp(1.9rem,6vw,3.5rem)] font-bold leading-tight">Import in bulk.<br /><span className="text-amber-400">Store in Japan. Ship locally.</span></h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-300 sm:text-base">Why send every order to Japan from an overseas warehouse? Consolidate shipments into Japan, hold inventory at GAMI OSAKA BASE and dispatch domestic orders as they arrive. Local stock can help reduce repeated international shipping costs, shorten delivery times and simplify returns and replacements.</p>
+            <div className="mt-8 grid gap-4 lg:grid-cols-2">
+              <article className="rounded-2xl border border-white/15 bg-white/5 p-5 sm:p-7">
+                <p className="text-xs font-bold tracking-widest text-zinc-400">DIRECT CROSS-BORDER SHIPPING</p>
+                <h3 className="mt-3 text-xl font-bold">An international parcel for every order</h3>
+                <ol className="mt-5 space-y-2">
+                  {["Overseas warehouse", "International shipping for each order", "Individual customs processing where applicable", "Customer in Japan"].map((step, i) => <li key={step} className="rounded-xl border border-white/10 bg-black/30 p-4 text-sm leading-6"><span className="mr-2 text-zinc-400">0{i + 1}</span>{step}</li>)}
+                </ol>
+                <p className="mt-4 text-sm leading-7 text-zinc-400">Repeated international freight, potential customs delays and more complex overseas returns.</p>
+              </article>
+              <article className="rounded-2xl border border-amber-500/60 bg-amber-500/10 p-5 sm:p-7">
+                <p className="text-xs font-bold tracking-widest text-amber-400">GAMI JAPAN FULFILLMENT</p>
+                <h3 className="mt-3 text-xl font-bold">Consolidated inbound. Local delivery.</h3>
+                <ol className="mt-5 space-y-2">
+                  {["Consolidated shipment and agreed import clearance", "GAMI OSAKA BASE — storage and inventory", "Inspection, labeling, kitting, packing and photography", "Domestic shipping to customers in Japan"].map((step, i) => <li key={step} className="rounded-xl border border-amber-500/25 bg-black/30 p-4 text-sm leading-6"><span className="mr-2 font-bold text-amber-400">0{i + 1}</span>{step}</li>)}
+                </ol>
+                <p className="mt-4 text-sm leading-7 text-amber-200">One local logistics partner for inventory, fulfillment and agreed return handling.</p>
+              </article>
+            </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[ ["Cost efficiency", "Compare consolidated freight, customs, storage, handling and domestic delivery costs."], ["Faster local dispatch", "Ship available inventory without waiting for overseas transit on every order."], ["Local returns", "Arrange receiving and replacement shipments under agreed conditions."], ["Inventory visibility", "Discuss inventory reports, shipment tracking and outbound serial-number recording where required."] ].map(([title, body]) => <article key={title} className="rounded-xl border border-white/15 p-5"><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{body}</p></article>)}
+            </div>
+            <p className="mt-5 text-xs leading-6 text-zinc-400">Actual savings and delivery times depend on product characteristics, order volume, import costs, inventory turnover, carrier terms and other conditions. Customs clearance, importer of record, duties, taxes and regulated product requirements must be agreed before shipment. GAMI coordinates with appropriate partners where necessary.</p>
+            <Link href="/international/contact" className="mt-7 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400 sm:w-auto">Request a Japan Fulfillment Cost Comparison →</Link>
+          </div>
+        </section>
+
+        {/* PAGE NAVIGATION */}
+        <nav aria-label="Page navigation" className="border-b border-zinc-200 bg-white"><div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 py-4 sm:px-6 lg:px-12">{[["#local-fulfillment", "Local inventory"], ["#international-projects", "Project fulfillment"], ["#services", "Services"], ["#gift-kitting", "Gift packing"], ["#shipping-size", "Shipping sizes"], ["#operations-365", "365 days"], ["#case-studies", "Case studies"], ["#why-gami", "Why GAMI"], ["#faq", "FAQ"]].map(([href, title]) => <a key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-zinc-200 px-3 py-2 text-xs font-bold text-zinc-700 hover:border-amber-400 hover:bg-amber-50">{title}</a>)}</div></nav>
+
 
         {/* INTERNATIONAL PROJECT SUPPORT — AD LANDING SECTION */}
         <section id="international-projects" className="bg-white py-16 text-zinc-950 sm:py-24">
@@ -521,7 +564,7 @@ export default function InternationalPage() {
                 Discuss Your Japan Project
               </Link>
               <p className="mt-5 text-xs leading-6 text-white/60">
-                English inquiries welcome. Scope, feasibility, schedules and pricing
+                English logistics inquiries welcome. Scope, feasibility, schedules and pricing
                 are confirmed individually. Import and customs arrangements
                 must be agreed separately.
               </p>
@@ -530,6 +573,79 @@ export default function InternationalPage() {
         </section>
 
 
+
+        {/* SERVICES */}
+        <section
+          id="services"
+          className="scroll-mt-24 bg-zinc-100 py-16 sm:py-28"
+        >
+          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
+            <div className="text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                Services
+              </p>
+
+              <h2 className="mt-4 text-[2rem] font-bold leading-[1.2] tracking-[-0.04em] sm:text-5xl">
+                Everything you need
+                <br className="sm:hidden" /> to fulfill in Japan.
+              </h2>
+
+              <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-zinc-600 sm:text-base">
+                One logistics partner for your Japanese operations.
+              </p>
+            </div>
+
+            <p className="mt-5 text-center text-xs text-zinc-500">Images illustrate our services.</p>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((service) => (
+                <article
+                  key={service.number}
+                  className="rounded-[1.75rem] border border-zinc-200 bg-white p-6 shadow-sm sm:p-7"
+                >
+                  {service.image ? (
+                    <figure className="mb-5"><img decoding="async" src={`/images/${service.image}`} alt={`${service.title} illustration`} width={480} height={320} loading="lazy" className="aspect-[3/2] w-full rounded-2xl object-cover" /><figcaption className="mt-2 text-[11px] text-zinc-500">Service illustration.</figcaption></figure>
+                  ) : (
+                    <div className="mb-5 flex aspect-[3/2] items-center justify-center rounded-2xl bg-zinc-950 p-5 text-center text-lg font-bold text-amber-300">{service.title}</div>
+                  )}
+                  <p className="text-sm font-bold text-amber-600">
+                    {service.number}
+                  </p>
+
+                  <h3 className="mt-5 text-xl font-bold tracking-[-0.02em]">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-4 text-sm leading-7 text-zinc-600">
+                    {service.body}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* GIFT KITTING AND PHOTOGRAPHY */}
+        <section id="gift-kitting" className="scroll-mt-24 bg-white py-14 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-700">Gift Fulfillment &amp; Value-Added Services</p>
+            <h2 className="mt-4 text-[clamp(1.8rem,5vw,3rem)] font-bold leading-tight">More than pick and pack.</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-600">Outsource the manual work your products need before reaching customers. Inspection-only, assembly-only and other one-time tasks are welcome without a long-term storage or shipping commitment.</p>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[["Gift boxes & seasonal gifts", "Product assortments, gift packaging and message-card inserts."], ["PR kits & creator mailings", "Promotional kits, branded inserts and recipient-specific packages."], ["Collectibles & merchandise", "Trading cards, character goods, limited editions and campaign sets."], ["Labeling & inspection", "Appearance checks, sorting, labeling, tagging, bagging and repacking."], ["Subscription boxes", "Recurring set assembly and scheduled domestic fulfillment."], ["Product photography", "Product images for ecommerce listings, coordinated with other logistics work as requested."]].map(([title, body]) => <article key={title} className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5"><h3 className="font-bold text-zinc-950">{title}</h3><p className="mt-3 text-sm leading-7 text-zinc-600">{body}</p></article>)}
+            </div>
+            <p className="mt-5 text-xs leading-6 text-zinc-500">Packaging specifications, photography scope and regulated processing are reviewed before quotation.</p>
+            <Link href="/international/contact" className="mt-6 inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-sm font-bold text-zinc-950 hover:bg-amber-400 sm:w-auto">Discuss Your Gift or Kitting Project →</Link>
+          </div>
+        </section>
+        <section id="shipping-size" className="scroll-mt-24 bg-amber-50 py-14 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+            <p className="text-xs font-bold uppercase tracking-widest text-amber-700">Small-Product Specialists</p>
+            <h2 className="mt-4 text-[clamp(1.8rem,5vw,3rem)] font-bold leading-tight">Small products. Large-volume projects welcome.</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-700">We focus on compact products and parcels up to the Japanese 100-size category, including high-volume campaigns and ongoing ecommerce fulfillment. Thousands or tens of thousands of units can be discussed based on capacity, timing and handling requirements.</p>
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{["Nekopos", "Yu-Packet", "60 size", "80 size", "100 size"].map(item => <div key={item} className="rounded-xl border border-amber-200 bg-white p-4 text-center text-sm font-bold">{item}</div>)}</div>
+            <p className="mt-4 text-xs leading-6 text-zinc-600">Parcel categories refer to packed dimensions; carrier-specific limits, weight, contents and service availability must be confirmed. Oversized and heavy goods are not our main focus.</p>
+          </div>
+        </section>
 
         {/* 365-DAY FULFILLMENT */}
         <section id="operations-365" aria-labelledby="operations-365-title" className="scroll-mt-24 bg-amber-50 py-16 sm:py-24">
@@ -594,52 +710,6 @@ export default function InternationalPage() {
           </div>
         </section>
 
-        {/* SERVICES */}
-        <section
-          id="services"
-          className="scroll-mt-24 bg-zinc-100 py-16 sm:py-28"
-        >
-          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
-            <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
-                Services
-              </p>
-
-              <h2 className="mt-4 text-[2rem] font-bold leading-[1.2] tracking-[-0.04em] sm:text-5xl">
-                Everything you need
-                <br className="sm:hidden" /> to fulfill in Japan.
-              </h2>
-
-              <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-zinc-600 sm:text-base">
-                One logistics partner for your Japanese operations.
-              </p>
-            </div>
-
-            <p className="mt-5 text-center text-xs text-zinc-500">Images illustrate our services.</p>
-            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((service) => (
-                <article
-                  key={service.number}
-                  className="rounded-[1.75rem] border border-zinc-200 bg-white p-6 shadow-sm sm:p-7"
-                >
-                  <img decoding="async" src={`/images/${service.image}`} alt={`${service.title} illustration`} width={480} height={320} loading="lazy" className="mb-5 aspect-[3/2] w-full rounded-2xl object-cover" />
-                  <p className="text-sm font-bold text-amber-600">
-                    {service.number}
-                  </p>
-
-                  <h3 className="mt-5 text-xl font-bold tracking-[-0.02em]">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-zinc-600">
-                    {service.body}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* WHY GAMI */}
         <section
           id="why-gami"
@@ -699,7 +769,7 @@ export default function InternationalPage() {
         <section aria-labelledby="specialist-services-title" className="bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Specialist Services</p>
-            <h2 id="specialist-services-title" className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">Detailed product handling.<br />Transport across Japan.</h2>
+            <h2 id="specialist-services-title" className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">Detailed product handling.<br />Supporting logistics services.</h2>
             <div className="mt-9 grid gap-6 lg:grid-cols-2">
               <article id="beauty-logistics" className="scroll-mt-24 rounded-3xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8">
 <SectionImage src="seo-case-inspection.webp" alt="Cosmetic container inspection and kitting" />
@@ -710,10 +780,9 @@ export default function InternationalPage() {
                 <Link href="/international/contact?inquiry=beauty" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-amber-500 px-6 py-3 text-sm font-bold text-zinc-950 hover:bg-amber-400">Discuss Cosmetics &amp; Beauty Work →</Link>
               </article>
               <article id="charter-transport" className="scroll-mt-24 rounded-3xl bg-zinc-950 p-6 text-white sm:p-8">
-                <figure className="mb-6 overflow-hidden rounded-2xl"><Image src="/images/seo-charter-transport.webp" alt="Illustration of light, medium and large freight vehicles" width={1536} height={1024} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[16/9] w-full object-cover" /><figcaption className="pt-2 text-xs leading-6 text-white/60">Transport illustration; vehicles shown are not a GAMI-owned fleet.</figcaption></figure>
-                <p className="text-xs font-bold uppercase tracking-widest text-amber-300">Nationwide Charter Transport</p>
-                <h3 className="mt-4 text-2xl font-bold leading-tight">The right vehicle for your shipment, across Japan.</h3>
-                <p className="mt-4 text-sm leading-8 text-white/75">Our Type I Freight Forwarding Business registration and nationwide carrier network support charter transport arrangements, from light vehicles to 2-ton, 4-ton and large trucks. One-off and regular transport requests are welcome.</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-amber-300">Supporting Domestic Transport</p>
+                <h3 className="mt-4 text-2xl font-bold leading-tight">Transport to support your fulfillment project.</h3>
+                <p className="mt-4 text-sm leading-8 text-white/75">Our Type I Freight Forwarding Business registration and carrier network support inventory collection, warehouse deliveries and other transport associated with fulfillment projects.</p>
                 <p className="mt-3 text-sm leading-8 text-white/75">Tell us the pickup and delivery locations, dates, cargo dimensions and weight, preferred vehicle and loading conditions. Current freight rates and target budgets are welcome but optional.</p>
                 <p className="mt-3 text-xs leading-6 text-white/60">Availability and rates are confirmed after reviewing the route, schedule, vehicle equipment and handling requirements.</p>
                 <Link href="/international/contact?inquiry=transport" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-amber-500 px-6 py-3 text-sm font-bold text-zinc-950 hover:bg-amber-400">Request a Transport Quote →</Link>
@@ -725,9 +794,9 @@ export default function InternationalPage() {
         <section id="packaging-materials" aria-labelledby="packaging-title" className="scroll-mt-24 bg-amber-50 py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
 <SectionImage src="seo-section-cardboard-supply.webp" alt="Plain corrugated cartons in different sizes and specifications" />
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-800">Competitive Cardboard Box Pricing</p>
-            <h2 id="packaging-title" className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">Lower packaging costs.<br />Box-only orders welcome.</h2>
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-600">Our nearby cardboard supplier helps us offer competitive prices. Share the total of three dimensions, strength, color and lot size. A current unit price and product or supplier URL can help us compare specifications, if available.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-800">Packaging Supplies</p>
+            <h2 id="packaging-title" className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">Packaging materials for your logistics needs.</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-600">We coordinate packaging materials with a nearby cardboard supplier. Share the total of three dimensions, strength, color and lot size. A current unit price and product or supplier URL can help us compare specifications, if available.</p>
             <p className="mt-4 font-bold text-amber-900">Delivery area: Osaka and neighboring prefectures.</p>
             <p className="mt-2 text-xs leading-6 text-zinc-600">Delivery availability and pricing depend on location, specifications and order quantity.</p>
             <Link href="/international/contact?inquiry=cardboard" className="mt-6 inline-flex min-h-12 items-center rounded-full bg-amber-500 px-6 py-3 text-sm font-bold text-zinc-950 hover:bg-amber-400">Request a Cardboard Box Quote →</Link>
@@ -1052,9 +1121,9 @@ export default function InternationalPage() {
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ["seo-warehouse-interior-nesting.webp", "Warehouse Layout (Illustration)"],
-                ["seo-warehouse-operations-clean.webp", "Packing Workspace"],
-                ["seo-warehouse-dispatch-clean.webp", "Dispatch Preparation"],
-                ["seo-warehouse-processing-clean.webp", "Carton Assembly"],
+                ["seo-warehouse-operations-clean.webp", "Packing Workspace (Illustrative Image)"],
+                ["seo-warehouse-dispatch-clean.webp", "Dispatch Preparation (Illustrative Image)"],
+                ["seo-warehouse-processing-clean.webp", "Carton Assembly (Illustrative Image)"],
               ].map(([filename,caption])=>(
                 <figure key={filename} className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
                   <Image src={`/images/${filename}`} alt={caption} width={900} height={675} sizes="(max-width: 1024px) 50vw, 25vw" className="aspect-[4/3] w-full object-cover" />
@@ -1062,34 +1131,6 @@ export default function InternationalPage() {
                 </figure>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* JAPAN BUSINESS DEVELOPMENT & MARKET EXPANSION */}
-        <section id="business-matching" className="scroll-mt-24 bg-amber-50 py-16 sm:py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-12">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-800">YOUR PARTNER FOR JAPAN BUSINESS</p>
-            <h2 className="mt-4 max-w-5xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">Let’s Grow Your Business<br />in Japan Together.</h2>
-            <p className="mt-5 max-w-4xl text-base leading-8 text-zinc-700 sm:text-lg">We are committed to supporting your business in Japan — not only by helping you control logistics costs, but also by exploring sales channels, business connections and growth opportunities in the Japanese market.</p>
-            <figure className="mt-8 overflow-hidden rounded-3xl border border-amber-200 bg-white shadow-sm">
-              <Image src="/images/japan-business-support.png" alt="Illustration of GAMI's Japan business support: cost optimization, market entry, partner matching, warehousing and nationwide distribution" width={1536} height={1024} sizes="(max-width: 1024px) 100vw, 1100px" className="h-auto w-full" />
-              <figcaption className="px-4 py-3 text-xs leading-6 text-zinc-500">Concept image illustrating our proposed support services. Partner introductions and commercial outcomes depend on individual project conditions.</figcaption>
-            </figure>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                ["Cost Optimization", "Review fulfillment, packaging and domestic shipping arrangements with practical cost efficiency in mind."],
-                ["Sales Channel Development", "Discuss routes to potential Japanese buyers, distributors and sales partners."],
-                ["Business Matching", "Explore introductions and collaboration opportunities through our network where appropriate."],
-                ["Japan Fulfillment", "Coordinate receiving, storage, inspection, kitting and shipping from our Osaka logistics base."],
-              ].map(([title, body]) => (
-                <article key={title} className="rounded-2xl border border-amber-200 bg-white p-5">
-                  <h3 className="text-lg font-bold text-zinc-950">{title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-zinc-600">{body}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-6 max-w-4xl text-sm leading-7 text-zinc-600">Tell us about your products, target customers and plans for Japan. We will discuss what GAMI can realistically support. Market research, introductions and collaboration support are considered individually; sales results and introductions are not guaranteed.</p>
-            <Link href="/international/contact" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-500 px-7 py-3 text-sm font-bold text-zinc-950 transition hover:bg-amber-400">Let’s Discuss Your Japan Business →</Link>
           </div>
         </section>
 
@@ -1337,7 +1378,7 @@ export default function InternationalPage() {
             </div>
 
             <p className="mt-6 text-xs leading-6 text-white/40">
-              GAMI Co., Ltd. · Osaka, Japan
+              For logistics inquiries only. Sales solicitations are not accepted. · GAMI Co., Ltd. · Osaka, Japan
             </p>
           </div>
         </section>
