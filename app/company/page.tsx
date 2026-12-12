@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -7,11 +6,11 @@ import { ContactForm } from "@/components/contact-form"
 
 export const metadata: Metadata = {
   title: { absolute: "会社概要・物流のご相談｜株式会社GAMI" },
-  description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・商品撮影・EC物流・小ロット保管・国際物流を承ります。",
+  description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・小ロット保管・国際物流を承ります。",
   alternates: { canonical: "https://www.gamigami.net/company",
   },
-  openGraph: { type: "website", locale: "ja_JP", url: "https://www.gamigami.net/company", siteName: "株式会社GAMI", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・商品撮影・EC物流・小ロット保管・国際物流を承ります。", images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "株式会社GAMI｜大阪の物流・発送代行・倉庫保管" }] },
-  twitter: { card: "summary_large_image", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・商品撮影・EC物流・小ロット保管・国際物流を承ります。", images: ["/ogp.jpg"] },
+  openGraph: { type: "website", locale: "ja_JP", url: "https://www.gamigami.net/company", siteName: "株式会社GAMI", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・小ロット保管・国際物流を承ります。", images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "株式会社GAMI｜大阪の物流・発送代行・倉庫保管" }] },
+  twitter: { card: "summary_large_image", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・小ロット保管・国際物流を承ります。", images: ["/ogp.jpg"] },
 }
 
 const companyInfo = [
@@ -21,7 +20,7 @@ const companyInfo = [
   {
     label: "主要事業",
     value:
-      "発送代行・EC物流・内職・検品・流通加工・ギフト梱包・商品写真撮影・倉庫保管・輸送手配・国際物流支援",
+      "発送代行・EC物流・内職・検品・流通加工・ギフト梱包・倉庫保管・輸送手配・国際物流支援",
   },
   {
     label: "メール",
@@ -92,7 +91,6 @@ const organizationSchema = {
     "検品代行",
     "ギフト発送",
     "セット組み",
-    "商品写真撮影",
     "EC物流",
     "国際物流支援",
   ],
