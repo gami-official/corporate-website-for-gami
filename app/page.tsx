@@ -4,14 +4,15 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { MetricsBar } from "@/components/metrics-bar"
 
+const pageTitle = "大阪の内職・検品・流通加工・小型商品発送代行｜株式会社GAMI"
+const pageDescription = "大阪府守口市の約100坪の自社倉庫。内職・検品・セット組み・ギフト発送・商品撮影・EC物流を、スポットから継続まで。1坪からの保管、365日発送対応、海外企業の日本国内物流拠点もご相談ください。"
+
 export const metadata: Metadata = {
-  title: { absolute: "大阪の発送代行・倉庫保管｜365日対応の株式会社GAMI" },
-  description: "大阪府守口市の自社倉庫で、1坪からの保管・EC発送代行・教材発送・化粧品の検品やセット組みに対応。土日祝・年末年始を含む365日対応、全国チャーター、ダンボール単体見積りもご相談ください。",
-  alternates: { canonical: "https://www.gamigami.net/",
-    languages: { ja: "https://www.gamigami.net/", en: "https://www.gamigami.net/international", "x-default": "https://www.gamigami.net/" },
-  },
-  openGraph: { type: "website", locale: "ja_JP", url: "https://www.gamigami.net/", siteName: "株式会社GAMI", title: "大阪の発送代行・倉庫保管｜365日対応の株式会社GAMI", description: "大阪府守口市の自社倉庫で、1坪からの保管・EC発送代行・教材発送・化粧品の検品やセット組みに対応。土日祝・年末年始を含む365日対応、全国チャーター、ダンボール単体見積りもご相談ください。", images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "株式会社GAMI｜大阪の物流・発送代行・倉庫保管" }] },
-  twitter: { card: "summary_large_image", title: "大阪の発送代行・倉庫保管｜365日対応の株式会社GAMI", description: "大阪府守口市の自社倉庫で、1坪からの保管・EC発送代行・教材発送・化粧品の検品やセット組みに対応。土日祝・年末年始を含む365日対応、全国チャーター、ダンボール単体見積りもご相談ください。", images: ["/ogp.jpg"] },
+  title: { absolute: pageTitle },
+  description: pageDescription,
+  alternates: { canonical: "https://www.gamigami.net/", languages: { ja: "https://www.gamigami.net/", en: "https://www.gamigami.net/international", "x-default": "https://www.gamigami.net/" } },
+  openGraph: { type: "website", locale: "ja_JP", url: "https://www.gamigami.net/", siteName: "株式会社GAMI", title: pageTitle, description: pageDescription, images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "株式会社GAMI｜大阪の小型商品物流・内職・検品・発送代行" }] },
+  twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription, images: ["/ogp.jpg"] },
 }
 
 const container = "mx-auto max-w-6xl px-4 sm:px-6"
@@ -30,106 +31,109 @@ const button =
 
 const services = [
   {
-    number: "01",
-    image: "seo-warehouse-interior-nesting.webp",
-    english: "WAREHOUSING",
-    title: "倉庫保管・在庫管理",
-    text:
-      "段ボール数箱から、EC商品の継続保管、資材の一時保管まで。1坪からの保管相談にも対応し、商品特性・数量・保管期間に合わせた運用をご提案します。",
-    points: [
-      "小ロット・1坪からの保管相談",
+    "number": "04",
+    "image": "seo-section-logistics-team.webp",
+    "english": "VALUE-ADDED SERVICES",
+    "title": "内職・流通加工",
+    "text": "保管や発送を伴わない作業だけの外注も歓迎。小型商品の手作業を、数量・納期・仕様に合わせてご提案します。",
+    "points": [
+      "袋詰め・封入・シール貼り",
+      "ラベル貼り・タグ付け・値札付け",
+      "箱組立・セット組み・アッセンブリ",
+      "物流会社からの外注も歓迎"
+    ]
+  },
+  {
+    "number": "03",
+    "image": "seo-case-inspection.webp",
+    "english": "INSPECTION",
+    "title": "商品検品・仕分け",
+    "text": "入荷時や出荷前の外観・数量・品番確認など。検品だけのスポット依頼もご相談ください。",
+    "points": [
+      "外観・パッケージ確認",
+      "数量・品番・付属品の照合",
+      "仕分け・出荷前チェック",
+      "検品結果の管理・報告"
+    ]
+  },
+  {
+    "number": "09",
+    "image": null,
+    "english": "GIFT & KITTING",
+    "title": "ギフト梱包・セット組み",
+    "text": "複数商品の詰め合わせ、ギフト包装、特典封入から一斉発送まで。作業のみの委託も歓迎します。",
+    "points": [
+      "ギフト・販促品・記念品",
+      "化粧品・グッズのセット組み",
+      "季節ギフト・キャンペーン",
+      "定期便・サブスク商品の準備"
+    ]
+  },
+  {
+    "number": "05",
+    "image": "seo-section-japan-fulfillment.webp",
+    "english": "SPOT & BULK",
+    "title": "スポット物流・大量作業",
+    "text": "短期・繁忙期・発売前の作業や、小型商品の大量封入・一斉発送をご相談ください。",
+    "points": [
+      "単発・短期の内職・検品",
+      "キャンペーン・販促物の発送",
+      "大量セット組み・封入",
+      "協力物流会社との連携"
+    ]
+  },
+  {
+    "number": "10",
+    "image": null,
+    "english": "PRODUCT PHOTOGRAPHY",
+    "title": "商品写真撮影",
+    "text": "ECサイトなどの商品掲載用写真の撮影もご相談いただけます。物流と併せて依頼でき、商品の移動や手配の手間を減らせます。",
+    "points": [
+      "商品写真撮影",
+      "小型EC商品・アパレル・雑貨",
+      "撮影と検品・加工の一括相談",
+      "撮影仕様・納品形式は個別相談"
+    ]
+  },
+  {
+    "number": "02",
+    "image": "seo-section-365-fulfillment.webp",
+    "english": "FULFILLMENT",
+    "title": "発送代行・EC物流",
+    "text": "ネコポス・ゆうパケット・60〜100サイズを中心に、小型商品の継続出荷から一斉発送までご相談いただけます。",
+    "points": [
+      "ピッキング・梱包・送り状作成",
+      "EC・通販・企業向け発送",
+      "小型商品の大量発送",
+      "365日発送体制の相談"
+    ]
+  },
+  {
+    "number": "01",
+    "image": "seo-warehouse-interior-nesting.webp",
+    "english": "WAREHOUSING",
+    "title": "小ロット保管・在庫管理",
+    "text": "大阪府守口市の自社倉庫で、1坪からの保管相談に対応。商品特性・数量・期間に合わせた運用をご提案します。",
+    "points": [
+      "1坪からの保管",
       "EC商品・販売在庫の保管",
       "一時保管・繁忙期の保管",
-      "入出庫・在庫管理",
-    ],
+      "入出庫・在庫管理"
+    ]
   },
   {
-    number: "02",
-    image: "seo-section-365-fulfillment.webp",
-    english: "FULFILLMENT",
-    title: "発送代行・EC物流",
-    text:
-      "商品のピッキング、梱包、送り状作成、発送まで。ECの継続出荷から企業向け発送、キャンペーン商品の一斉発送までご相談いただけます。",
-    points: [
-      "ピッキング・梱包・発送",
-      "EC・通販商品の出荷",
-      "企業向け発送・一斉発送",
-      "出荷データ・送り状対応",
-    ],
-  },
-  {
-    number: "03",
-    image: "seo-case-inspection.webp",
-    english: "INSPECTION",
-    title: "商品検品・品質確認",
-    text:
-      "入荷時や出荷前の商品確認、数量確認、外観検査など。必要な検品工程を組み込み、商品ごとの条件に合わせて作業を行います。",
-    points: [
-      "数量・品番確認",
-      "外観・パッケージ確認",
-      "出荷前チェック",
-      "検品結果の管理・報告",
-    ],
-  },
-  {
-    number: "04",
-    image: "seo-section-logistics-team.webp",
-    english: "VALUE-ADDED SERVICES",
-    title: "流通加工・セット組み",
-    text:
-      "シール貼り、セット組み、封入、箱組立、包装などの手作業に対応。複数工程をまとめてご依頼いただくことも、作業単体でのご相談も可能です。",
-    points: [
-      "シール貼り・ラベル貼付",
-      "セット組み・アッセンブリ",
-      "封入・包装・箱組立",
-      "内職作業・スポット作業",
-    ],
-  },
-  {
-    number: "05",
-    image: "seo-section-japan-fulfillment.webp",
-    english: "BULK OPERATIONS",
-    title: "大量発送・スポット案件",
-    text:
-      "キャンペーン、販促物、カード・印刷物などの大量封入や一斉発送。数量・納期・資材・配送条件を確認し、案件ごとの作業体制を組み立てます。",
-    points: [
-      "大量封入・セット作業",
-      "キャンペーン商品の発送",
-      "販促物・印刷物の一斉発送",
-      "繁忙期・短期案件の相談",
-    ],
-  },
-  {
-    number: "06",
-    image: "seo-charter-transport.webp",
-    english: "TRANSPORTATION",
-    title: "全国チャーター・輸送手配",
-    text:
-      "第一種貨物利用運送事業の登録を活かし、全国の輸送ネットワークでチャーター便を手配。軽貨物から大型車まで、荷物・車格・日時・積み降ろし条件に合わせて輸送を組み立てます。",
-    points: [
-      "国内輸送の手配",
-      "物量に応じた配送方法の検討",
-      "出荷・配送スケジュール調整",
-      "協力運送会社との連携",
-    ],
-  },
-  {
-    number: "07",
-    image: "seo-section-education-kitting.webp",
-    english: "EDUCATIONAL MATERIALS",
-    title: "教材・パンフレットの発送",
-    text: "学習塾・スクール・オンライン講座・セミナー運営会社様へ。教材やパンフレットの保管から丁合・折り・封入・セット組み・発送まで、必要な工程をまとめて承ります。",
-    points: ["教材の丁合・内容照合・セット組み", "案内用紙の折り・封入・同梱", "受講者様・教室への個別発送", "定期発送・一斉発送・365日対応のご相談"],
-  },
-  {
-    number: "08",
-    image: "seo-section-cardboard-supply.webp",
-    english: "CARDBOARD & PACKAGING",
-    title: "ダンボール・梱包資材",
-    text: "ダンボールの価格に自信があります。近隣の提携ダンボール会社との連携で、安くご提供できる体制を整えています。ダンボールのみのお見積り・ご購入も歓迎。現在の単価や仕様をもとに、コスト削減をご提案します。",
-    points: ["対象エリア：大阪・近隣府県", "ダンボール単体のお見積り・販売", "サイズ・硬さ・色・ロット数に合わせてご提案", "現在の購入価格・参考URLをもとに比較見積り"],
-  },
-
+    "number": "07",
+    "image": "seo-section-education-kitting.webp",
+    "english": "EDUCATIONAL MATERIALS",
+    "title": "教材・印刷物・パンフレット",
+    "text": "教材や印刷物の丁合・折り・封入から、セット組み・発送まで。印刷会社や広告代理店からの作業依頼も歓迎します。",
+    "points": [
+      "教材の丁合・内容照合",
+      "パンフレット・案内状の封入",
+      "受講者・教室への個別発送",
+      "定期発送・一斉発送"
+    ]
+  }
 ]
 
 const strengths = [
@@ -243,7 +247,7 @@ const warehouseInfo = [
   },
   {
     label: "対応業務",
-    value: "保管・検品・教材丁合・加工・梱包・発送",
+    value: "保管・検品・商品撮影・教材丁合・加工・梱包・発送",
   },
   {
     label: "出荷対応",
@@ -276,19 +280,19 @@ const photos = [
     src: "/images/seo-warehouse-operations-clean.webp",
     alt: "物流作業スペース",
     english: "OPERATIONS",
-    caption: "作業スペース",
+    caption: "作業スペース（イメージ）",
   },
   {
     src: "/images/seo-warehouse-dispatch-clean.webp",
     alt: "商品保管スペース",
     english: "STORAGE",
-    caption: "商品保管",
+    caption: "商品保管（イメージ）",
   },
   {
     src: "/images/seo-warehouse-processing-clean.webp",
     alt: "箱組立・流通加工の作業風景",
     english: "PROCESSING",
-    caption: "箱組立・流通加工",
+    caption: "箱組立・流通加工（イメージ）",
   },
 ]
 
@@ -383,9 +387,100 @@ export default function HomePage() {
 
         <nav aria-label="トップページ内の案内" className="border-b border-black/10 bg-white">
           <div className={`${container} flex flex-wrap gap-2 py-4`}>
-            {[["#operations-365","365日対応"],["#osaka-leadtime","大阪の強み"],["#business-matching","販路拡大支援"],["#services","サービス"],["#educational-logistics","教材発送"],["#case-studies","導入事例"],["#warehouse","倉庫・アクセス"],["#cardboard","ダンボール見積り"]].map(([href,text])=><a key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-black/10 px-4 py-2 text-xs font-bold text-zinc-700 transition hover:border-amber-400 hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-600">{text}</a>)}
+            {[["#services","内職・検品"],["#gifts","ギフト・セット組み"],["#spot","スポット・大量作業"],["#products","取扱商品"],["#international","国際物流"],["#fulfillment","発送代行"],["#warehouse","倉庫・保管"],["#case-studies","導入事例"],["#faq","よくある質問"]].map(([href,text]) => <a key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-black/10 px-4 py-2 text-xs font-bold text-zinc-700 hover:border-amber-400 hover:bg-amber-50">{text}</a>)}
           </div>
         </nav>
+
+        <section id="small-products" className="bg-white py-12 sm:py-20">
+          <div className={container}>
+            <p className={label}>SMALL PRODUCT LOGISTICS</p>
+            <h2 className={heading}>小さな商品に、強い物流。</h2>
+            <p className="mt-5 max-w-3xl text-base leading-8 text-zinc-700">内職・検品・流通加工・ギフト発送・商品撮影・保管・発送代行。スポットから継続案件まで、必要な作業を、必要な分だけ。小型商品の大量作業も歓迎します。</p>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {["内職・検品だけでもOK","ギフト・セット組み","スポット・継続歓迎","小型商品の大量作業","物流会社からの外注歓迎","商品撮影も相談可能"].map(item => <div key={item} className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-bold leading-6">{item}</div>)}
+            </div>
+            <Link href="/company#contact" className={`${button} mt-7 w-full sm:w-auto`}>物流のご相談・相見積もり →</Link>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 bg-white py-16 sm:py-24">
+          <div className={container}>
+            <p className={label}>OUR SERVICES</p>
+            <h2 id="services-heading" className={heading}>内職・検品・流通加工。<br />作業だけのご依頼も歓迎。</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-600">保管から発送まで一括でのご依頼も、検品やセット組みなど一部の工程だけでも。必要な工程だけでもお気軽にご相談ください。写真はサービスのイメージです。</p>
+            <div className="mt-8 grid items-start gap-4 sm:grid-cols-2">
+              {services.map(service=>(
+                <article id={`service-${service.number}`} key={service.number} className="scroll-mt-24 rounded-2xl border border-black/10 bg-[#fafaf9] p-5 sm:p-6">
+                  <div className="flex min-h-[60px] items-center gap-4">
+                    {service.image && <img decoding="async" src={`/images/${service.image}`} alt={`${service.title}のイメージ`} width={240} height={180} loading="lazy" className="h-20 w-24 shrink-0 rounded-xl object-cover sm:h-24 sm:w-32" />}<div className="min-w-0 flex-1"><span className="block text-[10px] font-bold tracking-[0.14em] text-amber-700">{service.number} / {service.english}</span><h3 className="mt-3 text-lg font-bold leading-7 sm:text-xl">{service.title}</h3></div>
+                  </div>
+                  <div className="mt-5 border-t border-black/10 pt-5">
+                    <p className="text-sm leading-8 text-zinc-600">{service.text}</p>
+                    <ul className="mt-4 space-y-2">{service.points.map(point=><li key={point} className="flex items-start gap-3 text-sm leading-7"><span aria-hidden="true" className="text-amber-700">✓</span><span>{point}</span></li>)}</ul>
+                    <Link href={service.number === "07" ? "/company?inquiry=education#contact" : "/company#contact"} className="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">この業務について相談する →</Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="gifts" className="scroll-mt-24 bg-zinc-950 py-14 text-white sm:py-20">
+          <div className={container}>
+            <p className={labelDark}>GIFT PACKING &amp; ASSEMBLY</p>
+            <h2 className={heading}>ひと手間かかる物流こそ、GAMIへ。</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-white/80 sm:text-base">ギフト包装・詰め合わせ・セット組み・特典封入から全国への個別発送まで。商品の仕様、包装方法、同梱物、納期に合わせて作業をご提案します。</p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {["企業の記念品・ノベルティ","化粧品・美容ギフト","キャラクターグッズ・限定セット","季節ギフト・定期便"].map(item => <article key={item} className="rounded-xl border border-white/20 bg-white/5 p-5"><h3 className="font-bold text-amber-300">{item}</h3></article>)}
+            </div>
+            <p className="mt-5 text-sm leading-7 text-white/75">セット組みだけ、包装だけ、発送だけでもご相談ください。特殊包装・資材・食品等は商品条件に応じて確認します。</p>
+            <Link href="/company#contact" className={`${button} mt-6 w-full sm:w-auto`}>ギフト・セット組みを相談する →</Link>
+          </div>
+        </section>
+
+        <section id="spot" className="scroll-mt-24 bg-white py-14 sm:py-20">
+          <div className={`${container} grid gap-7 lg:grid-cols-2 lg:items-center`}>
+            <div><p className={label}>SPOT &amp; BULK OPERATIONS</p><h2 className={heading}>1回だけでも、継続でも。<br />小型商品の大量案件も歓迎。</h2><p className="mt-5 text-sm leading-8 text-zinc-600">急な検品、発売前のセット組み、キャンペーンの一斉発送、繁忙期だけの作業。物流会社・印刷会社・広告代理店からの作業外注にも対応をご相談いただけます。数量・納期を確認し、協力会社と連携した体制をご提案します。</p><Link href="/company#contact" className={`${button} mt-6 w-full sm:w-auto`}>スポット作業・大量案件を相談する →</Link></div>
+            <SectionImage src="seo-section-logistics-team.webp" alt="内職・流通加工の作業イメージ" />
+          </div>
+        </section>
+
+        <section id="products" className="scroll-mt-24 py-14 sm:py-20">
+          <div className={container}>
+            <p className={label}>PRODUCTS &amp; INDUSTRIES</p><h2 className={heading}>小型商品の取り扱いに特化。</h2>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {["アパレル・衣類","帽子・ファッション小物","アクセサリー","生活雑貨・小型EC商品","化粧品・美容商材","アニメ・キャラクターグッズ","トレーディングカード","ノベルティ・販促品","印刷物・紙製品","教材・パンフレット"].map(item => <div key={item} className="rounded-xl border border-black/10 bg-white p-4 text-sm font-bold leading-6">{item}</div>)}
+            </div>
+            <p className="mt-6 text-sm leading-8 text-zinc-600">EC事業者・D2Cブランド・メーカー・商社・印刷会社・広告代理店・物流会社など、幅広い企業様からのご依頼を歓迎します。</p>
+          </div>
+        </section>
+
+        <section id="international" className="scroll-mt-24 bg-zinc-950 py-14 text-white sm:py-20">
+          <div className={container}>
+            <p className={labelDark}>JAPAN FULFILLMENT / INTERNATIONAL LOGISTICS</p>
+            <h2 className={heading}>海外から毎回発送するより、<br />日本に物流拠点を。</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-white/80 sm:text-base">海外から日本のお客様へ注文ごとに発送する代わりに、商品をまとめて輸入し、大阪のGAMIで在庫を保管。日本国内から発送することで、物流コストや配送時間の見直し、国内での返品・交換対応につながる場合があります。</p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-3">
+              {[{title:"01 海外から一括輸入",text:"輸入方法・通関後の倉庫納品を協力会社と相談。"},{title:"02 GAMI大阪で保管・加工",text:"検品・ラベル貼り・商品撮影・在庫管理など。"},{title:"03 日本国内へ発送",text:"注文ごとの発送・追跡情報・返品や交換品発送の相談。"}].map(item => <article key={item.title} className="rounded-xl border border-white/20 bg-white/5 p-5"><h3 className="font-bold text-amber-300">{item.title}</h3><p className="mt-3 text-sm leading-7 text-white/75">{item.text}</p></article>)}
+            </div>
+            <SectionImage src="seo-section-japan-fulfillment.webp" alt="海外商品の日本国内保管・発送を支える物流イメージ" dark />
+            <p className="mt-5 text-sm leading-8 text-white/75">日本市場に進出する海外企業、輸入販売事業者、日本から海外へ商品を届けたい企業へ。輸出入や国際輸送についても協力会社と連携し、商品・仕向地・規制・輸送条件に応じてご案内します。</p>
+            <p className="mt-3 text-xs leading-6 text-white/60">通関・輸入者の役割・規制対象品・返品対応の範囲は事前に確認します。費用や配送日数の削減を一律に保証するものではありません。</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row"><Link href="/company#contact" className={button}>輸出入・日本国内物流を相談する →</Link><Link href="/international" lang="en" className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-white/35 px-6 py-3 text-sm font-bold">English / Japan Fulfillment →</Link></div>
+          </div>
+        </section>
+
+        <section id="fulfillment" className="scroll-mt-24 bg-white py-14 sm:py-20">
+          <div className={`${container} grid gap-7 lg:grid-cols-2 lg:items-center`}>
+            <div><p className={label}>EC FULFILLMENT</p><h2 className={heading}>小型商品の発送代行・EC物流。</h2><p className="mt-5 text-sm leading-8 text-zinc-600">ピッキング・梱包・送り状作成から国内発送まで。小ロットの日々のEC出荷も、大量の一斉発送もご相談いただけます。</p><div className="mt-5 flex flex-wrap gap-2">{["ネコポス","ゆうパケット","60サイズ","80サイズ","100サイズ"].map(item => <span key={item} className="rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-bold">{item}</span>)}</div><p className="mt-4 text-xs leading-6 text-zinc-500">配送サービスは商品寸法・重量・内容物・契約条件に応じてご案内します。</p><Link href="/company#contact" className={`${button} mt-6 w-full sm:w-auto`}>発送代行を相談する →</Link></div>
+            <SectionImage src="seo-section-365-fulfillment.webp" alt="小型EC商品の梱包・発送作業イメージ" />
+          </div>
+        </section>
+
+        <section id="storage" className="scroll-mt-24 py-14 sm:py-20">
+          <div className={container}><p className={label}>WAREHOUSING</p><h2 className={heading}>1坪から、大阪に物流拠点を。</h2><p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-600">約100坪の自社倉庫を活用し、小ロット保管・一時保管・継続的な在庫管理をご提案。必要に応じて検品・商品撮影・流通加工・発送までまとめてご相談いただけます。</p><Link href="#warehouse" className={`${button} mt-6`}>大阪自社倉庫の詳細を見る →</Link></div>
+        </section>
 
         {/* 365-DAY OPERATIONS */}
         <section id="operations-365" aria-labelledby="operations-heading" className="scroll-mt-24 py-16 sm:py-24">
@@ -478,61 +573,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SERVICES */}
-        <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 bg-white py-16 sm:py-24">
-          <div className={container}>
-            <p className={label}>OUR SERVICES</p>
-            <h2 id="services-heading" className={heading}>必要な物流業務を、<br />必要なだけ。</h2>
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-600">保管から発送まで一括でのご依頼も、検品やセット組みなど一部の工程だけでも。必要なサービスを開いて、詳しい作業内容をご確認いただけます。写真はサービスのイメージです。</p>
-            <div className="mt-8 grid items-start gap-4 sm:grid-cols-2">
-              {services.map(service=>(
-                <details id={`service-${service.number}`} key={service.number} className="group scroll-mt-24 rounded-2xl border border-black/10 bg-[#fafaf9] p-5 sm:p-6">
-                  <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                    <img decoding="async" src={`/images/${service.image}`} alt={`${service.title}のイメージ`} width={240} height={180} loading="lazy" className="h-20 w-24 shrink-0 rounded-xl object-cover sm:h-24 sm:w-32" /><span className="min-w-0 flex-1"><span className="block text-[10px] font-bold tracking-[0.14em] text-amber-700">{service.number} / {service.english}</span><span className="mt-3 block text-lg font-bold leading-7 sm:text-xl">{service.title}</span></span>
-                    <span aria-hidden="true" className="shrink-0 text-2xl text-amber-700 group-open:rotate-45">+</span>
-                  </summary>
-                  <div className="mt-5 border-t border-black/10 pt-5">
-                    <p className="text-sm leading-8 text-zinc-600">{service.text}</p>
-                    <ul className="mt-4 space-y-2">{service.points.map(point=><li key={point} className="flex items-start gap-3 text-sm leading-7"><span aria-hidden="true" className="text-amber-700">✓</span><span>{point}</span></li>)}</ul>
-                    <Link href={service.number === "06" ? "/company?inquiry=transport#contact" : service.number === "08" ? "/company?inquiry=cardboard#contact" : service.number === "07" ? "/company?inquiry=education#contact" : "/company#contact"} className="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">この業務について相談する →</Link>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* EDUCATIONAL LOGISTICS */}
-        <section id="educational-logistics" aria-labelledby="education-heading" className="scroll-mt-24 bg-zinc-950 py-16 text-white sm:py-24">
-          <div className={`${container} grid gap-8 lg:grid-cols-2 lg:items-center`}>
-            <div>
-              <p className={labelDark}>EDUCATIONAL LOGISTICS</p>
-              <h2 id="education-heading" className={heading}>
-                教材の準備と発送を任せて、<br />授業・講座の運営に集中。
-              </h2>
-              <p className="mt-5 text-sm leading-8 text-white/75">
-                学習塾・スクール・オンライン講座・セミナー運営会社様へ。
-                教材やパンフレットの保管、丁合・セット組み、梱包・発送まで、まとめてご相談いただけます。
-              </p>
-              <Link href="/company?inquiry=education#contact" className={`${button} mt-7`}>教材・パンフレットの発送を相談する →</Link>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="sm:col-span-2"><SectionImage src="seo-section-education-kitting.webp" alt="教材の丁合・セット組みと発送準備のイメージ" dark /></div>
-              {[
-                { title: "教材の丁合・セット組み", text: "講座・コースごとに必要な教材を順番にまとめ、案内状なども同梱。" },
-                { title: "受講者への個別発送", text: "継続的な教材発送や、開講に合わせた一斉発送をご相談いただけます。" },
-                { title: "教室への小分け発送", text: "パンフレットなどを指定部数に分けて、全国の教室・拠点へ発送。" },
-                { title: "印刷会社から直送・保管", text: "入荷後の保管から作業・出荷まで、必要な工程を組み立てます。" },
-              ].map((item) => (
-                <article key={item.title} className="rounded-2xl border border-white/15 bg-white/5 p-5">
-                  <h3 className="text-base font-bold text-amber-300">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-white/70">{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* CASE STUDY SLIDER — swipe, horizontal scroll and numbered links */}
         <section id="case-studies" aria-labelledby="cases-heading" className="scroll-mt-24 py-16 sm:py-24">
           <div className={container}>
@@ -600,46 +640,95 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* NATIONWIDE CHARTER */}
-        <section id="charter-transport" aria-labelledby="charter-heading" className="scroll-mt-24 bg-white py-16 sm:py-24">
-          <div className={`${container} grid gap-8 lg:grid-cols-2`}>
+        {/* EDUCATIONAL LOGISTICS */}
+        <section id="educational-logistics" aria-labelledby="education-heading" className="scroll-mt-24 bg-zinc-950 py-16 text-white sm:py-24">
+          <div className={`${container} grid gap-8 lg:grid-cols-2 lg:items-center`}>
             <div>
-              <p className={label}>NATIONWIDE CHARTER TRANSPORT</p>
-              <h2 id="charter-heading" className={heading}>全国のチャーター便を、<br />荷物に合う車格で手配。</h2>
-              <p className="mt-5 text-sm leading-8 text-zinc-600">第一種貨物利用運送事業の登録と、全国の協力輸送ネットワークを活かし、軽貨物・2t・4t・大型車など、車格を問わずご相談を承ります。スポット輸送から定期便まで、集荷先・納品先・物量・日時に合わせて手配します。</p>
-              <p className="mt-3 text-sm leading-8 text-zinc-600">「この区間はいくら？」「今の運賃を見直したい」も歓迎です。現在の運賃や希望予算が分かれば、比較しやすい条件でお見積りします。金額が未定でも、お気軽にご相談ください。</p>
-              <p className="mt-3 text-xs leading-6 text-zinc-500">配車可否・料金は、空車状況、車両条件、日時、経路、積み降ろし作業などを確認してご案内します。</p>
-              <Link href="/company?inquiry=transport#contact" className={`${button} mt-6`}>チャーター便・輸送費を見積もる →</Link>
+              <p className={labelDark}>EDUCATIONAL LOGISTICS</p>
+              <h2 id="education-heading" className={heading}>
+                教材の準備と発送を任せて、<br />授業・講座の運営に集中。
+              </h2>
+              <p className="mt-5 text-sm leading-8 text-white/75">
+                学習塾・スクール・オンライン講座・セミナー運営会社様へ。
+                教材やパンフレットの保管、丁合・セット組み、梱包・発送まで、まとめてご相談いただけます。
+              </p>
+              <Link href="/company?inquiry=education#contact" className={`${button} mt-7`}>教材・パンフレットの発送を相談する →</Link>
             </div>
-            <div className="overflow-hidden rounded-2xl border border-amber-200 bg-amber-50">
-              <figure><img decoding="async" src="/images/seo-charter-transport.webp" alt="軽貨物・中型トラック・大型トラックによる輸送手配のイメージ" width={1536} height={1024} loading="lazy" className="aspect-[16/9] w-full object-cover" /><figcaption className="px-6 pt-3 text-xs leading-6 text-zinc-500">輸送手配のイメージです。掲載車両は自社保有車両を示すものではありません。</figcaption></figure>
-              <div className="p-6 sm:p-8">
-              <h3 className="text-xl font-bold">まずは、この条件をお知らせください。</h3>
-              <ul className="mt-5 space-y-3 text-sm leading-7">{["集荷先・納品先（市区町村まででも可）", "集荷日・納品日・時間帯", "荷物の種類・個数・寸法・総重量", "希望車格・車両設備（未定でも可）", "手積み・フォークリフトなどの作業条件", "現在の運賃・希望予算（任意）"].map(item=><li key={item}>✓ {item}</li>)}</ul>
-              <p className="mt-5 text-xs leading-6 text-zinc-600">運賃は税込・税別、高速代や作業費の込み・別も分かると、より比較しやすくなります。</p>
-              </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="sm:col-span-2"><SectionImage src="seo-section-education-kitting.webp" alt="教材の丁合・セット組みと発送準備のイメージ" dark /></div>
+              {[
+                { title: "教材の丁合・セット組み", text: "講座・コースごとに必要な教材を順番にまとめ、案内状なども同梱。" },
+                { title: "受講者への個別発送", text: "継続的な教材発送や、開講に合わせた一斉発送をご相談いただけます。" },
+                { title: "教室への小分け発送", text: "パンフレットなどを指定部数に分けて、全国の教室・拠点へ発送。" },
+                { title: "印刷会社から直送・保管", text: "入荷後の保管から作業・出荷まで、必要な工程を組み立てます。" },
+              ].map((item) => (
+                <article key={item.title} className="rounded-2xl border border-white/15 bg-white/5 p-5">
+                  <h3 className="text-base font-bold text-amber-300">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-white/70">{item.text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* CARDBOARD QUOTE */}
-        <section id="cardboard" aria-labelledby="cardboard-heading" className="scroll-mt-24 bg-zinc-950 py-16 text-white sm:py-24">
-          <div className={`${container} grid gap-8 lg:grid-cols-2 lg:items-center`}>
-            <div>
-<SectionImage src="seo-section-cardboard-supply.webp" alt="サイズ・材質に合わせて選べるダンボール資材のイメージ" dark />
-              <p className={`${labelDark} mt-5`}>PACKAGING COSTS</p>
-              <h2 id="cardboard-heading" className={heading}>ダンボールを、もっと安く。<br />価格に自信があります。</h2>
-              <p className="mt-5 text-sm leading-8 text-white/75">近隣の提携ダンボール会社との連携により、安くご提供できる体制を整えています。今お使いのダンボールと、ぜひ価格を比べてください。ダンボールのみのご購入も承ります。</p>
+        {/* WAREHOUSE & ACCESS */}
+        <section id="warehouse" aria-labelledby="warehouse-heading" className="scroll-mt-24 bg-white py-16 sm:py-24">
+          <div className={container}>
+            <span id="osaka-base" className="block scroll-mt-24" />
+            <span id="osaka" className="block scroll-mt-24" />
+            <p className={label}>GAMI OSAKA BASE</p>
+            <h2 id="warehouse-heading" className={heading}>御社の物流拠点を、<br />大阪に。</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-600">大阪府守口市の約100坪の自社倉庫。1坪からの保管相談をはじめ、検品・加工・梱包・発送まで。自社で倉庫を新設せずに、お客様の物流拠点として活用いただくこともご相談可能です。</p>
+            <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
+              {photos.map(photo=>(
+                <figure key={photo.src} className="overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]">
+                  <img decoding="async" src={photo.src} alt={photo.alt} width={900} height={675} loading="lazy" className="aspect-[4/3] w-full object-cover object-center" />
+                  <figcaption className="px-4 py-3 text-xs font-semibold leading-6 sm:text-sm">{photo.caption}</figcaption>
+                </figure>
+              ))}
             </div>
-            <div className="rounded-2xl border border-amber-400/35 bg-white/5 p-6 sm:p-8">
-              <h3 className="text-xl font-bold leading-9 text-amber-300 sm:text-2xl">ダンボールだけの<br />お見積りも大歓迎。</h3>
-              <p className="mt-4 text-sm leading-8 text-white/75">3辺合計サイズ・硬さ・色・現在の購入価格・ロット数を、分かる範囲でお知らせください。購入先や商品ページのURLがあれば、比較見積りの参考にいたします。</p>
-              <p className="mt-4 rounded-xl border border-amber-400/40 bg-amber-400/10 p-4 text-sm font-bold leading-7 text-amber-200">対象エリア：大阪・近隣府県<br /><span className="text-xs font-normal">納品先・数量に応じて配送可否とお見積りを確認します。</span></p>
-              <Link href="/company?inquiry=cardboard#contact" className={`${button} mt-6`}>ダンボールの見積りを依頼する →</Link>
-              <p className="mt-3 text-xs leading-6 text-white/60">フォームで「ダンボール単体のお見積り」をお選びください。</p>
+            <div className="mt-8 grid gap-5 lg:grid-cols-2">
+              <section aria-labelledby="facility-info-title" className="rounded-2xl border border-black/10 bg-[#fafaf9] p-5 sm:p-6">
+                <h3 id="facility-info-title" className="text-lg font-bold">大阪倉庫について</h3>
+                <dl className="mt-4">{warehouseInfo.map(item=><div key={item.label} className="grid grid-cols-[80px_minmax(0,1fr)] gap-3 border-t border-black/10 py-3 text-sm sm:grid-cols-[110px_minmax(0,1fr)]"><dt className="font-semibold text-zinc-500">{item.label}</dt><dd className="min-w-0 break-words leading-7">{item.value}</dd></div>)}</dl>
+                <p className="mt-3 text-xs leading-6 text-zinc-500">保管量や作業内容、ご希望の運用に合わせてご提案します。拠点としてのご利用条件は、事前にご相談ください。</p>
+              </section>
+              <section id="access" aria-labelledby="access-title" className="scroll-mt-24 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
+                <h3 id="access-title" className="text-lg font-bold">所在地・アクセス</h3>
+                <p className="mt-3 text-sm leading-7 text-zinc-600">GAMI OSAKA BASE<br />〒570-0003 大阪府守口市大日町1-8-18</p>
+                <iframe title="GAMI OSAKA BASEの所在地" src="https://www.google.com/maps?q=大阪府守口市大日町1-8-18&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="mt-4 h-[240px] w-full rounded-xl border-0 sm:h-[300px]" />
+                <a href="https://www.google.com/maps/search/?api=1&query=大阪府守口市大日町1-8-18" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">Googleマップで開く ↗</a>
+              </section>
             </div>
+            <section id="network" aria-labelledby="network-title" className="mt-8 scroll-mt-24 border-t border-black/10 pt-7">
+              <p className={label}>PARTNER NETWORK</p>
+              <h3 id="network-title" className="mt-3 text-lg font-bold">必要な作業に合わせて、福岡・神戸とも連携。</h3>
+              <p className="mt-3 text-sm leading-8 text-zinc-600">GAMIの自社倉庫は大阪にあります。案件の内容に応じて、福岡・神戸の協力会社とも連携します。</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <a href="https://www.maxexpress.co.jp/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 rounded-xl border border-black/10 px-4 py-4 transition hover:border-amber-400"><span><span className="text-xs font-bold text-amber-700">福岡の協力会社</span><span className="mt-1 block text-sm font-semibold">株式会社マックスエクスプレス</span></span><span aria-hidden="true">↗</span></a>
+                <a href="https://www.s-grow.co.jp/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 rounded-xl border border-black/10 px-4 py-4 transition hover:border-amber-400"><span><span className="text-xs font-bold text-amber-700">神戸の協力会社</span><span className="mt-1 block text-sm font-semibold">株式会社エスグロー</span></span><span aria-hidden="true">↗</span></a>
+              </div>
+            </section>
+            <Link href="/company#contact" className={`${button} mt-7`}>大阪拠点の利用を相談する →</Link>
           </div>
         </section>
+
+        <section id="flow" className="scroll-mt-24 bg-white py-14 sm:py-20">
+          <div className={container}><p className={label}>HOW TO START</p><h2 className={heading}>ご利用の流れ</h2><ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[{title:"お問い合わせ",text:"商品・数量・希望納期を分かる範囲で。"},{title:"条件確認・ご提案",text:"仕様・作業工程・物流条件を確認。"},{title:"お見積り・準備",text:"料金・納期・作業方法を取り決め。"},{title:"作業・発送開始",text:"合意した条件で作業を進めます。"}].map((item,i)=><li key={item.title} className="rounded-xl border border-black/10 p-5"><p className={label}>0{i+1}</p><h3 className="mt-3 font-bold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-600">{item.text}</p></li>)}</ol></div>
+        </section>
+        <section id="faq" className="scroll-mt-24 py-14 sm:py-20">
+          <div className={container}><p className={label}>FAQ</p><h2 className={heading}>よくある質問</h2><div className="mt-7 space-y-3">{[
+            ["内職や検品だけでも依頼できますか？","はい。保管や発送を伴わない内職・検品・流通加工だけのご依頼も歓迎します。"],
+            ["スポット・短期・大量の案件は可能ですか？","はい。小型商品の単発作業・短期作業・継続作業を歓迎します。数量・納期・作業条件を確認してご提案します。"],
+            ["ギフト包装やセット組みはできますか？","ギフト梱包・詰め合わせ・特典封入・セット組みをご相談いただけます。資材や仕様は個別に確認します。"],
+            ["商品写真撮影も依頼できますか？","はい。商品写真撮影も承ります。撮影内容・納品仕様はご相談ください。"],
+            ["海外企業ですが日本で保管・発送できますか？","はい。海外からの商品受け入れ、国内保管・検品・発送のご相談を承ります。輸出入条件や商品規制は事前に確認します。"],
+            ["他の物流会社との相見積もりは可能ですか？","歓迎します。現在の作業内容・費用が分かる範囲でお知らせください。価格だけでなく作業品質や物流全体の条件を踏まえてご提案します。"],
+            ["詳細が決まっていなくても相談できますか？","はい。商品・数量・納期が未定でもお気軽にご相談ください。"],
+            ["物流会社や広告代理店からの依頼も可能ですか？","物流業務の外注・販促品の作業などのご依頼を歓迎します。営業・勧誘目的の連絡はご遠慮ください。"]
+          ].map(([q,a])=><details key={q} className="group rounded-xl border border-black/10 bg-white p-5"><summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">{q}<span aria-hidden="true" className="text-xl text-amber-700 group-open:rotate-45">+</span></summary><p className="mt-3 text-sm leading-8 text-zinc-600">{a}</p></details>)}</div></div>
+        </section>
+        <section id="company" className="scroll-mt-24 bg-white py-12 sm:py-16"><div className={container}><p className={label}>COMPANY</p><h2 className={heading}>株式会社GAMI</h2><p className="mt-4 text-sm leading-8 text-zinc-600">大阪府守口市大日町1-8-18。現場との距離の近さを活かし、小型商品の物流を支えます。</p><Link href="/company" className={`${button} mt-5`}>会社概要を見る →</Link></div></section>
 
         {/* TEAM */}
         <section className="py-16 sm:py-24">
@@ -730,82 +819,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* BUSINESS MATCHING & GROWTH SUPPORT */}
-        <section id="business-matching" aria-labelledby="matching-heading" className="scroll-mt-24 bg-zinc-950 py-16 text-white sm:py-24">
-          <div className={container}>
-            <p className={labelDark}>BUSINESS MATCHING &amp; GROWTH SUPPORT</p>
-            <h2 id="matching-heading" className={heading}>物流の枠を超えて、<br /><span className="text-amber-400">ビジネスの可能性もつなぐ。</span></h2>
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-white/75 sm:text-base">
-              販路拡大、企業間マッチング、協業・事業連携から物流まで。GAMIは、お客様の事業の新しい可能性を一緒に考えます。
-            </p>
-            <div className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-white shadow-xl">
-              <img
-                src="/images/business-matching.png"
-                alt="販路拡大・ビジネスマッチング支援のイメージ。新たな販売先のご紹介、販売チャネルの拡大、企業同士のマッチング、物流までの一貫サポート。"
-                width={1536}
-                height={1024}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full"
-              />
-            </div>
-            <p className="mt-3 text-xs text-white/50">※画像はサービス内容を表現したイメージです。実際の商談風景ではありません。</p>
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-white/75">
-              ご紹介やマッチングは、案件内容・双方のご意向・ネットワークの状況に応じて個別に検討します。取引成立や売上向上を保証するものではありません。
-            </p>
-            <Link href="/company?inquiry=business-matching#contact" className={`${button} mt-7`}>販路拡大・協業について相談する →</Link>
-          </div>
-        </section>
-
-        {/* WAREHOUSE & ACCESS */}
-        <section id="warehouse" aria-labelledby="warehouse-heading" className="scroll-mt-24 bg-white py-16 sm:py-24">
-          <div className={container}>
-            <span id="osaka-base" className="block scroll-mt-24" />
-            <span id="osaka" className="block scroll-mt-24" />
-            <p className={label}>GAMI OSAKA BASE</p>
-            <h2 id="warehouse-heading" className={heading}>御社の物流拠点を、<br />大阪に。</h2>
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-600">大阪府守口市の約100坪の自社倉庫。1坪からの保管相談をはじめ、検品・加工・梱包・発送まで。自社で倉庫を新設せずに、お客様の物流拠点として活用いただくこともご相談可能です。</p>
-            <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
-              {photos.map(photo=>(
-                <figure key={photo.src} className="overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]">
-                  <img decoding="async" src={photo.src} alt={photo.alt} width={900} height={675} loading="lazy" className="aspect-[4/3] w-full object-cover object-center" />
-                  <figcaption className="px-4 py-3 text-xs font-semibold leading-6 sm:text-sm">{photo.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="mt-8 grid gap-5 lg:grid-cols-2">
-              <section aria-labelledby="facility-info-title" className="rounded-2xl border border-black/10 bg-[#fafaf9] p-5 sm:p-6">
-                <h3 id="facility-info-title" className="text-lg font-bold">大阪倉庫について</h3>
-                <dl className="mt-4">{warehouseInfo.map(item=><div key={item.label} className="grid grid-cols-[80px_minmax(0,1fr)] gap-3 border-t border-black/10 py-3 text-sm sm:grid-cols-[110px_minmax(0,1fr)]"><dt className="font-semibold text-zinc-500">{item.label}</dt><dd className="min-w-0 break-words leading-7">{item.value}</dd></div>)}</dl>
-                <p className="mt-3 text-xs leading-6 text-zinc-500">保管量や作業内容、ご希望の運用に合わせてご提案します。拠点としてのご利用条件は、事前にご相談ください。</p>
-              </section>
-              <section id="access" aria-labelledby="access-title" className="scroll-mt-24 rounded-2xl border border-black/10 bg-white p-5 sm:p-6">
-                <h3 id="access-title" className="text-lg font-bold">所在地・アクセス</h3>
-                <p className="mt-3 text-sm leading-7 text-zinc-600">GAMI OSAKA BASE<br />〒570-0003 大阪府守口市大日町1-8-18</p>
-                <iframe title="GAMI OSAKA BASEの所在地" src="https://www.google.com/maps?q=大阪府守口市大日町1-8-18&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="mt-4 h-[240px] w-full rounded-xl border-0 sm:h-[300px]" />
-                <a href="https://www.google.com/maps/search/?api=1&query=大阪府守口市大日町1-8-18" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">Googleマップで開く ↗</a>
-              </section>
-            </div>
-            <section id="network" aria-labelledby="network-title" className="mt-8 scroll-mt-24 border-t border-black/10 pt-7">
-              <p className={label}>PARTNER NETWORK</p>
-              <h3 id="network-title" className="mt-3 text-lg font-bold">必要な作業に合わせて、福岡・神戸とも連携。</h3>
-              <p className="mt-3 text-sm leading-8 text-zinc-600">GAMIの自社倉庫は大阪にあります。案件の内容に応じて、福岡・神戸の協力会社とも連携します。</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <a href="https://www.maxexpress.co.jp/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 rounded-xl border border-black/10 px-4 py-4 transition hover:border-amber-400"><span><span className="text-xs font-bold text-amber-700">福岡の協力会社</span><span className="mt-1 block text-sm font-semibold">株式会社マックスエクスプレス</span></span><span aria-hidden="true">↗</span></a>
-                <a href="https://www.s-grow.co.jp/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 rounded-xl border border-black/10 px-4 py-4 transition hover:border-amber-400"><span><span className="text-xs font-bold text-amber-700">神戸の協力会社</span><span className="mt-1 block text-sm font-semibold">株式会社エスグロー</span></span><span aria-hidden="true">↗</span></a>
-              </div>
-            </section>
-            <Link href="/company#contact" className={`${button} mt-7`}>大阪拠点の利用を相談する →</Link>
-          </div>
-        </section>
-
-        {/* ENGLISH ENTRANCE */}
-        <section className="bg-white py-12 sm:py-16">
-          <div className={`${container} grid gap-7 lg:grid-cols-2 lg:items-center`}>
-            <div><SectionImage src="seo-section-japan-fulfillment.webp" alt="海外企業の商品の受入れから日本国内発送までを支える物流イメージ" /></div>
-            <div><p className={label}>JAPAN FULFILLMENT</p><h2 className="mt-3 text-xl font-bold sm:text-2xl">海外企業の日本国内物流も、ご相談ください。</h2><p lang="en" className="mt-3 text-sm leading-7 text-zinc-600">Warehousing, kitting, packing and domestic shipping in Japan.</p><Link href="/international" className={`${button} mt-6`}>ENGLISH / Japan Fulfillment →</Link></div>
-          </div>
-        </section>
+        <section className="bg-white py-10"><div className={container}><h2 className="text-lg font-bold">その他の物流関連サービス</h2><div className="mt-4 grid gap-3 sm:grid-cols-2"><article id="charter-transport" className="scroll-mt-24 rounded-xl border border-black/10 p-5"><span id="service-06"/><h3 className="font-bold">輸送手配</h3><p className="mt-2 text-sm leading-7 text-zinc-600">第一種貨物利用運送事業の登録を活かし、物流業務に伴う輸送手配もご相談いただけます。</p><Link href="/company?inquiry=transport#contact" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800">輸送を相談する →</Link></article><article id="cardboard" className="scroll-mt-24 rounded-xl border border-black/10 p-5"><span id="service-08"/><h3 className="font-bold">ダンボール・梱包資材</h3><p className="mt-2 text-sm leading-7 text-zinc-600">大阪・近隣府県への梱包資材のお見積りも承ります。仕様・数量・納品条件に応じてご案内します。</p><Link href="/company?inquiry=cardboard#contact" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800">資材を相談する →</Link></article></div></div></section>
 
         {/* NEXT STEPS */}
         <section aria-labelledby="next-step-heading" className="bg-zinc-950 py-16 text-white sm:py-24">
@@ -813,11 +827,12 @@ export default function HomePage() {
             <p className={labelDark}>LET’S TALK</p>
             <div className="max-w-3xl"><SectionImage src="seo-section-logistics-consultation.webp" alt="商品や梱包条件を確認する物流相談のイメージ" dark /></div>
             <h2 id="next-step-heading" className={heading}>「これ頼める？」<br />その一言から、始めましょう。</h2>
-            <p className="mt-5 max-w-2xl text-sm leading-8 text-white/75">商品・数量・希望時期を、分かる範囲でお知らせください。具体的な作業内容や費用は、お客様のご要望を伺いながら整理します。</p>
+            <p className="mt-5 max-w-2xl text-sm leading-8 text-white/75">商品・数量・希望時期を、分かる範囲でお知らせください。相見積もり・作業だけのご依頼も歓迎します。具体的な作業内容や費用は、お客様のご要望を伺いながら整理します。</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/company#contact" className={button}>見積り・物流相談 →</Link>
               <Link href="/#operations-365" className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-white/30 px-6 py-3 text-sm font-bold hover:bg-white/10">365日対応の進め方を見る →</Link>
             </div>
+            <p className="mt-5 text-xs leading-6 text-white/60">営業・勧誘を目的としたお問い合わせはご遠慮ください。物流業務の発注・外注に関するご相談は歓迎します。</p>
           </div>
         </section>
       </main>
