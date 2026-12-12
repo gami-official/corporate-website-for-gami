@@ -8,14 +8,14 @@ import { MetricsBar } from "@/components/metrics-bar"
 export const metadata: Metadata = {
   title: { absolute: "Japan Fulfillment & 3PL | Local Inventory, Kitting & Shipping | GAMI" },
   description:
-    "Store inventory in Japan and ship locally with GAMI in Osaka. Small-product fulfillment, inspection, gift packing, kitting, product photography, bulk shipping and import/export coordination. One-time and ongoing projects welcome.",
+    "Store inventory in Japan and ship locally with GAMI in Osaka. Small-product fulfillment, inspection, gift packing, kitting, bulk shipping and import/export coordination. One-time and ongoing projects welcome.",
   keywords: [
     "Japan fulfillment", "Japan 3PL", "Japan warehousing", "Japan shipping partner",
     "fulfillment services Japan", "Japan pick and pack", "Japan domestic shipping",
     "Japan logistics partner", "Japan PR kit fulfillment", "Japan bulk mailing",
     "Osaka fulfillment center", "Japan ecommerce fulfillment",
     "Japan local inventory", "Japan gift fulfillment", "Japan kitting services",
-    "Japan returns handling", "Japan product photography", "Japan import logistics",
+    "Japan returns handling", "Japan import logistics",
   ],
   alternates: {
     canonical: "https://www.gamigami.net/international",
@@ -148,7 +148,6 @@ const services = [
   { title: "Inspection & Labeling", image: "seo-case-inspection.webp", body: "Appearance and quantity checks, sorting, labeling, tagging and repacking. Work-only projects welcome." },
   { title: "Gift Packing & Kitting", image: null, body: "Gift sets, PR kits, promotional inserts, subscription boxes and recipient-specific packing." },
   { title: "Bulk & One-Time Shipping", image: "seo-section-japan-fulfillment.webp", body: "Product launches, trading cards, collectibles and campaign mailings. Large volumes are reviewed against capacity and deadlines." },
-  { title: "Product Photography", image: null, body: "Product images for ecommerce listings, coordinated with your logistics operations. Scope and deliverables are agreed individually." },
 ]
 const faq = [
   { q: "Can GAMI handle customs clearance or act as importer of record?", a: "Import and export arrangements can be discussed with logistics partners. Importer responsibilities, customs clearance, duties, taxes and product compliance must be agreed before shipment. GAMI does not automatically assume these roles." },
