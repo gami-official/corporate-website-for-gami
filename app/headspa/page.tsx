@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation"
 
-export default function HeadSpaRedirectPage() {
-  redirect("/headspa-franchise")
+import { notFound } from "next/navigation"
+
+export default function HeadSpaPage() {
+  notFound()
 }
