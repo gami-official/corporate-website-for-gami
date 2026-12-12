@@ -14,65 +14,23 @@ type Language = "ja" | "en"
 type ContactFormProps = { language?: Language }
 
 const inquiryTypes = [
-  { value: "ギフト梱包・発送の相談", ja: "ギフト梱包・発送の相談", en: "Gift packing and fulfillment" },
-  { value: "商品写真撮影の相談", ja: "商品写真撮影の相談", en: "Product photography" },
-  { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "国際物流・輸出入・日本国内物流拠点の相談", en: "International logistics / import, export and Japan inventory base" },
-  { value: "物流会社からの作業外注の相談", ja: "物流会社からの作業外注の相談", en: "Outsourcing for logistics providers" },
-  { value: "物流費・作業費の比較見積り", ja: "物流費・作業費の比較見積り", en: "Logistics cost comparison" },
-
-  {
-    value: "物流・発送代行の相談",
-    ja: "物流・発送代行の相談",
-    en: "Logistics and fulfillment",
-  },
-  { value: "365日対応・土日祝・年末年始の出荷相談", ja: "365日対応・土日祝・年末年始の出荷相談", en: "365-day fulfillment / weekend and New Year dispatch" },
-  {
-    value: "倉庫保管・流通加工の相談",
-    ja: "倉庫保管・流通加工の相談",
-    en: "Warehousing and value-added services",
-  },
-  {
-    value: "教材・パンフレット発送の相談",
-    ja: "教材・パンフレット発送の相談",
-    en: "Educational materials and brochure fulfillment",
-  },
-  {
-    value: "検品・品質チェックの相談",
-    ja: "検品・品質チェックの相談",
-    en: "Inspection and quality checks",
-  },
-  { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材の検品・セット組み", en: "Cosmetics and beauty product inspection / kitting" },
-  {
-    value: "シール貼り・セット組み・内職作業の相談",
-    ja: "シール貼り・セット組み・内職作業の相談",
-    en: "Labeling, kitting and assembly",
-  },
-  {
-    value: "大量発送・封入・梱包の相談",
-    ja: "大量発送・封入・梱包の相談",
-    en: "High-volume mailing, inserting and packing",
-  },
-  {
-    value: "スポット出荷・急ぎ案件の相談",
-    ja: "スポット出荷・急ぎ案件の相談",
-    en: "One-time or urgent shipments",
-  },
-  { value: "全国チャーター・輸送費のお見積り", ja: "全国チャーター・輸送費のお見積り", en: "Nationwide charter transport / freight quote" },
-  {
-    value: "ダンボール単体のお見積り",
-    ja: "ダンボール単体のお見積り",
-    en: "Cardboard boxes only — request a quote",
-  },
-  {
-    value: "依頼内容がまだ決まっていない",
-    ja: "依頼内容がまだ決まっていない",
-    en: "Requirements not yet finalized",
-  },
-  {
-    value: "その他の物流相談",
-    ja: "その他の物流相談",
-    en: "Other logistics inquiries",
-  },
+  { value: "物流・発送代行の相談", ja: "発送代行・EC物流", en: "Logistics and fulfillment" },
+  { value: "シール貼り・セット組み・内職作業の相談", ja: "内職・流通加工・セット組み", en: "Labeling, kitting and assembly" },
+  { value: "検品・品質チェックの相談", ja: "商品検品・仕分け", en: "Inspection and quality checks" },
+  { value: "ギフト梱包・発送の相談", ja: "ギフト梱包・発送", en: "Gift packing and fulfillment" },
+  { value: "大量発送・封入・梱包の相談", ja: "大量発送・封入", en: "High-volume mailing, inserting and packing" },
+  { value: "スポット出荷・急ぎ案件の相談", ja: "スポット・急ぎ案件", en: "One-time or urgent shipments" },
+  { value: "物流費・作業費の比較見積り", ja: "コスト・スピード・比較見積り", en: "Logistics cost comparison" },
+  { value: "倉庫保管・流通加工の相談", ja: "商品保管・在庫管理", en: "Warehousing and value-added services" },
+  { value: "商品写真撮影の相談", ja: "商品写真撮影", en: "Product photography" },
+  { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材", en: "Cosmetics and beauty product inspection / kitting" },
+  { value: "物流会社からの作業外注の相談", ja: "物流会社からの作業外注", en: "Outsourcing for logistics providers" },
+  { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "国際物流・輸出入", en: "International logistics / import, export and Japan inventory base" },
+  { value: "365日対応・土日祝・年末年始の出荷相談", ja: "365日発送", en: "365-day fulfillment / weekend and New Year dispatch" },
+  { value: "全国チャーター・輸送費のお見積り", ja: "輸送・チャーター便", en: "Nationwide charter transport / freight quote" },
+  { value: "ダンボール単体のお見積り", ja: "段ボールのお見積り", en: "Cardboard boxes only — request a quote" },
+  { value: "依頼内容がまだ決まっていない", ja: "依頼内容が未定", en: "Requirements not yet finalized" },
+  { value: "その他の物流相談", ja: "その他の物流相談", en: "Other logistics inquiries" },
 ]
 
 const cardboardFields = [
@@ -227,9 +185,6 @@ const inputClass =
 
 const copy = {
   ja: {
-    title: "小さなご依頼も、大規模案件も。まずはご相談ください。",
-    intro:
-      "内職・検品・流通加工・ギフト発送・商品撮影・保管・EC物流・国際物流のお見積りを承ります。案件詳細が未定でもご相談ください。",
     legend: "物流業務のご相談フォーム",
     name: "お名前（必須）",
     namePlaceholder: "山田 太郎",
@@ -255,10 +210,6 @@ const copy = {
       "内容を確認し、担当よりご連絡します。",
   },
   en: {
-    title:
-      "From small shipments to large-scale projects — talk to us.",
-    intro:
-      "Request a quote for inspection, kitting, gift fulfillment, photography, storage, ecommerce fulfillment or international logistics. Early-stage inquiries are welcome.",
     legend: "Logistics inquiry form",
     name: "Your name (required)",
     namePlaceholder: "Your full name",
@@ -308,7 +259,7 @@ export function ContactForm({
       transport: "全国チャーター・輸送費のお見積り",
       beauty: "化粧品・美容商材の検品・セット組み",
       cardboard: "ダンボール単体のお見積り",
-      education: "教材・パンフレット発送の相談",
+
       gift: "ギフト梱包・発送の相談",
       photography: "商品写真撮影の相談",
       international: "国際物流・輸出入・日本国内物流拠点の相談",
@@ -320,18 +271,12 @@ export function ContactForm({
     }
     const applyInquiry = () => {
       const value = selections[new URLSearchParams(window.location.search).get("inquiry") || ""]
-      if (value) setInquiryType(value)
+      setInquiryType(value || "")
     }
     applyInquiry()
     window.addEventListener("popstate", applyInquiry)
     return () => window.removeEventListener("popstate", applyInquiry)
   }, [])
-
-  const messagePlaceholder = isCardboardQuote
-    ? language === "ja"
-      ? "例：ダンボールのみの見積りを希望します。\n箱の内寸：縦×横×高さ（mm）／宅配60サイズなど\n必要数量：500枚\n納品先：大阪府守口市\n希望納期：未定\n印刷の有無：なし\n\nサイズが未定でも、入れる商品や現在の箱について分かる範囲でお知らせください。"
-      : "Please quote cardboard boxes only.\nInternal dimensions (L × W × H, mm):\nQuantity:\nDelivery location:\nRequired delivery date:\nPrinting requirements:\n\nIf dimensions are undecided, please describe your products or current boxes."
-    : t.messagePlaceholder
 
   async function handleSubmit(
     event: FormEvent<HTMLFormElement>
@@ -370,6 +315,11 @@ export function ContactForm({
       formData.get("logistics_confirmation") !== "yes"
     ) {
       setError(t.missing)
+      return
+    }
+
+    if (payload.message.length > 10000) {
+      setError(language === "ja" ? "ご相談内容が長すぎます。10,000文字以内になるよう調整してください。" : "Please shorten your project details to 10,000 characters or fewer.")
       return
     }
 
@@ -452,19 +402,13 @@ export function ContactForm({
         aria-busy={isSending}
         className="min-w-0 rounded-3xl border border-black/10 bg-white p-5 sm:p-8"
       >
-        <div className="mb-7 rounded-2xl bg-amber-50 p-5">
-          <h3 className="text-base font-bold leading-7">
-            {t.title}
-          </h3>
-
-          <p className="mt-2 text-sm leading-7 text-zinc-600">
-            {t.intro}
-          </p>
-        </div>
+        <p className="mb-5 text-sm leading-7 text-zinc-600">
+          {language === "ja" ? "必須項目だけでもご相談いただけます。" : "You can submit an inquiry using only the required fields."}
+        </p>
 
         <fieldset
           disabled={isSending}
-          className="min-w-0 space-y-5"
+          className="min-w-0 space-y-4"
         >
           <legend className="sr-only">
             {t.legend}
@@ -587,8 +531,8 @@ export function ContactForm({
           </div>
 
           {!isCardboardQuote && (
-            <div className="space-y-4 rounded-2xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5">
-              <h4 className="font-bold">{language === "ja" ? "案件の詳細（すべて任意）" : "Project information (all optional)"}</h4>
+            <details className="space-y-4 rounded-xl border border-black/10 bg-[#fafaf9] p-4">
+              <summary className="cursor-pointer text-sm font-bold">{language === "ja" ? "商品・数量・納期など（任意）" : "Product, volume and schedule (optional)"}</summary>
               <div className="grid min-w-0 gap-4 sm:grid-cols-2">
                 {generalFields.map(field => (
                   <div key={field.name} className="min-w-0">
@@ -604,14 +548,14 @@ export function ContactForm({
                 <option value="継続 / Ongoing">{language === "ja" ? "継続・定期" : "Ongoing fulfillment"}</option>
                 <option value="短期 / Short-term">{language === "ja" ? "短期・繁忙期" : "Short-term / peak season"}</option>
               </select>
-            </div>
+            </details>
           )}
 
           {isCardboardQuote && (
             <div className="space-y-5 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5">
               <div>
                 <h4 className="text-base font-bold leading-7">
-                  {language === "ja" ? "価格に自信。ダンボールだけのお見積りも歓迎します。" : "Competitive prices. Box-only quote requests are welcome."}
+                  {language === "ja" ? "段ボールのお見積り条件" : "Cardboard box specifications"}
                 </h4>
                 <p className="mt-2 text-sm font-bold leading-7 text-amber-900">
                   {language === "ja" ? "対象エリア：大阪・近隣府県" : "Service area: Osaka and neighboring prefectures"}
@@ -650,7 +594,7 @@ export function ContactForm({
 
           <details key={inquiryType} className="rounded-2xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5">
             <summary className="cursor-pointer text-sm font-bold leading-7">{language === "ja" ? "現在の料金・希望予算を伝える（任意）＋" : "Share current pricing or a target budget (optional) +"}</summary>
-            <p className="mt-3 text-sm leading-7 text-zinc-600">{language === "ja" ? "比較しやすいお見積りの参考にします。差し支えなければ、現在の料金やご希望の目安をお知らせください。未記入でもご相談・お見積りいただけます。" : "This helps us prepare a comparable quote. Share current pricing or a target only if comfortable. You can request a quote without providing either."}</p>
+            <p className="mt-3 text-sm leading-7 text-zinc-600">{language === "ja" ? "他社様のお見積りや現在の料金をもとに、比較してご提案することも可能です。" : "This helps us prepare a comparable quote. Share current pricing or a target only if comfortable. You can request a quote without providing either."}</p>
             <div className="mt-4 grid min-w-0 gap-5 sm:grid-cols-2">
               {priceFields.filter(field => !isCardboardQuote || field.name !== "current_price").map(field => (
                 <div key={field.name} className="min-w-0">
@@ -673,16 +617,15 @@ export function ContactForm({
               id={`${id}-message`}
               name="message"
 
-              rows={6}
+              rows={4}
               maxLength={5000}
               className={`${inputClass} resize-y leading-7`}
-              placeholder={isSpecialQuote ? (language === "ja" ? "補足や現在お困りのこと、ご希望などがあればお知らせください。" : "Tell us about intended use, printing or other requirements.") : messagePlaceholder}
+              placeholder={isSpecialQuote ? (language === "ja" ? "補足や現在お困りのこと、ご希望などがあればお知らせください。" : "Tell us about intended use, printing or other requirements.") : t.messagePlaceholder}
             />
           </div>
 
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-            <p className="text-sm font-bold leading-7">{language === "ja" ? "物流業務のご相談・お見積り専用です。営業・勧誘を目的とした送信はご遠慮ください。" : "For logistics service inquiries and quotations only. Sales solicitations are not accepted."}</p>
-            <label className="mt-3 flex items-start gap-3 text-sm leading-6">
+            <label className="flex items-start gap-3 text-sm leading-6">
               <input type="checkbox" name="logistics_confirmation" value="yes" required className="mt-1 h-5 w-5 shrink-0 accent-amber-600" />
               <span>{language === "ja" ? "物流業務の依頼・相談であり、営業・勧誘ではありません。（必須）" : "I confirm this is a logistics service inquiry, not a sales solicitation. (Required)"}</span>
             </label>
