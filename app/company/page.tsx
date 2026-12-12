@@ -239,24 +239,89 @@ export default function CompanyPage() {
           </div>
         </section>
 
-        <section className="py-10 sm:py-14">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        {/* EXECUTIVE MESSAGES */}
+        <section id="team" className="scroll-mt-24 py-10 sm:py-14">
+          <div id="executive-messages" className="mx-auto max-w-5xl scroll-mt-24 px-4 sm:px-6">
             <p className="text-xs font-bold tracking-widest text-amber-700">OUR TEAM</p>
-            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">役員紹介</h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              {[
-                {name: "淵上 和博", english: "Kazuhiro Fuchigami", role: "代表取締役社長", image: "/images/seo-team-kazuhiro.webp", height: 1024},
-                {name: "小寺 まゆ", english: "Mayu Kotera", role: "専務取締役", image: "/images/seo-team-mayu.webp", height: 1536},
-              ].map(person => (
-                <article key={person.name} className="flex items-center gap-4 rounded-xl border border-black/10 bg-white p-4 sm:gap-5 sm:p-6">
-                  <img src={person.image} alt={`${person.name}のイラスト`} width={1024} height={person.height} loading="lazy" decoding="async" className="h-28 w-24 shrink-0 object-contain sm:h-36 sm:w-32" />
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-amber-700">{person.role}</p>
-                    <h3 className="mt-2 text-xl font-bold">{person.name}</h3>
-                    <p lang="en" className="mt-1 text-xs leading-5 text-zinc-500">{person.english}</p>
-                  </div>
-                </article>
-              ))}
+            <p className="mt-2 text-sm font-bold text-zinc-600">役員紹介・メッセージ</p>
+            <h2 className="mt-3 text-3xl font-bold leading-[1.45] tracking-tight sm:text-4xl">
+              顔が見える、
+              <br />
+              物流パートナー。
+            </h2>
+
+            <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-600">
+              大切な商品を安心してお任せいただけるように。
+              GAMIは一つひとつのご相談に、人が向き合います。
+            </p>
+
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
+                <div className="flex h-64 items-center justify-center bg-[#fafaf9] sm:h-80">
+                  <img
+                    src="/images/seo-team-kazuhiro.webp"
+                    alt="代表取締役社長 Kazuhiro Fuchigami"
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+
+                <div className="p-6">
+                  <p className="text-xs font-bold text-amber-700">
+                    代表取締役社長
+                  </p>
+
+                  <h3 className="mt-2 text-xl font-bold">
+                    淵上 和博 / Kazuhiro Fuchigami
+                  </h3>
+
+                  <p className="mt-4 text-base font-bold">
+                    小さなご相談にも、大きな責任を。
+                  </p>
+
+                  <p className="mt-3 text-sm leading-7 text-zinc-600">
+                    段ボール数箱の保管から大規模な発送案件まで、
+                    一つひとつのご依頼に真剣に向き合います。
+                    気軽に相談でき、安心して任せていただける会社を目指しています。
+                  </p>
+                </div>
+              </article>
+
+              <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
+                <div className="flex h-64 items-center justify-center bg-[#fafaf9] sm:h-80">
+                  <img
+                    src="/images/seo-team-mayu.webp"
+                    alt="専務取締役 Mayu Kotera"
+                    width={1024}
+                    height={1536}
+                    loading="lazy"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+
+                <div className="p-6">
+                  <p className="text-xs font-bold text-amber-700">
+                    専務取締役
+                  </p>
+
+                  <h3 className="mt-2 text-xl font-bold">
+                    小寺 まゆ / Mayu Kotera
+                  </h3>
+
+                  <p className="mt-4 text-base font-bold">
+                    相談しやすさも、私たちのサービスです。
+                  </p>
+
+                  <p className="mt-3 text-sm leading-7 text-zinc-600">
+                    物流のご相談が初めてでも、
+                    まだ内容が決まっていなくても大丈夫です。
+                    お客様とのコミュニケーションを大切にしながら、
+                    最適な進め方を一緒に考えます。
+                  </p>
+                </div>
+              </article>
             </div>
           </div>
         </section>
