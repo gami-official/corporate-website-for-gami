@@ -144,17 +144,17 @@ export default function HomePage() {
               {[
                 { id: "fulfillment", number: "02", title: "発送代行・EC物流", image: "seo-section-365-fulfillment.webp", text: "日々のEC出荷から小型商品の大量発送まで。ピッキング・梱包・送り状作成をお任せください。", detail: "ネコポス・ゆうパケット・60〜100サイズを中心に対応。", href: "/logistics" },
                 { id: "inspection", number: "04", title: "内職・検品・流通加工", image: "seo-case-inspection.webp", text: "検品・袋詰め・封入・シール貼り・タグ付け。保管や発送を伴わない作業だけのご依頼も歓迎します。", detail: "スポット・短期・継続案件に対応。", href: "/naishoku" },
-                { id: "gifts", number: "09", title: "ギフト発送・セット組み", image: "seo-section-logistics-team.webp", text: "季節ギフト・記念品・ノベルティ・限定商品などの詰め合わせ、包装、個別発送。", detail: "仕様・資材・納期に合わせてご提案。", href: "/logistics" },
+                { id: "gifts", number: "09", title: "ギフト発送・セット組み", image: "gami-gift-packing.webp", text: "季節ギフト・記念品・ノベルティ・限定商品などの詰め合わせ、包装、個別発送。", detail: "仕様・資材・納期に合わせてご提案。", href: "/logistics#gift" },
               ].map(item => (
                 <article id={item.id} key={item.id} className="scroll-mt-24 overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]">
                   <span id={`service-${item.number}`} className="block scroll-mt-24" />
                   {item.id === "inspection" && <span id="service-03" className="block scroll-mt-24" />}
-                  {item.image && <figure><img src={`/images/${item.image}`} alt={`${item.title}の参考イメージ`} width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" /><figcaption className="px-5 pt-2 text-[10px] text-zinc-500">画像はイメージです。</figcaption></figure>}
+                  {item.image && <figure><img src={`/images/${item.image}`} alt={`${item.title}の参考イメージ`} width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" /><figcaption className="px-5 pt-2 text-[10px] text-zinc-500">画像はサービスイメージです（AI生成画像を含みます）。</figcaption></figure>}
                   <div className="p-5 sm:p-6">
                     <h3 className="text-xl font-bold leading-relaxed [word-break:auto-phrase]">{item.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-zinc-700">{item.text}</p>
                     <p className="mt-2 text-xs leading-6 text-zinc-500">{item.detail}</p>
-                    <Link href={item.href} className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800">詳しく見る →</Link>
+                    <a href={item.href} className="relative z-10 mt-3 inline-flex min-h-[44px] items-center rounded-full border border-amber-300 bg-white px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-600" aria-label={`${item.title}の詳細を見る`}>詳しく見る →</a>
                   </div>
                 </article>
               ))}
@@ -178,7 +178,7 @@ export default function HomePage() {
               <p className="mt-3 text-xs leading-6 text-white/60">輸出入・通関・商品規制・対応範囲は個別に確認します。</p>
               <Link href="/international" lang="en" className="mt-5 inline-flex min-h-[44px] items-center rounded-full border border-white/35 px-5 py-2 text-sm font-bold">ENGLISH →</Link>
             </div>
-            <figure><img src="/images/seo-section-japan-fulfillment.webp" alt="国内保管・発送のイメージ" width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-[10px] text-white/60">画像はイメージです。</figcaption></figure>
+            <figure><img src="/images/seo-section-japan-fulfillment.webp" alt="国内保管・発送のイメージ" width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-[10px] text-white/60">画像はサービスイメージです（AI生成画像を含みます）。</figcaption></figure>
           </div>
         </section>
 
@@ -200,7 +200,7 @@ export default function HomePage() {
             <div tabIndex={0} aria-label="物流の改善事例" className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
               {caseStudies.map(item => (
                 <article id={`case-${item.id}`} key={item.id} className="w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border border-black/10 sm:w-[48%] lg:w-[32%]">
-                  <figure><img src={item.image} alt={item.alt} width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" /><figcaption className="px-4 pt-2 text-[10px] text-zinc-500">画像はイメージです。</figcaption></figure>
+                  <figure><img src={item.image} alt={item.alt} width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" /><figcaption className="px-4 pt-2 text-[10px] text-zinc-500">画像はサービスイメージです（AI生成画像を含みます）。</figcaption></figure>
                   <div className="p-4 sm:p-5"><p className="text-xs font-bold text-amber-700">{item.industry}</p><h3 className="mt-2 text-lg font-bold leading-relaxed [word-break:auto-phrase]">{item.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-600">{item.summary}</p></div>
                 </article>
               ))}
@@ -230,7 +230,7 @@ export default function HomePage() {
             <p className={labelDark}>OUR PHILOSOPHY</p>
             <h2 className="mt-3 text-3xl font-bold tracking-wider sm:text-4xl">〜上へ。前へ。〜</h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-white/80">GAMIのロゴは、上と前を示す矢印。現状に満足せず、常に未来進行形であり続けることを大切にしています。</p>
-            <Link href="/company#contact" className={`${button} mt-6 w-full sm:w-auto`}>無料お見積り・お問い合わせ →</Link>
+            <a href="/company#team" className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-300 underline underline-offset-4">役員メッセージを見る →</a><div><Link href="/company#contact" className={`${button} mt-4 w-full sm:w-auto`}>無料お見積り・お問い合わせ →</Link></div>
             <p className="mt-4 text-xs leading-6 text-white/60">詳細が未定でもご相談いただけます。営業・勧誘目的のご連絡はご遠慮ください。</p>
           </div>
         </section>
