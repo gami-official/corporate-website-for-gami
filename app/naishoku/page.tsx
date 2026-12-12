@@ -90,12 +90,12 @@ export default function NaishokuPage() {
             <article className="rounded-xl border border-black/10 bg-[#fafaf9] p-5 sm:p-6"><p className={label}>CASE / 化粧品メーカー様</p><h3 className="mt-3 text-lg font-bold">急な容器検品にも対応。</h3><p className="mt-3 text-sm leading-7 text-zinc-600">品質基準を確認しながら急ぎの検品作業を実施し、必要な納期に間に合わせた事例です。</p><Link href="/#case-studies" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">導入事例を見る →</Link></article>
           </div>
         </section>
-        <section id="photography" className="scroll-mt-24 py-12 sm:py-16">
+        <section className="scroll-mt-24 py-12 sm:py-16">
           <div className={container}>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <article className="rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>PHOTOGRAPHY</p><h2 className="mt-3 text-xl font-bold">商品写真撮影</h2><p className="mt-3 text-sm leading-7 text-zinc-600">ECサイト掲載用の商品撮影も承ります。撮影内容・カット数・納品形式は個別にご相談ください。</p></article>
+            <div>
               <article id="fulfillment" className="scroll-mt-24 rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>FULFILLMENT</p><h2 className="mt-3 text-xl font-bold">作業後、そのまま発送。</h2><p className="mt-3 text-sm leading-7 text-zinc-600">商品を別の拠点に移さず、保管・梱包・全国への発送まで一括でご相談いただけます。</p><Link href="/logistics" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">発送代行・EC物流 →</Link></article>
             </div>
+            <p id="photography" className="mt-3 scroll-mt-24 text-xs leading-6 text-zinc-500">商品写真撮影などの付帯業務も、内容に応じてご相談いただけます。</p>
             <p id="international" className="mt-4 scroll-mt-24 text-sm leading-7 text-zinc-600">輸入後の商品検品や日本語ラベル貼付もご相談いただけます。許認可が必要な工程は条件を確認します。</p>
           </div>
         </section>
