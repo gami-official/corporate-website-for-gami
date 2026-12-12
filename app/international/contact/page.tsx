@@ -10,11 +10,11 @@ const inputClass =
   "w-full min-w-0 rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-base text-zinc-950 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
 
 const services = [
-  "Warehousing & Inventory Storage",
   "E-commerce Fulfillment & Domestic Shipping",
+  "Inspection, Labeling & Kitting",
+  "Warehousing & Inventory Storage",
   "One-Time / Bulk Shipping Project",
   "PR Kits & Media Distribution",
-  "Inspection, Labeling & Kitting",
   "Japan Market Entry Logistics",
   "Consolidated Imports & Local Inventory in Japan",
   "Import / Export Logistics Coordination",
@@ -23,17 +23,26 @@ const services = [
   "Returns & Replacement Shipments",
   "365-Day Fulfillment / Weekend Dispatch",
   "Cosmetics & Beauty Product Inspection",
-  "Educational Materials & Printed Inserts",
   "Domestic Charter Transport",
   "Packaging Materials / Cardboard Boxes",
   "Logistics Cost Comparison",
   "Other / Not Sure Yet",
 ]
 
+const additionalServices = [
+  "Import / Export Logistics Coordination",
+  "Product Photography",
+  "Returns & Replacement Shipments",
+  "365-Day Fulfillment / Weekend Dispatch",
+  "Cosmetics & Beauty Product Inspection",
+  "Domestic Charter Transport",
+  "Packaging Materials / Cardboard Boxes",
+  "Logistics Cost Comparison",
+]
+
 const inquirySelections: Record<string, string> = {
   "operations-365": "365-Day Fulfillment / Weekend Dispatch",
   beauty: "Cosmetics & Beauty Product Inspection",
-  education: "Educational Materials & Printed Inserts",
   transport: "Domestic Charter Transport",
   cardboard: "Packaging Materials / Cardboard Boxes",
   warehouse: "Warehousing & Inventory Storage",
@@ -41,6 +50,10 @@ const inquirySelections: Record<string, string> = {
   inspection: "Inspection, Labeling & Kitting",
   photography: "Product Photography",
   bulk: "One-Time / Bulk Shipping Project",
+  logistics: "E-commerce Fulfillment & Domestic Shipping",
+  naishoku: "Inspection, Labeling & Kitting",
+  spot: "One-Time / Bulk Shipping Project",
+  cost: "Logistics Cost Comparison",
   international: "Consolidated Imports & Local Inventory in Japan",
 }
 
@@ -53,7 +66,7 @@ export default function InternationalContactPage() {
   useEffect(() => {
     const key = new URLSearchParams(window.location.search).get("inquiry") || ""
     const service = inquirySelections[key]
-    if (services.includes(service)) setSelectedServices([service])
+    if (service && services.includes(service)) setSelectedServices([service])
   }, [])
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -108,207 +121,144 @@ export default function InternationalContactPage() {
     }
   }
 
+  const primaryServices = services.filter(service => !additionalServices.includes(service))
+
+  function renderService(service: string) {
+    return (
+      <label key={service} className="flex min-h-11 cursor-pointer items-start gap-2 rounded-lg border border-zinc-200 px-3 py-2.5 text-sm leading-6 hover:border-amber-400">
+        <input type="checkbox" name="services" value={service}
+          checked={selectedServices.includes(service)}
+          onChange={event => setSelectedServices(previous => event.target.checked ? [...previous, service] : previous.filter(item => item !== service))}
+          className="mt-1 h-4 w-4 shrink-0 accent-amber-600" />
+        <span>{service}</span>
+      </label>
+    )
+  }
+
   return (
-    <div lang="en" className="min-h-screen overflow-x-hidden bg-zinc-50 text-zinc-950">
+    <div lang="en" className="min-h-screen bg-zinc-50 text-zinc-950">
       <Header />
       <main>
         <section className="bg-zinc-950 text-white">
-          <div className="mx-auto max-w-4xl px-5 py-14 text-center sm:px-6 sm:py-20">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
-              Contact GAMI
-            </p>
-            <h1 className="mt-4 text-[clamp(2rem,8vw,3.5rem)] font-bold leading-[1.12] tracking-[-0.04em]">
-              Let’s Discuss Your
-              <br /> Japan Logistics Project.
+          <div className="mx-auto max-w-4xl px-4 py-9 text-center sm:px-6 sm:py-14">
+            <p className="text-xs font-bold tracking-widest text-amber-400">CONTACT GAMI</p>
+            <h1 className="mt-3 text-[clamp(1.65rem,5vw,3rem)] font-black leading-tight tracking-tight">
+              <span className="block">Your Japan Logistics</span>
+              <span className="block text-amber-400">Starts Here.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/75 sm:text-base">
-              Store in Japan. Ship locally. From consolidated imports and local inventory
-              to gift kits, one-time bulk shipping and ongoing ecommerce fulfillment,
-              our Osaka-based team will review your project.
-            </p>
+            <p className="mt-4 text-sm leading-7 text-zinc-300">Tell us what you need. Early-stage inquiries are welcome.</p>
           </div>
         </section>
 
-        <section aria-label="GAMI logistics capabilities" className="bg-zinc-950 text-white border-t border-white/10">
-          <div className="mx-auto grid max-w-4xl grid-cols-3 divide-x divide-white/15 px-4 py-7 text-center sm:py-10">
-            {[["330", "m²", "Approx. Osaka warehouse"], ["3.3", "m²", "Small-lot storage from approx."], ["365", "days", "Dispatch arrangements"]].map(([value, unit, label]) => (
-              <div key={value} className="px-2">
-                <p className="text-2xl font-bold sm:text-4xl">{value}<span className="ml-1 text-xs text-amber-400 sm:text-base">{unit}</span></p>
-                <p className="mt-2 text-[10px] leading-5 text-zinc-300 sm:text-xs">{label}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-20">
-          <div className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:rounded-[2rem] sm:p-10">
-            <div className="mb-8">
-              <h2 className="text-xl font-bold sm:text-2xl">Tell Us About Your Project</h2>
-              <p className="mt-2 text-sm leading-7 text-zinc-600">
-                Fields marked * are required. Estimates are fine if your plans
-                are still taking shape.
-              </p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <input type="hidden" name="inquiry_source" value="International Website" />
-
-              <div>
-                <label htmlFor="company" className="mb-2 block text-sm font-bold">Company / Business Name *</label>
-                <input id="company" name="company" type="text" required maxLength={200} autoComplete="organization" className={inputClass} placeholder="Your company name" />
+        <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+          <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-8">
+            <input type="hidden" name="inquiry_source" value="International Website" />
+            <h2 className="text-xl font-bold">Request a Quote</h2>
+            <p className="mt-2 text-xs leading-6 text-zinc-600">* Required. Share only the details you know.</p>
+            <fieldset disabled={isSubmitting} className="mt-5 min-w-0 space-y-5">
+              <legend className="sr-only">Logistics inquiry</legend>
+              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+                {[
+                  {name: "company", label: "Company / Business Name *", type: "text", auto: "organization", max: 200},
+                  {name: "name", label: "Your Name *", type: "text", auto: "name", max: 100},
+                  {name: "email", label: "Business Email *", type: "email", auto: "email", max: 254},
+                  {name: "country", label: "Country / Region *", type: "text", auto: "country-name", max: 100},
+                ].map(field => (
+                  <div key={field.name} className="min-w-0">
+                    <label htmlFor={field.name} className="mb-2 block text-sm font-bold">{field.label}</label>
+                    <input id={field.name} name={field.name} type={field.type} autoComplete={field.auto} maxLength={field.max} required className={inputClass} />
+                  </div>
+                ))}
               </div>
 
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="name" className="mb-2 block text-sm font-bold">Your Name *</label>
-                  <input id="name" name="name" type="text" required maxLength={100} autoComplete="name" className={inputClass} placeholder="Your name" />
-                </div>
-                <div>
-                  <label htmlFor="email" className="mb-2 block text-sm font-bold">Business Email *</label>
-                  <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" className={inputClass} placeholder="name@company.com" />
-                </div>
-              </div>
-
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="country" className="mb-2 block text-sm font-bold">Country / Region *</label>
-                  <input id="country" name="country" type="text" required maxLength={100} autoComplete="country-name" className={inputClass} placeholder="e.g. United States" />
-                </div>
-                <div>
-                  <label htmlFor="website" className="mb-2 block text-sm font-bold">Company Website</label>
-                  <input id="website" name="website" type="url" inputMode="url" className={inputClass} placeholder="https://" />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="phone" className="mb-2 block text-sm font-bold">Phone Number (optional)</label>
-                <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} className={inputClass} placeholder="Include country code" />
-              </div>
-
-              <fieldset>
-                <legend className="mb-3 block text-sm font-bold">What Do You Need Help With? *</legend>
-                <p className="mb-3 text-xs text-zinc-500">Select all that apply. At least one is required.</p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {services.map((service) => (
-                    <label key={service} className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-zinc-200 p-3.5 text-sm leading-6 transition hover:border-amber-400">
-                      <input type="checkbox" name="services" value={service} checked={selectedServices.includes(service)} onChange={(event) => setSelectedServices(previous => event.target.checked ? [...previous, service] : previous.filter(item => item !== service))} className="mt-1 h-4 w-4 shrink-0 accent-amber-600" />
-                      <span>{service}</span>
-                    </label>
-                  ))}
-                </div>
+              <fieldset className="min-w-0">
+                <legend className="mb-2 text-sm font-bold">Services Needed *</legend>
+                <p className="mb-3 text-xs leading-5 text-zinc-500">Select one or more.</p>
+                <div className="grid gap-2 sm:grid-cols-2">{primaryServices.map(renderService)}</div>
+                <details open={additionalServices.some(service => selectedServices.includes(service)) ? true : undefined} className="mt-3 rounded-xl border border-zinc-200 p-3">
+                  <summary className="cursor-pointer text-sm font-bold">More services</summary>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">{additionalServices.map(renderService)}</div>
+                </details>
               </fieldset>
 
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="project_type" className="mb-2 block text-sm font-bold">Project Type</label>
-                  <select id="project_type" name="project_type" defaultValue="" className={inputClass}>
-                    <option value="">Select project type</option>
-                    <option value="One-time project">One-time project</option>
-                    <option value="Ongoing fulfillment">Ongoing fulfillment</option>
-                    <option value="Short-term / seasonal">Short-term / seasonal</option>
-                    <option value="Both / undecided">Both / undecided</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="product_category" className="mb-2 block text-sm font-bold">Product Category</label>
-                  <select id="product_category" name="product_category" defaultValue="" className={inputClass}>
-                    <option value="">Select a category</option>
-                    <option>Fashion &amp; Apparel</option>
-                    <option>Beauty &amp; Cosmetics</option>
-                    <option>Consumer Goods</option>
-                    <option>Food Products</option>
-                    <option>E-commerce</option>
-                    <option>Promotional / PR Materials</option>
-                    <option>Trading Cards / Collectibles</option>
-                    <option>Anime / Character Merchandise</option>
-                    <option>Gifts / Subscription Boxes</option>
-                    <option>Educational / Printed Materials</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
-                <h3 className="font-bold">Your Products &amp; Japan Logistics Plan</h3>
-                <p className="mt-2 text-xs leading-6 text-zinc-600">All fields below are optional. Estimates are welcome.</p>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <details className="rounded-xl border border-zinc-200 p-4">
+                <summary className="cursor-pointer text-sm font-bold">Project details (optional)</summary>
+                <div className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <label htmlFor="project_type" className="mb-2 block text-sm font-bold">Project Type</label>
+                    <select id="project_type" name="project_type" defaultValue="" className={inputClass}>
+                      <option value="">Not selected</option>
+                      {['One-time project','Ongoing fulfillment','Short-term / seasonal','Both / undecided'].map(value => <option key={value} value={value}>{value}</option>)}
+                    </select>
+                  </div>
+                  <div className="min-w-0">
+                    <label htmlFor="product_category" className="mb-2 block text-sm font-bold">Product Category</label>
+                    <select id="product_category" name="product_category" defaultValue="" className={inputClass}>
+                      <option value="">Not selected</option>
+                      {['Fashion & Apparel','Beauty & Cosmetics','Consumer Goods','Food Products','E-commerce','Promotional / PR Materials','Trading Cards / Collectibles','Anime / Character Merchandise','Gifts / Subscription Boxes','Other'].map(value => <option key={value} value={value}>{value}</option>)}
+                    </select>
+                  </div>
+                  <div className="min-w-0">
+                    <label htmlFor="monthly_orders" className="mb-2 block text-sm font-bold">Expected Monthly Orders</label>
+                    <select id="monthly_orders" name="monthly_orders" defaultValue="" className={inputClass}>
+                      <option value="">Not selected</option>
+                      {['Under 100','100-500','500-1000','1000-5000','5000+','One-time project','Not sure yet'].map(value => <option key={value} value={value}>{value}</option>)}
+                    </select>
+                  </div>
                   {[
-                    ["product_details", "Product / SKU details", "e.g. trading cards, 5 SKUs"],
-                    ["product_size", "Product size and weight", "e.g. 10 × 15 cm, 100 g"],
-                    ["shipping_origin", "Current shipping origin", "e.g. Taiwan / USA / Japan"],
-                    ["inventory_volume", "Initial inventory / storage volume", "e.g. 500 units / 2 pallets"],
-                    ["current_shipping_cost", "Current logistics cost / target budget", "Currency and cost per order, if known"],
-                    ["import_arrangement", "Import / customs arrangements", "e.g. DDP arranged / need advice"],
-                  ].map(([name, label, placeholder]) => (
+                    ['total_shipments','One-Time Project Quantity','e.g. 25,000 parcels'],
+                    ['timeline','Preferred Start Date / Timeline','e.g. Flexible'],
+                    ['product_details','Product / SKU details','e.g. trading cards'],
+                    ['product_size','Product size and weight','e.g. 10 × 15 cm, 100 g'],
+                    ['shipping_origin','Current shipping origin','e.g. Taiwan'],
+                    ['inventory_volume','Initial inventory / storage volume','e.g. 500 units'],
+                    ['import_arrangement','Import / customs arrangements','e.g. DDP arranged'],
+                  ].map(([name,label,placeholder]) => (
                     <div key={name} className="min-w-0">
                       <label htmlFor={name} className="mb-2 block text-sm font-bold">{label}</label>
-                      <input id={name} name={name} type="text" maxLength={300} className={inputClass} placeholder={placeholder} />
+                      <input id={name} name={name} maxLength={300} className={inputClass} placeholder={placeholder} />
                     </div>
                   ))}
                 </div>
-              </div>
+              </details>
 
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="monthly_orders" className="mb-2 block text-sm font-bold">Expected Monthly Orders</label>
-                  <select id="monthly_orders" name="monthly_orders" defaultValue="" className={inputClass}>
-                    <option value="">Select estimated volume</option>
-                    <option value="Under 100">Under 100 orders</option>
-                    <option value="100-500">100 – 500 orders</option>
-                    <option value="500-1000">500 – 1,000 orders</option>
-                    <option value="1000-5000">1,000 – 5,000 orders</option>
-                    <option value="5000+">5,000+ orders</option>
-                    <option value="One-time project">One-time project (not monthly)</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="total_shipments" className="mb-2 block text-sm font-bold">One-Time Project Quantity</label>
-                  <input id="total_shipments" name="total_shipments" type="text" className={inputClass} placeholder="e.g. 500 / 25,000 parcels" />
-                </div>
-              </div>
+              <details className="rounded-xl border border-zinc-200 p-4">
+                <summary className="cursor-pointer text-sm font-bold">Current costs or target budget (optional)</summary>
+                <p className="mt-3 text-xs leading-6 text-zinc-600">If you have an existing quote, we can use it to prepare a comparable proposal.</p>
+                <label htmlFor="current_shipping_cost" className="sr-only">Current logistics cost / target budget</label>
+                <input id="current_shipping_cost" name="current_shipping_cost" maxLength={300} className={`${inputClass} mt-3`} placeholder="Currency, fees and included services" />
+              </details>
 
-              <div>
-                <label htmlFor="timeline" className="mb-2 block text-sm font-bold">Preferred Start Date / Timeline</label>
-                <input id="timeline" name="timeline" type="text" className={inputClass} placeholder="e.g. January 2027 / Flexible" />
-              </div>
+              <details className="rounded-xl border border-zinc-200 p-4">
+                <summary className="cursor-pointer text-sm font-bold">Additional contact information (optional)</summary>
+                <div className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <label htmlFor="website" className="mb-2 block text-sm font-bold">Company Website</label>
+                    <input id="website" name="website" type="text" inputMode="url" maxLength={1500} autoComplete="url" className={inputClass} placeholder="https://" />
+                  </div>
+                  <div className="min-w-0">
+                    <label htmlFor="phone" className="mb-2 block text-sm font-bold">Phone Number</label>
+                    <input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={inputClass} placeholder="Include country code" />
+                  </div>
+                </div>
+              </details>
 
               <div>
                 <label htmlFor="message" className="mb-2 block text-sm font-bold">How Can We Help? (optional)</label>
-                <textarea id="message" name="message" maxLength={5000} className={`${inputClass} min-h-40 resize-y`} placeholder="Tell us about your products, where they will be shipped from, expected quantities, delivery destinations in Japan, and any special handling requirements." />
+                <textarea id="message" name="message" maxLength={5000} rows={4} className={`${inputClass} resize-y`} placeholder="Products, quantities, deadlines or other requirements." />
               </div>
-
-              <p className="text-xs leading-6 text-zinc-500">
-                Importer responsibilities, customs clearance, shipping schedules and pricing
-                are agreed separately. Licensed partners may be involved where required.
-                Any savings or delivery improvements depend on your inventory and shipping conditions.
-              </p>
-
-              <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
-                <p className="text-sm font-semibold leading-6">This form is for logistics service inquiries and quotations only. Unsolicited sales and promotional messages are not accepted.</p>
-                <label className="mt-3 flex items-start gap-3 text-sm leading-6">
-                  <input type="checkbox" name="logistics_only" value="yes" required className="mt-1 h-4 w-4 shrink-0 accent-amber-600" />
-                  <span>I confirm that this is a genuine logistics inquiry, not a sales solicitation. *</span>
-                </label>
-              </div>
-
-              {error && <p role="alert" aria-live="polite" className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-700">{error}</p>}
-
-              <button type="submit" disabled={isSubmitting} aria-busy={isSubmitting} className="min-h-14 w-full rounded-full bg-amber-500 px-7 py-4 text-base font-bold text-zinc-950 shadow-sm transition hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 disabled:cursor-not-allowed disabled:opacity-60">
+              <label className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm leading-6">
+                <input type="checkbox" name="logistics_only" value="yes" required className="mt-1 h-4 w-4 shrink-0 accent-amber-600" />
+                <span>I confirm this is a logistics inquiry, not a sales solicitation. *</span>
+              </label>
+              {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
+              <button type="submit" disabled={isSubmitting} className="min-h-14 w-full rounded-full bg-amber-500 px-5 py-3 font-bold text-zinc-950 hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60">
                 {isSubmitting ? "Sending your inquiry..." : "Send Your Inquiry"}
               </button>
-            </form>
-
-            <p className="mt-5 text-center text-xs leading-6 text-zinc-500">
-              Your information will be used to respond to your inquiry and prepare a logistics proposal.
-            </p>
-          </div>
-
-          <div className="mt-8 text-center">
-            <Link href="/international" className="text-sm font-bold text-zinc-600 transition hover:text-amber-600">
-              ← Back to Japan Fulfillment
-            </Link>
-          </div>
+            </fieldset>
+            <p className="mt-4 text-xs leading-6 text-zinc-600">Your information is used to respond to your inquiry. Customs, importer responsibilities, availability and pricing are agreed separately.</p>
+          </form>
+          <Link href="/international" className="mt-6 inline-flex min-h-11 items-center text-sm font-bold text-amber-800 hover:underline">← Back to Japan Fulfillment</Link>
         </section>
       </main>
       <Footer />
