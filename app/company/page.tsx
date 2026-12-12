@@ -5,14 +5,15 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { CredentialsSection } from "@/components/credentials-section"
 import { ContactForm } from "@/components/contact-form"
+import { MetricsBar } from "@/components/metrics-bar"
 
 export const metadata: Metadata = {
   title: { absolute: "会社概要・物流のご相談｜株式会社GAMI" },
-  description: "株式会社GAMIの会社概要・代表紹介・許認可・お問い合わせ。大阪府守口市の自社倉庫を拠点に、発送代行・倉庫保管・検品・セット組み・全国チャーターをご相談いただけます。",
+  description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・商品撮影・EC物流・小ロット保管・国際物流を承ります。",
   alternates: { canonical: "https://www.gamigami.net/company",
   },
-  openGraph: { type: "website", locale: "ja_JP", url: "https://www.gamigami.net/company", siteName: "株式会社GAMI", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・お問い合わせ。大阪府守口市の自社倉庫を拠点に、発送代行・倉庫保管・検品・セット組み・全国チャーターをご相談いただけます。", images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "株式会社GAMI｜大阪の物流・発送代行・倉庫保管" }] },
-  twitter: { card: "summary_large_image", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・お問い合わせ。大阪府守口市の自社倉庫を拠点に、発送代行・倉庫保管・検品・セット組み・全国チャーターをご相談いただけます。", images: ["/ogp.jpg"] },
+  openGraph: { type: "website", locale: "ja_JP", url: "https://www.gamigami.net/company", siteName: "株式会社GAMI", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・商品撮影・EC物流・小ロット保管・国際物流を承ります。", images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "株式会社GAMI｜大阪の物流・発送代行・倉庫保管" }] },
+  twitter: { card: "summary_large_image", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・商品撮影・EC物流・小ロット保管・国際物流を承ります。", images: ["/ogp.jpg"] },
 }
 
 const companyInfo = [
@@ -22,11 +23,7 @@ const companyInfo = [
   {
     label: "主要事業",
     value:
-      "物流運送・倉庫保管・発送代行・流通加工・内職作業・販路拡大支援・企業間マッチング",
-  },
-  {
-    label: "関連事業",
-    value: "ヘッドスパサロン運営・フランチャイズ事業",
+      "内職・検品・流通加工・セット組み・ギフト梱包・商品写真撮影・倉庫保管・在庫管理・発送代行・EC物流・輸送手配・国際物流支援",
   },
   {
     label: "メール",
@@ -78,7 +75,7 @@ const organizationSchema = {
     contactType: "customer service",
     email: "info@gamigami.email",
     areaServed: "JP",
-    availableLanguage: "Japanese",
+    availableLanguage: ["Japanese", "English"],
   },
   address: {
     "@type": "PostalAddress",
@@ -94,9 +91,12 @@ const organizationSchema = {
     "倉庫保管",
     "流通加工",
     "内職作業",
-    "販路拡大支援",
-    "企業間マッチング",
-    "ヘッドスパサロン運営・フランチャイズ事業",
+    "検品代行",
+    "ギフト発送",
+    "セット組み",
+    "商品写真撮影",
+    "EC物流",
+    "国際物流支援",
   ],
 }
 
@@ -181,7 +181,7 @@ export default function CompanyPage() {
 
             <p className="mt-6 max-w-3xl text-sm leading-8 text-white/85 sm:text-base sm:leading-9">
               大阪を拠点に、お客様の事業を支える株式会社GAMI。
-              会社情報と、物流・販路拡大の両面から事業に向き合う私たちの姿勢をご紹介します。
+              小型商品の内職・検品・流通加工から保管・発送まで。必要な工程だけでも、まとめてでも。国内外の企業様の物流を支えます。
             </p>
 
             <div className="mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
@@ -192,12 +192,12 @@ export default function CompanyPage() {
                 会社情報を見る ↓
               </Link>
 
-              <a
-                href="tel:0661159935"
+              <Link
+                href="#contact"
                 className="flex min-h-[52px] flex-1 items-center justify-center rounded-full border border-white/40 bg-black/20 px-6 py-3 text-center text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/10"
               >
-                電話で相談
-              </a>
+                物流のご相談・お見積り
+              </Link>
             </div>
 
             <p className="mt-8 text-xs font-medium tracking-[0.16em] text-white/60">
@@ -205,6 +205,8 @@ export default function CompanyPage() {
             </p>
           </div>
         </section>
+
+        <MetricsBar />
 
         {/* LOGISTICS BASE */}
         <section className="border-b border-black/5 bg-white px-4 py-10 sm:px-6 sm:py-14">
@@ -245,7 +247,7 @@ export default function CompanyPage() {
                 </p>
 
                 <Link
-                  href="/#warehouse"
+                  href="/warehouse"
                   className="mt-4 inline-flex min-h-[40px] items-center text-xs font-bold text-amber-800 underline underline-offset-4"
                 >
                   大阪の物流拠点を見る →
@@ -320,23 +322,7 @@ export default function CompanyPage() {
                 </dt>
 
                 <dd className="min-w-0 break-words text-sm leading-6 text-zinc-800 sm:leading-7">
-                  {row.label === "メール" ? (
-                    <a
-                      href={`mailto:${row.value}`}
-                      className="break-all underline underline-offset-4"
-                    >
-                      {row.value}
-                    </a>
-                  ) : row.label === "TEL" ? (
-                    <a
-                      href="tel:0661159935"
-                      className="underline underline-offset-4"
-                    >
-                      {row.value}
-                    </a>
-                  ) : (
-                    row.value
-                  )}
+                  {row.value}
                 </dd>
               </div>
             ))}
@@ -382,7 +368,7 @@ export default function CompanyPage() {
                   </p>
 
                   <h3 className="mt-2 text-xl font-bold">
-                    Kazuhiro Fuchigami
+                    淵上 和博 / Kazuhiro Fuchigami
                   </h3>
 
                   <p className="mt-4 text-base font-bold">
@@ -415,7 +401,7 @@ export default function CompanyPage() {
                   </p>
 
                   <h3 className="mt-2 text-xl font-bold">
-                    Mayu Kotera
+                    小寺 まゆ / Mayu Kotera
                   </h3>
 
                   <p className="mt-4 text-base font-bold">
@@ -468,29 +454,28 @@ export default function CompanyPage() {
           </div>
         </section>
 
-        {/* BUSINESS MATCHING */}
-        <section id="business-matching" aria-labelledby="matching-heading" className="scroll-mt-24 bg-zinc-950 px-4 py-16 text-white sm:px-6 sm:py-24">
-          <div className="mx-auto max-w-5xl">
-            <p className="text-[11px] font-bold tracking-[0.18em] text-amber-400">BUSINESS MATCHING & GROWTH SUPPORT</p>
-            <h2 id="matching-heading" className="mt-3 text-2xl font-bold leading-relaxed sm:text-4xl">物流の先にある、<br />新しいビジネスの可能性も。</h2>
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-white/80">
-              GAMIは、商品を保管・発送するだけでなく、お客様の販路拡大や事業成長についても一緒に考えます。
-              これまで築いてきた企業とのつながりや協力ネットワークを活かし、必要に応じて取引先のご紹介や企業同士のマッチング、協業のご相談にも対応します。
-            </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        {/* LOGISTICS SERVICES */}
+        <section id="logistics-services" className="bg-zinc-950 px-4 py-14 text-white sm:px-6 sm:py-20">
+          <div className="mx-auto max-w-6xl">
+            <p className="text-[11px] font-bold tracking-[0.18em] text-amber-400">OUR SERVICES</p>
+            <h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-4xl">小さな商品に、強い物流。</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-8 text-white/80">小ロットから小型商品の大量案件まで。スポット・継続案件、作業だけのご依頼、現在の物流会社との相見積もりも歓迎します。</p>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2">
               {[
-                { title: "販路拡大のご相談", text: "商品の販売先や新たな取引機会について、一緒に可能性を探ります。" },
-                { title: "企業間マッチング", text: "事業内容やご希望を伺い、相性のよい企業との接点づくりを支援します。" },
-                { title: "物流と事業の一体支援", text: "新たな販売機会に合わせた保管・加工・発送の体制までご相談いただけます。" },
-              ].map((item) => (
-                <article key={item.title} className="rounded-2xl border border-white/15 bg-white/5 p-6">
-                  <h3 className="text-lg font-bold text-amber-300">{item.title}</h3>
+                { href: "/naishoku", title: "内職・検品・流通加工", text: "袋詰め・封入・シール貼り・タグ付け・セット組み。発送を伴わない作業も歓迎。" },
+                { href: "/logistics", title: "発送代行・EC物流・ギフト発送", text: "小型配送・60・80・100サイズを中心に、個別発送・一斉発送・定期便をサポート。" },
+                { href: "/warehouse", title: "倉庫保管・在庫管理", text: "大阪の約100坪の自社倉庫。1坪からの保管相談、短期・継続保管。" },
+                { href: "/international", title: "国際物流・日本国内物流拠点", text: "海外からまとめて輸入し、国内で保管・検品・加工・発送する物流体制をご提案。英語でのご相談も歓迎。" },
+                { href: "/naishoku#photography", title: "商品写真撮影", text: "ECサイト掲載用の商品写真撮影。保管・加工・発送とあわせてご相談可能。" },
+                { href: "#contact", title: "輸送手配・梱包資材", text: "物流に伴う国内輸送やダンボール資材の見積りにも対応。" },
+              ].map(item => (
+                <Link key={item.href} href={item.href} className="rounded-2xl border border-white/15 bg-white/5 p-5 transition hover:border-amber-400 sm:p-6">
+                  <h3 className="text-lg font-bold text-amber-300">{item.title} →</h3>
                   <p className="mt-3 text-sm leading-7 text-white/75">{item.text}</p>
-                </article>
+                </Link>
               ))}
             </div>
-            <p className="mt-5 text-xs leading-6 text-white/55">※企業紹介やマッチングは、ご相談内容とネットワークの状況に応じた個別対応です。取引成立や売上向上を保証するものではありません。</p>
-            <Link href="/company#contact" className="mt-7 inline-flex min-h-[50px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-sm font-bold text-zinc-950 transition hover:bg-amber-400">販路拡大・協業について相談する →</Link>
+            <p className="mt-5 text-xs leading-6 text-white/60">輸出入・通関・許認可が必要な商品は、条件と役割分担を確認し、必要に応じて協力会社と連携します。365日発送の条件は案件ごとに取り決めます。</p>
           </div>
         </section>
 
@@ -504,7 +489,7 @@ export default function CompanyPage() {
         >
           <div className="mx-auto max-w-3xl">
             <p className="text-[11px] font-bold tracking-[0.12em] text-amber-700">
-              BUSINESS & LOGISTICS CONTACT
+              LOGISTICS CONTACT / REQUEST A QUOTE
             </p>
 
             <h2 className="mt-2 text-[23px] font-bold leading-[1.5] tracking-tight sm:text-4xl">
@@ -517,11 +502,9 @@ export default function CompanyPage() {
             </h2>
 
             <p className="mt-3 text-sm leading-7 text-zinc-600">
-              倉庫保管・発送代行・検品・梱包・流通加工・
-              全国チャーターの輸送手配、化粧品・美容商材の検品・セット組み、教材・パンフレット発送、ダンボール単体のお見積りなど。
-              小ロットやスポット案件、
-              開始時期が未定のご相談も歓迎しています。
-              販路拡大・企業間マッチング・協業に関するご相談もこちらからお寄せください。
+              内職・検品・流通加工・ギフト梱包・セット組み・商品写真撮影・倉庫保管・発送代行・EC物流・国際物流など。
+              作業だけのご依頼、小ロット、スポット、大量案件、継続案件も歓迎します。
+              現在の物流会社との相見積もりや、開始時期・数量が未定のご相談もお気軽にお寄せください。
             </p>
 
             <div className="mt-4 rounded-xl border border-amber-100 bg-amber-50 p-4">
@@ -534,15 +517,14 @@ export default function CompanyPage() {
                 <li>・保管量・発送数</li>
                 <li>・作業・お困りごと</li>
                 <li>・希望時期・納期</li>
+                <li>・スポット／継続</li>
+                <li>・現在の物流費（任意）</li>
               </ul>
             </div>
 
-            <a
-              href="tel:0661159935"
-              className="mt-4 flex min-h-[48px] items-center justify-center rounded-full border border-black/15 bg-white px-3 py-3 text-center text-sm font-bold transition hover:bg-amber-50"
-            >
-              急ぎの相談：06-6115-9935
-            </a>
+            <p className="mt-4 rounded-xl border border-black/10 bg-white p-4 text-xs leading-6 text-zinc-600">
+              本フォームは法人・事業者様の物流業務のご相談・お見積り専用です。営業・勧誘を目的としたお問い合わせはご遠慮ください。
+            </p>
 
             <div className="mt-5 min-w-0">
               <ContactForm />
