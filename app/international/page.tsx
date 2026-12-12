@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { MetricsBar } from "@/components/metrics-bar"
@@ -143,11 +142,11 @@ const logisticsServiceStructuredData = {
 }
 
 const services = [
-  { title: "Ecommerce Fulfillment", image: "seo-section-365-fulfillment.webp", body: "Picking, packing, shipping and order management for small products across Japan." },
-  { title: "Inventory & Warehousing", image: "seo-warehouse-interior-nesting.webp", body: "Flexible storage in our Osaka warehouse, from approximately 3.3 m². Local returns and replacement shipping can be arranged." },
-  { title: "Inspection & Labeling", image: "seo-case-inspection.webp", body: "Appearance and quantity checks, sorting, labeling, tagging and repacking. Work-only projects welcome." },
-  { title: "Gift Packing & Kitting", image: null, body: "Gift sets, PR kits, promotional inserts, subscription boxes and recipient-specific packing." },
-  { title: "Bulk & One-Time Shipping", image: "seo-section-japan-fulfillment.webp", body: "Product launches, trading cards, collectibles and campaign mailings. Large volumes are reviewed against capacity and deadlines." },
+  { id: "ec-fulfillment", title: "Ecommerce Fulfillment", image: "gami-ec-shipping.webp", body: "Picking, packing, shipping and order management for small products across Japan." },
+  { id: "storage", title: "Inventory & Warehousing", image: "seo-warehouse-interior-nesting.webp", body: "Flexible storage in our Osaka warehouse, from approximately 3.3 m². Local returns and replacement shipping can be arranged." },
+  { id: "inspection", title: "Inspection & Labeling", image: "seo-case-inspection.webp", body: "Appearance and quantity checks, sorting, labeling, tagging and repacking. Work-only projects welcome." },
+  { id: "gift", title: "Gift Packing & Kitting", image: "gami-gift-packing.webp", body: "Gift sets, PR kits, promotional inserts, subscription boxes and recipient-specific packing." },
+  { id: "bulk", title: "Bulk & One-Time Shipping", image: "gami-bulk-shipping.webp", body: "Product launches, trading cards, collectibles and campaign mailings. Large volumes are reviewed against capacity and deadlines." },
 ]
 const faq = [
   { q: "Can GAMI handle customs clearance or act as importer of record?", a: "Import and export arrangements can be discussed with logistics partners. Importer responsibilities, customs clearance, duties, taxes and product compliance must be agreed before shipment. GAMI does not automatically assume these roles." },
@@ -203,12 +202,12 @@ export default function InternationalPage() {
                 Quick replies. Prompt action.
               </p>
               <div className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:justify-center">
-                <Link
+                <a
                   href="/international/contact"
                   className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 shadow-lg transition hover:bg-amber-400 sm:px-8"
                 >
                   Request a Japan Logistics Quote
-                </Link>
+                </a>
                 <a
                   href="#services"
                   className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/40 bg-black/20 px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-white/10 sm:px-8"
@@ -240,8 +239,8 @@ export default function InternationalPage() {
           <div className={container}>
             <p className={label}>OUR SERVICES</p><h2 className={heading}>Your logistics in Japan.</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(item => <article key={item.title} className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
-                {item.image ? <figure><Image src={`/images/${item.image}`} alt={`${item.title} illustration`} width={1536} height={1024} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[16/9] w-full object-cover" /><figcaption className="px-4 pt-2 text-[10px] text-zinc-500">Service illustration</figcaption></figure> : <div className="flex aspect-[16/9] items-center justify-center bg-zinc-950 p-5 text-center text-xl font-bold text-amber-400">{item.title}</div>}
+              {services.map(item => <article key={item.title} id={item.id} className="scroll-mt-24 overflow-hidden rounded-xl border border-zinc-200 bg-white">
+                {<figure><Image src={`/images/${item.image}`} alt={`${item.title} illustration`} width={1536} height={1024} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[16/9] w-full object-cover" /><figcaption className="px-4 pt-2 text-[10px] text-zinc-500">{item.image.startsWith("gami-") ? "AI-generated service illustration" : "Service illustration"}</figcaption></figure>}
                 <div className="p-5"><h3 className="text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-zinc-600">{item.body}</p></div>
               </article>)}
             </div>
@@ -278,6 +277,100 @@ export default function InternationalPage() {
             <p className="mt-2 text-xs text-zinc-500">Anonymized cases. Results and delivery times depend on individual conditions.</p>
           </div>
         </section>
+        {/* OUR TEAM */}
+        <section
+          id="team" aria-labelledby="our-team-title"
+          className="bg-white scroll-mt-24 py-10 sm:py-14"
+        >
+          <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-12">
+            <div className="text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-600">
+                Our Team
+              </p>
+
+              <h2
+                id="our-team-title"
+                className="mt-4 text-[2rem] font-bold tracking-[-0.04em] sm:text-5xl"
+              >
+                The People Behind GAMI
+              </h2>
+
+              <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-zinc-600 sm:text-base">
+                Your logistics partner, with real people you can trust.
+              </p>
+            </div>
+
+            <div className="mt-6 grid gap-8 md:grid-cols-2">
+              <article className="overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white shadow-sm">
+                <div className="flex h-40 items-center justify-center bg-white p-5 sm:h-52">
+                  <Image
+                    src="/images/seo-team-kazuhiro.webp"
+                    alt="Pixel-art portrait of Kazuhiro Fuchigami"
+                    width={1024}
+                    height={1024}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+
+                <div className="border-t border-zinc-100 p-6 sm:p-8">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-700">
+                    President &amp; CEO
+                  </p>
+
+                  <h3 className="mt-2 text-2xl font-bold">
+                    Kazuhiro Fuchigami
+                  </h3>
+
+                  <p className="mt-5 font-semibold text-zinc-900">
+                    Every shipment matters, no matter the size.
+                  </p>
+
+                  <p className="mt-3 text-sm leading-8 text-zinc-600">
+                    We approach every project with care and
+                    responsibility, from small shipments to
+                    large-scale fulfillment operations.
+                    Our goal is to be a logistics partner
+                    you can always count on.
+                  </p>
+                </div>
+              </article>
+
+              <article className="overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white shadow-sm">
+                <div className="flex h-40 items-center justify-center bg-white p-5 sm:h-52">
+                  <Image
+                    src="/images/seo-team-mayu.webp"
+                    alt="Pixel-art portrait of Mayu Kotera"
+                    width={1024}
+                    height={1536}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+
+                <div className="border-t border-zinc-100 p-6 sm:p-8">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-700">
+                    Senior Managing Director
+                  </p>
+
+                  <h3 className="mt-2 text-2xl font-bold">
+                    Mayu Kotera
+                  </h3>
+
+                  <p className="mt-5 font-semibold text-zinc-900">
+                    Great service starts with great communication.
+                  </p>
+
+                  <p className="mt-3 text-sm leading-8 text-zinc-600">
+                    We believe in clear communication,
+                    attention to detail, and flexible solutions.
+                    Even if your plans are still taking shape,
+                    we&apos;re here to help you find
+                    the right approach.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
         <section id="warehouse" className={`${section} bg-white`}>
           <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
             <div><p className={label}>GAMI OSAKA BASE</p><h2 className={heading}>Your local base in Osaka.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Our own warehouse in Moriguchi, Osaka, supported by independent partners in Fukuoka and Kobe as needed.</p><address className="mt-4 text-sm not-italic leading-7">1-8-18 Dainichicho, Moriguchi<br />Osaka 570-0003, Japan</address><p className="mt-4 text-xs leading-6 text-zinc-500">GAMI holds Type I Freight Forwarding Business registration. Import and export coordination is available through appropriate partners.</p></div>
@@ -288,7 +381,7 @@ export default function InternationalPage() {
           <div className={container}><p className={label}>FAQ</p><h2 className={heading}>Frequently asked questions.</h2><div className="mt-5 space-y-2">{faq.map(item => <details key={item.q} className="rounded-xl border border-zinc-200 bg-white p-4"><summary className="cursor-pointer text-sm font-bold leading-7">{item.q}</summary><p className="mt-3 text-sm leading-7 text-zinc-600">{item.a}</p></details>)}</div></div>
         </section>
         <section className={`${section} bg-zinc-950 text-center text-white`}>
-          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-400">COST &amp; SPEED</p><h2 className={heading}>Let&apos;s discuss your Japan project.</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-300">Looking to improve costs or delivery speed? Share your requirements and any existing quote, if available. We can prepare a comparable proposal based on your logistics needs.</p><Link href={contact} className={`${button} mt-6`}>Request a Logistics Quote →</Link></div>
+          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-400">COST &amp; SPEED</p><h2 className={heading}>Let&apos;s discuss your Japan project.</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-300">Looking to improve costs or delivery speed? Share your requirements and any existing quote, if available. We can prepare a comparable proposal based on your logistics needs.</p><a href={contact} className={`${button} mt-6`}>Request a Logistics Quote →</a></div>
         </section>
       </main>
       <Footer />
