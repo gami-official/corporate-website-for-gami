@@ -1,7 +1,6 @@
 
 "use client"
 
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 
@@ -58,7 +57,7 @@ export function Footer() {
   return (
     <footer
       lang={isInternational ? "en" : "ja"}
-      className="border-t border-white/10 bg-[#0c0c0c] text-white"
+      className="relative border-t border-white/10 bg-[#0c0c0c] text-white"
     >
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-14">
 
@@ -67,10 +66,14 @@ export function Footer() {
           {/* COMPANY */}
           <section className="min-w-0">
 
-            <Link
+            <a
               href={isInternational ? "/international" : "/"}
-              aria-label={isInternational ? "GAMI Home" : "株式会社GAMI トップページ"}
-              className="inline-flex items-center gap-3"
+              aria-label={
+                isInternational
+                  ? "GAMI Home"
+                  : "株式会社GAMI トップページ"
+              }
+              className="inline-flex cursor-pointer items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
             >
               {!logoError && (
                 <img
@@ -95,7 +98,7 @@ export function Footer() {
                     : "〜上へ。前へ。〜"}
                 </p>
               </div>
-            </Link>
+            </a>
 
             <p className="mt-5 text-sm font-bold">
               {isInternational
@@ -125,9 +128,14 @@ export function Footer() {
 
           </section>
 
-          {/* NAVIGATION */}
+          {/* SITE MENU */}
           <nav
-            aria-label={isInternational ? "Footer navigation" : "フッターナビゲーション"}
+            aria-label={
+              isInternational
+                ? "Footer navigation"
+                : "フッターナビゲーション"
+            }
+            className="min-w-0"
           >
             <h2 className="text-xs font-bold tracking-[0.18em] text-amber-400">
               SITE MENU
@@ -136,14 +144,31 @@ export function Footer() {
             <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 md:grid-cols-1">
 
               {links.map((link) => (
-                <li key={link.href} className="min-w-0">
-
-                  <Link
+                <li
+                  key={link.href}
+                  className="min-w-0"
+                >
+                  <a
                     href={link.href}
-                    className="inline-flex min-h-[36px] items-center py-2 text-xs leading-6 text-zinc-300 transition hover:text-amber-400 sm:text-sm"
+                    aria-current={
+                      !link.href.includes("#") &&
+                      pathname === link.href
+                        ? "page"
+                        : undefined
+                    }
+                    className="group flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-2 text-xs leading-6 text-zinc-300 transition hover:bg-white/5 hover:text-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 sm:text-sm"
                   >
-                    {link.label}
-                  </Link>
+                    <span className="min-w-0">
+                      {link.label}
+                    </span>
+
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 text-amber-400/70 transition group-hover:translate-x-0.5 group-hover:text-amber-400"
+                    >
+                      →
+                    </span>
+                  </a>
 
                 </li>
               ))}
@@ -177,16 +202,18 @@ export function Footer() {
             </p>
 
             {!hideContact && (
-              <Link
+              <a
                 href={contactHref}
-                className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-amber-500 px-4 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400"
+                className="mt-4 inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-amber-500 px-4 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400"
               >
                 {isInternational
                   ? "CONTACT US"
                   : "ご相談・お見積り"}
 
-                <span aria-hidden="true">→</span>
-              </Link>
+                <span aria-hidden="true">
+                  →
+                </span>
+              </a>
             )}
 
             <p className="mt-4 text-xs leading-6 text-zinc-400">
@@ -215,10 +242,13 @@ export function Footer() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-1 text-xs text-zinc-400 transition hover:text-amber-400"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 text-xs text-zinc-400 transition hover:text-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
               >
                 {link.label}
-                <span aria-hidden="true">↗</span>
+
+                <span aria-hidden="true">
+                  ↗
+                </span>
               </a>
             ))}
 
