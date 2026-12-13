@@ -12,7 +12,7 @@ const inputClass =
 const services = [
   "E-commerce Fulfillment & Domestic Shipping",
   "Inspection, Labeling & Kitting",
-  "Warehousing & Inventory Storage",
+  "Inventory Storage with Fulfillment",
   "One-Time / Bulk Shipping Project",
   "PR Kits & Media Distribution",
   "Japan Market Entry Logistics",
@@ -26,6 +26,8 @@ const services = [
   "Domestic Charter Transport",
   "Packaging Materials / Cardboard Boxes",
   "Logistics Cost Comparison",
+  "Free Logistics Cost / Unit Price Review",
+  "Creator & Merchandise Fulfillment",
   "Switching Logistics Providers",
   "Other / Not Sure Yet",
 ]
@@ -46,7 +48,7 @@ const inquirySelections: Record<string, string> = {
   beauty: "Cosmetics & Beauty Product Inspection",
   transport: "Domestic Charter Transport",
   cardboard: "Packaging Materials / Cardboard Boxes",
-  warehouse: "Warehousing & Inventory Storage",
+  warehouse: "Inventory Storage with Fulfillment",
   gift: "Gift Packing & Set Assembly",
   inspection: "Inspection, Labeling & Kitting",
   photography: "Product Photography",
@@ -56,6 +58,8 @@ const inquirySelections: Record<string, string> = {
   spot: "One-Time / Bulk Shipping Project",
   cost: "Logistics Cost Comparison",
   compare: "Logistics Cost Comparison",
+  diagnosis: "Free Logistics Cost / Unit Price Review",
+  creator: "Creator & Merchandise Fulfillment",
   urgent: "One-Time / Bulk Shipping Project",
   small: "Other / Not Sure Yet",
   switch: "Switching Logistics Providers",
@@ -233,9 +237,9 @@ export default function InternationalContactPage() {
                 </div>
               </details>
 
-              <details className="rounded-xl border border-zinc-200 p-4">
+              <details open={selectedServices.some(service => ["Free Logistics Cost / Unit Price Review", "Logistics Cost Comparison"].includes(service)) ? true : undefined} className="rounded-xl border border-zinc-200 p-4">
                 <summary className="cursor-pointer text-sm font-bold">Current costs or target budget (optional)</summary>
-                <p className="mt-3 text-xs leading-6 text-zinc-600">If you have an existing quote, we can use it to prepare a comparable proposal.</p>
+                <p className="mt-3 text-xs leading-6 text-zinc-600">Even one unit price is enough to start a free review. Include the work scope and approximate volume if known. After submitting, you may email authorized quotes or invoices to info@gamigami.email, with confidential or personal information removed as appropriate. No obligation to switch providers.</p>
                 <label htmlFor="current_shipping_cost" className="sr-only">Current logistics cost / target budget</label>
                 <input id="current_shipping_cost" name="current_shipping_cost" maxLength={300} className={`${inputClass} mt-3`} placeholder="Currency, fees and included services" />
               </details>
