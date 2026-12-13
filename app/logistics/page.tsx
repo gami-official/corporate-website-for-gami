@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     siteName: "株式会社GAMI",
     title: pageTitle,
     description: pageDescription,
-    images: ["/images/seo-section-365-fulfillment.webp"],
+    images: ["/images/gami-pixel-ec-shipping.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: ["/images/seo-section-365-fulfillment.webp"],
+    images: ["/images/gami-pixel-ec-shipping.webp"],
   },
 }
 
@@ -38,7 +38,7 @@ const label =
   "text-[11px] font-bold tracking-[0.18em] text-amber-700"
 
 const heading =
-  "mt-3 text-[clamp(1.5rem,5vw,2.5rem)] font-bold leading-[1.45] tracking-tight"
+  "mt-3 text-[clamp(1.3rem,4.8vw,2.5rem)] font-bold leading-[1.5] tracking-tight [overflow-wrap:anywhere]"
 
 const button =
   "inline-flex min-h-[52px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400"
@@ -53,7 +53,7 @@ const services = [
     english: "EC FULFILLMENT",
     title: "EC物流・発送代行",
     text: "注文に応じたピッキング・梱包・送り状作成・発送。日々のEC出荷をお任せいただけます。",
-    image: "/images/gami-ec-shipping.webp",
+    image: "/images/gami-pixel-ec-shipping.webp",
   },
   {
     id: "gift",
@@ -62,7 +62,7 @@ const services = [
     english: "GIFT FULFILLMENT",
     title: "ギフト梱包・発送",
     text: "季節ギフト・記念品・ノベルティの詰め合わせ、包装、カード封入、個別発送。",
-    image: "/images/gami-gift-packing.webp",
+    image: "/images/gami-pixel-gift-v2.webp",
   },
   {
     id: "spot",
@@ -71,7 +71,7 @@ const services = [
     english: "BULK SHIPPING",
     title: "スポット・大量発送",
     text: "キャンペーン商品・トレーディングカード・グッズなどの一斉発送。大量案件もご相談ください。",
-    image: "/images/gami-bulk-shipping.webp",
+    image: "",
   },
   {
     id: "kitting",
@@ -80,7 +80,7 @@ const services = [
     english: "VALUE-ADDED SERVICES",
     title: "検品・セット組み",
     text: "袋詰め・シール貼り・特典封入・セット組みなど、発送前の作業にも対応します。",
-    image: "/images/gami-kitting.webp",
+    image: "/images/gami-pixel-naishoku.webp",
   },
 ]
 
@@ -109,11 +109,6 @@ const faqs = [
   { question: "現在の物流会社から切り替えたいのですが？", answer: "現在の作業内容・出荷量・費用などを確認し、在庫移管や発送体制の進め方をご提案します。" },
   { question: "物流会社からの外注依頼も可能ですか？", answer: "はい。繁忙期の作業、検品、梱包、スポット発送など、同業の企業様からもご相談いただけます。" },
   { question: "大阪以外の会社でも依頼できますか？", answer: "はい。全国の企業・個人事業主・クリエイターからご相談いただけます。商品の入荷方法や配送条件もご案内します。" },
-  {
-    question: "単発の発送でも依頼できますか？",
-    answer:
-      "はい。スポット案件から毎日のEC発送まで、数量や納期に合わせてご提案します。",
-  },
   {
     question: "大量発送にも対応できますか？",
     answer:
@@ -198,7 +193,7 @@ export default function LogisticsPage() {
         <section id="speed" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">SPEED &amp; FLEXIBILITY</p>
-            <h2 className={heading}>急なご依頼にも、すぐ動く。</h2>
+            <h2 className={heading}><span className="block">急なご依頼にも、</span><span className="block">すぐ動く。</span></h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {[
                 ["迅速なレスポンス", "ご相談内容を速やかに確認します。"],
@@ -238,18 +233,19 @@ export default function LogisticsPage() {
                   className="scroll-mt-24 min-w-0 overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]"
                 >
 
-                  <figure>
+                  {item.image && <figure>
                     <img
                       src={item.image}
                       alt={`${item.title}のイメージ`}
-                      width={1279}
+                      width={1280}
                       height={720}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[16/9] w-full object-cover"
+                      className="h-auto w-full object-contain"
                     />
-                  </figure>
+                  </figure>}
 
+                  {!item.image && <div className="flex aspect-[16/9] flex-col items-center justify-center gap-2 bg-zinc-950 px-4 text-center text-white"><span className="text-xs font-bold tracking-widest text-amber-400">BULK SHIPPING</span><span className="text-2xl font-bold leading-relaxed">小型商品の<br />一斉発送に対応。</span></div>}
                   <div className="p-5 sm:p-6">
 
                     <p className={label}>
@@ -277,7 +273,7 @@ export default function LogisticsPage() {
               
             </p>
 
-            <p className="mt-2 text-xs text-zinc-500">※掲載画像の一部にはサービス内容を表現した生成画像を使用しています。</p>
+
             <a
               href="/naishoku"
               className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4"
@@ -291,7 +287,7 @@ export default function LogisticsPage() {
         <section id="welcome" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14">
           <div className={container}>
             <p className={label}>WELCOME TO GAMI</p>
-            <h2 className={heading}>小さなご依頼から、歓迎します。</h2>
+            <h2 className={heading}><span className="block">小さなご依頼から、</span><span className="block">歓迎します。</span></h2>
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {["小ロット歓迎", "スポット歓迎", "作業のみ歓迎", "繁忙期の外注歓迎", "物流会社の切り替え", "相見積り歓迎"].map(item => <div key={item} className="rounded-lg border border-amber-200 bg-white p-3 text-center text-sm font-bold">{item}</div>)}
             </div>
@@ -303,19 +299,31 @@ export default function LogisticsPage() {
         <section id="creator" className="scroll-mt-24 bg-[#101010] py-12 text-white sm:py-16">
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">CREATOR &amp; FAN BUSINESS LOGISTICS</p>
-            <h2 className={heading}>商品だけ、送ってください。<span className="block text-amber-400">あとはGAMIが動きます。</span></h2>
+            <h2 className={heading}><span className="block">商品だけ、</span><span className="block">送ってください。</span><span className="block text-amber-400">あとはGAMIが動きます。</span></h2>
             <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85">アーティスト・アイドル・作家・VTuber・インフルエンサー・SNS発のブランドへ。人気が出て発送に追われる前に、物流をお任せください。メーカーから直接納品し、長期保管を前提とせず、検品からファンへの発送まで対応します。</p>
+            <img src="/images/gami-pixel-creator-v3.webp" alt="クリエイター向けグッズ物流のイラスト" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {[["01","メーカー直納","自宅や事務所を経由せず、商品をGAMIへ。"],["02","案件別の物流体制","期間限定・イベント・クラウドファンディングも。専用オペレーションはオプション。"],["03","感動まで届ける","印刷段ボールの迅速な手配、ギフト包装、特典・メッセージ封入。箱を開ける瞬間まで考えます。"]].map(([n,t,d]) => <article key={n} className="rounded-xl border border-white/20 p-5"><p className="text-2xl font-bold text-amber-400">{n}</p><h3 className="mt-2 font-bold">{t}</h3><p className="mt-2 text-sm leading-7 text-white/80">{d}</p></article>)}
             </div>
             <div className="mt-5 rounded-xl border border-amber-400/40 p-5"><h3 className="font-bold text-amber-300">個人住所の公開を抑えたい方へ</h3><p className="mt-2 text-sm leading-7 text-white/85">発送元・返品先として当社倉庫を利用するオプションもご相談ください。法定表示や配送会社の規定、契約条件に沿って対応します。完全な匿名性を保証するものではありません。</p></div>
-            <p className="mt-5 text-xl font-bold">あなたは、作品をつくる。<span className="block text-amber-400">私たちは、感動を届ける。</span></p>
+            <p className="mt-5 text-xl font-bold"><span className="block">あなたは、作品をつくる。</span><span className="block text-amber-400">私たちは、感動を届ける。</span></p>
             <p className="mt-2 text-xs leading-6 text-white/70">資材製造納期・作業開始日・発送条件は仕様、数量、入荷状況に応じて確認します。</p>
             <a href="/company?inquiry=creator#contact" className={`${button} mt-5`}>グッズ発送・短期物流を相談する →</a>
           </div>
         </section>
 
-        <section id="cost-review" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14"><div className={container}><p className={label}>FREE COST REVIEW</p><h2 className={heading}>1つの単価から、無料診断。</h2><p className="mt-3 text-sm leading-7 text-zinc-700">現在の運賃・検品費・内職費・梱包費など、気になる1項目だけでも結構です。共有可能な見積書や単価と作業条件をもとに迅速に比較します。契約義務はありません。</p><a href="/company?inquiry=diagnosis#contact" className={`${button} mt-5`}>無料単価診断 →</a></div></section>
+        <section id="dedicated-operation" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
+          <div className={container}>
+            <p className="text-xs font-bold tracking-widest text-amber-400">GAMI OSAKA BASE / OPTION</p>
+            <h2 className={heading}><span className="block">あなたのブランドに、</span><span className="block text-amber-400">専属の物流チームを。</span></h2>
+            <img src="/images/gami-pixel-dedicated-operation.webp" alt="専属窓口と物流オペレーションのイラスト" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
+            <p className="mt-5 text-sm leading-7 text-zinc-200">自社で倉庫を借りたり、物流スタッフを採用したりすることなく、GAMI OSAKA BASEをブランドの物流拠点としてご活用いただけます。</p>
+            <p className="mt-3 text-sm leading-7 text-zinc-200">専属窓口・専用オペレーションの構築にも対応します。ご希望の業務範囲に合わせて個別にご提案する有料オプションです。</p>
+            <a href="/company?inquiry=creator#contact" className={`${button} mt-5 w-full sm:w-auto`}>専用物流体制を相談する →</a>
+          </div>
+        </section>
+
+        <section id="cost-review" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14"><div className={container}><p className={label}>FREE COST REVIEW</p><h2 className={heading}><span className="block">1つの単価から、</span><span className="block">無料診断。</span></h2><img src="/images/gami-pixel-cost-diagnosis.webp" alt="物流費の無料診断のイラスト" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" /><p className="mt-3 text-sm leading-7 text-zinc-700">現在の運賃・検品費・内職費・梱包費など、気になる1項目だけでも結構です。共有可能な見積書や単価と作業条件をもとに迅速に比較します。契約義務はありません。</p><a href="/company?inquiry=diagnosis#contact" className={`${button} mt-5`}>無料単価診断 →</a></div></section>
 
         {/* SHIPPING SIZE */}
         <section
@@ -502,7 +510,7 @@ export default function LogisticsPage() {
         {/* FAQ */}
         <section
           id="faq"
-          className="scroll-mt-24 bg-white py-12 sm:py-16"
+          className="scroll-mt-24 bg-white py-12 text-zinc-950 sm:py-16"
         >
           <div className={container}>
 
@@ -518,9 +526,9 @@ export default function LogisticsPage() {
                   className="group rounded-xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5"
                 >
 
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold leading-7 [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold leading-7 text-zinc-950 [&::-webkit-details-marker]:hidden">
 
-                    {item.question}
+                    <span className="min-w-0">{item.question}</span>
 
                     <span
                       aria-hidden="true"
