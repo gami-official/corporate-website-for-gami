@@ -86,7 +86,7 @@ export function Header() {
             width={44}
             height={44}
             onError={() => setLogoError(true)}
-            className="h-10 w-10 shrink-0 rounded-full border border-black/10 object-cover sm:h-11 sm:w-11"
+            className="h-11 w-auto max-w-[76px] shrink-0 object-contain sm:h-12 sm:max-w-[100px]"
           />
           <div className="min-w-0">
             <span className="block text-lg font-black leading-tight tracking-[0.18em] text-zinc-950 sm:text-xl">
