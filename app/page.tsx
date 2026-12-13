@@ -266,7 +266,7 @@ export default function HomePage() {
             <p className="mt-4 max-w-2xl text-sm leading-7 text-white/85">クリエイターも、EC事業者も。GAMI OSAKA BASEをブランドの物流拠点としてご活用いただけます。</p>
             <h3 className="mt-6 text-xl font-bold"><span className="block">専属の窓口と、</span><span className="block">専用オペレーション。</span></h3>
             <p className="mt-3 text-sm leading-7 text-white/85">有料オプションとして、専属窓口・ブランド別の物流オペレーションをご提案します。発送元や返品先としての住所利用も、契約条件・配送会社の規定に応じてご相談いただけます。</p>
-            <a href="/company?inquiry=creator#contact" className={`${button} mt-5`}>専属物流体制を相談する →</a>
+            <a href="/company?inquiry=dedicated#contact" className={`${button} mt-5`}>専属物流体制を相談する →</a>
               </div>
             </div>
           </div>
