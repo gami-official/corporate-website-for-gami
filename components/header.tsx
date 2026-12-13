@@ -65,7 +65,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 shadow-sm backdrop-blur-xl">
       {/* MAIN HEADER */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-4 sm:px-6 sm:py-3">
         {/* LOGO */}
         <a
           href={isInternational ? "/international" : "/"}
@@ -87,10 +87,10 @@ export function Header() {
             width={44}
             height={44}
             onError={() => setLogoError(true)}
-            className="h-11 w-auto max-w-[76px] shrink-0 object-contain sm:h-12 sm:max-w-[100px]"
+            className="h-10 w-auto max-w-[60px] shrink-0 object-contain sm:h-12 sm:max-w-[100px]"
           />
           <div className="min-w-0">
-            <span className="block text-lg font-black leading-tight tracking-[0.18em] text-zinc-950 sm:text-xl">
+            <span className="block text-base font-black leading-tight tracking-[0.12em] text-zinc-950 sm:text-xl">
               GAMI
             </span>
             <span className="mt-1 hidden whitespace-nowrap text-[9px] font-bold tracking-[0.08em] text-zinc-500 sm:block">
@@ -156,7 +156,7 @@ export function Header() {
           <a
             href={contactHref}
             onClick={closeMenu}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1 whitespace-nowrap rounded-full bg-amber-500 px-3 py-2 text-[11px] font-bold text-zinc-950 transition hover:bg-amber-400 sm:px-5 sm:text-sm"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1 whitespace-nowrap rounded-full bg-amber-500 px-2.5 py-2 text-[11px] font-bold text-zinc-950 transition hover:bg-amber-400 sm:px-5 sm:text-sm"
           >
             {isInternational ? "CONTACT" : "お見積り"}
             <ArrowUpRight
@@ -204,7 +204,7 @@ export function Header() {
               ? "Mobile navigation"
               : "モバイルナビゲーション"
           }
-          className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-[#f7f7f5] px-4 py-5 shadow-xl xl:hidden"
+          className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-60px)] sm:max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain border-t border-black/10 bg-[#f7f7f5] px-4 py-5 shadow-xl xl:hidden"
         >
           <div className="mx-auto max-w-6xl">
             {/* MOBILE BRAND MESSAGE */}
