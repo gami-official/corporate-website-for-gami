@@ -108,7 +108,7 @@ const faqs = [
   { question: "数量や予算が未定でも見積りできますか？", answer: "はい。分かる範囲の情報からご相談いただけます。条件を確認してお見積りをご案内します。" },
   { question: "現在の物流会社から切り替えたいのですが？", answer: "現在の作業内容・出荷量・費用などを確認し、在庫移管や発送体制の進め方をご提案します。" },
   { question: "物流会社からの外注依頼も可能ですか？", answer: "はい。繁忙期の作業、検品、梱包、スポット発送など、同業の企業様からもご相談いただけます。" },
-  { question: "大阪以外の会社でも依頼できますか？", answer: "はい。全国の企業・個人事業主・クリエイターからご相談いただけます。商品の入荷方法や配送条件もご案内します。" },
+  { question: "大阪以外からでも依頼できますか？", answer: "はい。全国からご依頼いただけます。企業・個人事業主・クリエイターを問わず、商品の入荷方法や配送条件もご案内します。" },
   {
     question: "大量発送にも対応できますか？",
     answer:
@@ -183,7 +183,7 @@ export default function LogisticsPage() {
               <span className="block text-amber-400">発送代行・EC物流</span>
               <span className="mt-3 block text-[0.65em]">早く返す。早く動く。</span>
             </h1>
-            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">小ロット・単発から継続出荷まで。<br />全国の企業・個人事業主・クリエイターからご相談いただけます。</p>
+            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">小ロット・単発から継続出荷まで。<br />全国の企業・個人事業主・<br className="sm:hidden" />クリエイターの皆様に対応します。</p>
             <a href={contactHref} className={`${button} mt-5`}>無料相談・お見積り →</a>
           </div>
         </section>
