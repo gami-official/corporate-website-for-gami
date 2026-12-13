@@ -8,7 +8,8 @@ const serviceLinks = [
   { href: "/naishoku", label: "内職・検品・流通加工" },
   { href: "/gift", label: "ギフト発送・セット組み" },
   { href: "/#spot", label: "小ロット・スポット案件" },
-  { href: "/#warehouse", label: "保管・在庫管理" },
+  { href: "/#warehouse", label: "物流に伴う保管・在庫管理" },
+  { href: "/logistics#creator", label: "クリエイター・グッズ物流" },
   { href: "/danbo", label: "段ボール・梱包資材" },
 ]
 
@@ -17,13 +18,15 @@ const menuLinks = [
   { href: "/#case-studies", label: "導入事例" },
   { href: "/#faq", label: "よくあるご質問" },
   { href: "/company", label: "会社概要・許認可" },
+  { href: "/company?inquiry=diagnosis#contact", label: "無料物流コスト・単価診断" },
   { href: "/company#contact", label: "お問い合わせ" },
   { href: "/international", label: "ENGLISH" },
 ]
 
 const internationalServiceLinks = [
   { href: "/international#services", label: "Japan Fulfillment" },
-  { href: "/international#services", label: "Warehousing & Inventory" },
+  { href: "/international#services", label: "Storage with Fulfillment" },
+  { href: "/international#creator-fulfillment", label: "Creator Fulfillment" },
   { href: "/international#services", label: "Inspection & Packing" },
   { href: "/international#services", label: "Kitting & Assembly" },
   { href: "/international#services", label: "Domestic Shipping" },
@@ -35,6 +38,7 @@ const internationalMenuLinks = [
   { href: "/international#services", label: "SERVICES" },
   { href: "/international#why-gami", label: "WHY GAMI" },
   { href: "/international#faq", label: "FAQ" },
+  { href: "/international/contact?inquiry=diagnosis", label: "FREE COST REVIEW" },
   { href: "/international/contact", label: "CONTACT US" },
   { href: "/", label: "日本語サイト" },
 ]
@@ -137,14 +141,14 @@ export function Footer() {
                   ? [
                       "One-time projects",
                       "Ongoing fulfillment",
-                      "Small-lot storage",
+                      "Small-lot fulfillment",
                       "Bulk operations",
                     ]
                   : [
                       "スポット案件歓迎",
                       "小ロット歓迎",
                       "作業だけでもOK",
-                      "相見積り歓迎",
+                      "無料単価診断",
                     ]
                 ).map((item) => (
                   <span
@@ -181,6 +185,14 @@ export function Footer() {
                 <span aria-hidden="true">↗</span>
               </a>
 
+              <a
+                href={isInternational ? "/international/contact?inquiry=diagnosis" : "/company?inquiry=diagnosis#contact"}
+                className={`${secondaryButton} mt-3`}
+              >
+                {isInternational ? "FREE COST REVIEW" : "無料物流コスト・単価診断"}
+                <span aria-hidden="true">↗</span>
+              </a>
+
               {!isInternational && (
                 <a
                   href="/international"
@@ -193,8 +205,8 @@ export function Footer() {
 
               <p className="mt-4 text-center text-[11px] leading-6 text-amber-300">
                 {isInternational
-                  ? "Existing logistics cost comparisons are welcome."
-                  : "現在の物流会社との相見積もりも歓迎します。"}
+                  ? "Free cost reviews from a single unit price. No obligation to switch."
+                  : "現在の単価1項目から無料診断。契約の変更は不要です。"}
               </p>
 
               <p className="mt-4 border-t border-white/10 pt-4 text-[10px] leading-6 text-zinc-400">
@@ -256,8 +268,8 @@ export function Footer() {
 
             <p className="mt-3 text-sm leading-7 text-zinc-400">
               {isInternational
-                ? "A logistics partner specializing in small products, offering flexible warehousing, inspection, value-added services and fulfillment in Japan."
-                : "大阪府守口市の自社倉庫を拠点とする、小型商品に特化した物流会社です。発送代行・内職・検品・流通加工から保管まで、全国の企業様のご相談に対応します。"}
+                ? "A logistics partner specializing in small products, offering inspection, value-added services, fulfillment and associated storage in Japan."
+                : "ビジネスを動かす倉庫。大阪の自社倉庫と全国の提携ネットワークを活用し、発送代行・内職・検品・流通加工でお客様の成長を支えます。"}
             </p>
 
             <address className="mt-5 border-t border-white/10 pt-5 text-xs not-italic leading-7 text-zinc-400">
@@ -467,7 +479,7 @@ export function Footer() {
           <p className="mt-4 text-center text-[10px] leading-5 text-zinc-500 sm:text-left">
             {isInternational
               ? "GAMI — Your logistics partner in Japan."
-              : "株式会社GAMI｜大阪の内職・検品・流通加工・小型商品発送代行・倉庫保管"}
+              : "株式会社GAMI｜ビジネスを動かす倉庫。No.1ではなく、ONLY 1へ。"}
           </p>
 
         </div>
