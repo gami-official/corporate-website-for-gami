@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Japan logistics partner", "Japan PR kit fulfillment", "Japan bulk mailing",
     "Osaka fulfillment center", "Japan ecommerce fulfillment",
     "Japan local inventory", "Japan gift fulfillment", "Japan kitting services",
-    "Japan returns handling", "Japan import logistics",
+    "Japan returns handling", "Japan import logistics", "Japan merchandise fulfillment", "Japan creator fulfillment", "Japan logistics cost review",
   ],
   alternates: {
     canonical: "https://www.gamigami.net/international",
@@ -143,12 +143,17 @@ const logisticsServiceStructuredData = {
 
 const services = [
   { id: "ec-fulfillment", title: "Ecommerce Fulfillment", image: "gami-ec-shipping.webp", body: "Picking, packing, shipping and order management for small products across Japan." },
-  { id: "storage", title: "Inventory & Warehousing", image: "seo-warehouse-interior-nesting.webp", body: "Flexible storage in our Osaka warehouse, from approximately 3.3 m². Local returns and replacement shipping can be arranged." },
+  { id: "storage", title: "Inventory & Warehousing", image: "seo-warehouse-interior-nesting.webp", body: "Storage from approximately 3.3 m² as part of active fulfillment and logistics operations. Local returns and replacement shipping can be arranged." },
   { id: "inspection", title: "Inspection & Labeling", image: "seo-case-inspection.webp", body: "Appearance and quantity checks, sorting, labeling, tagging and repacking. Work-only projects welcome." },
   { id: "gift", title: "Gift Packing & Kitting", image: "gami-gift-packing.webp", body: "Gift sets, PR kits, promotional inserts, subscription boxes and recipient-specific packing." },
   { id: "bulk", title: "Bulk & One-Time Shipping", image: "gami-bulk-shipping.webp", body: "Product launches, trading cards, collectibles and campaign mailings. Large volumes are reviewed against capacity and deadlines." },
 ]
 const faq = [
+  { q: "Can I request a free review of just one unit price?", a: "Yes. Share the current price, scope and approximate volume. We can review individual inspection, kitting, packing or shipping charges without requiring a new contract." },
+  { q: "Can my manufacturer deliver merchandise directly to GAMI?", a: "Yes, subject to agreed inbound arrangements and applicable import requirements. One-time projects do not require long-term storage." },
+  { q: "Can you arrange custom packaging and protect my home address?", a: "Custom cartons and project-specific shipping or returns address arrangements can be discussed as options. Availability, seller disclosure obligations and carrier rules apply." },
+  { q: "Can you support a project larger than your Osaka warehouse?", a: "We review larger projects with our nationwide partner network, subject to capacity, requirements and deadlines." },
+  { q: "Can I rent storage space without fulfillment?", a: "Our focus is active logistics rather than storage alone. We can discuss referring you to a suitable storage provider." },
   { q: "Can we start with a small trial shipment?", a: "Yes. Small batches, trial launches and one-time projects are welcome. Tell us your estimated volume, even if it is not final." },
   { q: "How quickly can work begin?", a: "Same-day work may be possible once goods are received, requirements are agreed and capacity is available. Please tell us your deadline." },
   { q: "Can we switch from our current fulfillment provider?", a: "Yes. We can discuss inventory transfer, operating requirements and a phased transition." },
@@ -200,7 +205,7 @@ export default function InternationalPage() {
               <span className="block text-amber-400">Store in Japan.<br />Ship Locally.</span>
               <span className="mt-3 block text-[0.65em]">Quick replies. Prompt action.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">Your local logistics partner in Osaka. Small trials, one-time projects and ongoing fulfillment welcome.</p>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">A warehouse that moves your business. Small trials, one-time projects and ongoing fulfillment welcome.</p>
             <a href={contact} className={`${button} mt-6`}>Request a Free Quote →</a>
           </div>
         </section>
@@ -252,11 +257,20 @@ export default function InternationalPage() {
         </section>
         <section id="why-gami" className={`${section} bg-zinc-950 text-white`}>
           <div className={container}>
-            <p className="text-xs font-bold tracking-widest text-amber-400">WHY GAMI</p><h2 className={heading}>A flexible local partner.</h2>
+            <p className="text-xs font-bold tracking-widest text-amber-400">WHY GAMI</p><h2 className={heading}>Agility over size. Results over equipment.</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-3">
-              {[["Responsive team", "Close coordination between our team and warehouse operations."], ["Flexible operations", "From small inventory to high-volume projects, we plan around your needs."], ["365-day dispatch", "Weekend and holiday shipping arrangements under agreed operating conditions."]].map(([title,body]) => <article key={title}><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{body}</p></article>)}
+              {[["Responsive team", "Our president and senior managing director work directly with customers and operations to support timely decisions."], ["Flexible operations", "We match people, equipment and partner capacity to your products, rather than forcing your products into a fixed process."], ["365-day dispatch", "Weekend and holiday shipping arrangements under agreed operating conditions."]].map(([title,body]) => <article key={title}><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{body}</p></article>)}
             </div>
           </div>
+        </section>
+        <section id="creator-fulfillment" className={`${section} bg-white`}>
+          <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
+            <div><p className={label}>CREATOR &amp; FAN BUSINESS</p><h2 className={heading}>You create. We deliver the experience.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Artists, authors, idols, VTubers, influencers and emerging brands: send your products to GAMI, including direct deliveries from your manufacturer. We can handle inspection, kitting, packing and domestic dispatch without requiring a long-term storage contract.</p><p className="mt-3 text-sm leading-7 text-zinc-600">We can arrange custom-printed cartons, gift wrapping and message inserts, and propose packaging with the unboxing experience in mind. Lead times depend on specifications and quantities.</p><p className="mt-3 text-sm leading-7 text-zinc-600">Project-specific operations and use of our warehouse as a shipping or returns address are optional services, subject to agreement, carrier rules and mandatory seller disclosures. Complete anonymity is not guaranteed.</p><a href={`${contact}?inquiry=creator`} className={`${button} mt-5`}>Discuss Your Merchandise Project →</a></div>
+            <Image src="/images/gami-gift-packing.webp" alt="Illustration of merchandise gift packing" width={1536} height={1024} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-xl object-cover" />
+          </div>
+        </section>
+        <section id="cost-review" className={`${section} bg-zinc-950 text-white`}>
+          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-400">FREE LOGISTICS COST REVIEW</p><h2 className={heading}>One unit price is enough to start.</h2><p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-300">Share an authorized quote, invoice or current unit price and the associated work requirements. We will promptly review comparable costs for inspection, kitting, packing, shipping or other logistics activities. No commitment to switch providers is required.</p><div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">{[["¥1", "Difference per item"], ["100,000", "Items per month"], ["¥1,200,000", "Annual cost difference"]].map(([value, label]) => <div key={label} className="rounded-xl border border-white/20 p-3"><p className="break-words text-xl font-bold text-amber-400 sm:text-3xl">{value}</p><p className="mt-2 text-xs text-zinc-300">{label}</p></div>)}</div><p className="mt-3 text-xs leading-6 text-zinc-400">Illustrative calculation: ¥1 × 100,000 items × 12 months. Not a guarantee of savings. Share only information you are authorized to disclose.</p><p className="mt-5 text-xl font-bold">We are not afraid to be compared.</p><a href={`${contact}?inquiry=diagnosis`} className={`${button} mt-5`}>Request a Free Cost Review →</a></div>
         </section>
         <section id="case-studies" className={section}>
           <div className={container}>
@@ -320,7 +334,7 @@ export default function InternationalPage() {
                   </p>
 
                   <p className="mt-3 text-sm leading-8 text-zinc-600">
-                    When an in-person meeting is needed, I travel across Japan to meet customers directly. I also visit customers overseas. Whether your project is small or large, I take responsibility for understanding your challenges and making timely decisions. Quick replies, prompt action, and commitment through completion are central to our approach.
+                    When an in-person meeting is needed, I travel across Japan to meet customers directly. I also visit customers overseas. Whether your project is small or large, I take responsibility for understanding your challenges and making timely decisions. Quick replies, prompt action, and commitment through completion are central to our approach. Where useful and appropriate, I can also introduce logistics customers to business contacts from my domestic and international network. Introductions depend on mutual interests and do not guarantee new business.
                   </p>
                 </div>
               </article>
@@ -359,9 +373,12 @@ export default function InternationalPage() {
         </section>
         <section id="warehouse" className={`${section} bg-white`}>
           <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
-            <div><p className={label}>GAMI OSAKA BASE</p><h2 className={heading}>Your local base in Osaka.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Our own warehouse in Moriguchi, Osaka, supported by independent partners in Fukuoka and Kobe as needed.</p><address className="mt-4 text-sm not-italic leading-7">1-8-18 Dainichicho, Moriguchi<br />Osaka 570-0003, Japan</address><p className="mt-4 text-sm font-bold">Fukuoka Branch</p><address className="mt-1 text-sm not-italic leading-7">3-6-5 Nanotsu, Chuo-ku, Fukuoka<br />Fukuoka 810-0071, Japan</address><p className="mt-4 text-xs leading-6 text-zinc-500">GAMI holds Type I Freight Forwarding Business registration. Import and export coordination is available through appropriate partners.</p></div>
+            <div><p className={label}>GAMI OSAKA BASE</p><h2 className={heading}>Your local base in Osaka.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Our own approximately 330 m² warehouse in Moriguchi, Osaka, is supported by nearby and nationwide partner facilities. Larger projects are assessed against available capacity, product requirements and deadlines.</p><address className="mt-4 text-sm not-italic leading-7">1-8-18 Dainichicho, Moriguchi<br />Osaka 570-0003, Japan</address><p className="mt-4 text-sm font-bold">Fukuoka Branch</p><address className="mt-1 text-sm not-italic leading-7">3-6-5 Nanotsu, Chuo-ku, Fukuoka<br />Fukuoka 810-0071, Japan</address><p className="mt-4 text-xs leading-6 text-zinc-500">GAMI holds Type I Freight Forwarding Business registration. Import and export coordination is available through appropriate partners.</p></div>
             <figure><Image src="/images/seo-warehouse-moriguchi.webp" alt="GAMI Osaka warehouse exterior" width={1536} height={1024} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-xl object-cover" /></figure>
           </div>
+        </section>
+        <section className={`${section} bg-zinc-950 text-white`}>
+          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-400">NOT NUMBER ONE. BUT ONLY ONE.</p><h2 className={heading}>A warehouse that moves your business.</h2><p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-300">Our purpose is not to fill warehouse space. We combine storage with active logistics, helping products move and businesses grow. If you only need passive storage, we can discuss referring you to a more suitable facility.</p><div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[["One yen", "Your costs matter."], ["One minute", "Your time matters."], ["One project", "Every assignment matters."], ["One customer", "We grow together."]].map(([title,body]) => <div key={title} className="rounded-xl border border-white/20 p-4"><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm text-zinc-300">{body}</p></div>)}</div><p className="mt-6 text-xl font-bold text-amber-400">Not No. 1. Your ONLY 1.</p></div>
         </section>
         <section id="process" className={`${section} bg-white`}>
           <div className={container}>
