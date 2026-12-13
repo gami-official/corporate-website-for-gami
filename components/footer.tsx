@@ -9,7 +9,7 @@ const serviceLinks = [
   { href: "/gift", label: "ギフト発送・セット組み" },
   { href: "/#spot", label: "小ロット・スポット案件" },
   { href: "/#warehouse", label: "物流に伴う保管・在庫管理" },
-  { href: "/logistics#creator", label: "クリエイター・グッズ物流" },
+  { href: "/creator", label: "クリエイター・グッズ物流" },
   { href: "/danbo", label: "段ボール・梱包資材" },
 ]
 
