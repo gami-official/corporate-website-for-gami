@@ -5,7 +5,7 @@ import { MetricsBar } from "@/components/metrics-bar"
 
 const title = "大阪の段ボール・梱包資材のお見積り｜株式会社GAMI"
 const description = "大阪府守口市の株式会社GAMI。法人向け段ボール・梱包資材のお見積り。小ロット、スポット、継続購入、現在の購入価格との比較、サイズのご相談も歓迎。"
-const image = "/images/seo-section-cardboard-supply.webp"
+const image = "/images/gami-pixel-cardboard.webp"
 const quote = "/company?inquiry=cardboard#contact"
 export const metadata: Metadata = {
   title: { absolute: title }, description,
@@ -15,9 +15,10 @@ export const metadata: Metadata = {
 }
 const container = "mx-auto max-w-6xl px-4 sm:px-6"
 const label = "text-xs font-bold tracking-widest text-amber-700"
-const heading = "mt-3 text-[clamp(1.5rem,4.5vw,2.4rem)] font-bold leading-[1.5] tracking-tight [overflow-wrap:break-word]"
+const heading = "mt-3 text-[clamp(1.5rem,4.5vw,2.4rem)] font-bold leading-[1.5] tracking-tight [text-wrap:balance]"
 const button = "inline-flex min-h-[48px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
 const faqs = [
+  ["オリジナル印刷の段ボールも相談できますか？", "はい。デザイン・寸法・数量・希望納期を確認し、仕様に合わせて手配をご提案します。"],
   ["段ボールだけの見積りでも大丈夫ですか？", "はい。発送代行や保管の契約がなくても、段ボール・梱包資材のみのお見積りをご相談いただけます。"],
   ["少量や1回限りの購入でも相談できますか？", "はい。小ロット・スポット購入も歓迎します。最低発注数量や配送条件は資材ごとに確認します。"],
   ["現在の購入価格と比較できますか？", "はい。現在の見積書や仕様、数量、納品条件をもとに比較できる条件をご提案します。"],
@@ -44,7 +45,7 @@ export default function DanboPage() {
           <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/70 to-black/50" />
           <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-32">
             <p className="text-[11px] font-bold tracking-[0.2em] text-amber-300 sm:text-sm">PACKAGING MATERIALS</p>
-            <h1 className="mt-5 text-[clamp(1.8rem,7vw,3.8rem)] font-bold leading-[1.4] tracking-tight"><span className="block text-amber-400">段ボール・梱包資材</span><span className="mt-3 block text-[0.65em]">資材だけのご相談も歓迎。</span></h1>
+            <h1 className="mt-5 text-[clamp(1.55rem,6vw,3.8rem)] font-bold leading-[1.4] tracking-tight"><span className="block text-amber-400"><span className="inline-block">段ボール・</span><span className="inline-block">梱包資材</span></span><span className="mt-3 block text-[0.65em]"><span className="inline-block">資材だけのご相談も</span><span className="inline-block">歓迎。</span></span></h1>
             <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">小ロット・スポットから継続購入まで。</p>
           </div>
         </section>
@@ -61,10 +62,22 @@ export default function DanboPage() {
         </section>
         <section id="materials" className="scroll-mt-24 bg-white py-10 sm:py-14">
           <div className={`${container} grid gap-6 sm:grid-cols-2 sm:items-center`}>
-            <img src={image} alt="段ボール・梱包資材の参考イメージ" width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-xl object-cover" />
+            <img src={image} alt="段ボール・梱包資材を紹介するドット絵" width={1280} height={720} loading="lazy" decoding="async" className="aspect-video h-auto w-full rounded-xl object-contain" />
             <div><p className={label}>PACKAGING SUPPLY</p><h2 className={heading}>今の資材費、<span className="block">見直してみませんか？</span></h2><p className="mt-3 text-sm leading-7 text-zinc-700">発送用段ボールや梱包資材について、用途・サイズ・数量に合わせてご相談いただけます。他社様のお見積りをお持ちの場合も歓迎します。</p>
               <div className="mt-4 grid grid-cols-2 gap-2">{["小ロット相談歓迎", "スポット購入歓迎", "相見積り歓迎", "継続購入歓迎"].map(item => <span key={item} className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-center text-sm font-bold text-amber-900">{item}</span>)}</div>
               <a href={quote} className={`${button} mt-5 w-full sm:w-auto`}>現在の購入価格と比較する →</a>
+            </div>
+          </div>
+        </section>
+        <section className="bg-zinc-950 py-10 text-white sm:py-14">
+          <div className={`${container} grid gap-6 sm:grid-cols-2 sm:items-center`}>
+            <img src="/images/gami-pixel-creator-v3.webp" alt="オリジナル梱包とグッズ物流のドット絵" width={1280} height={720} loading="lazy" decoding="async" className="aspect-video h-auto w-full rounded-xl object-contain" />
+            <div>
+              <p className="text-xs font-bold tracking-widest text-amber-400">ORIGINAL PACKAGING</p>
+              <h2 className={heading}><span className="block">箱を開ける瞬間まで、</span><span className="block text-amber-400">ブランドの演出に。</span></h2>
+              <p className="mt-3 text-sm leading-7 text-zinc-200">オリジナル印刷段ボールやギフト箱、緩衝材もご相談ください。商品やブランドの世界観に合わせて、資材の手配から梱包・発送までご提案します。</p>
+              <p className="mt-3 text-xs leading-6 text-zinc-300">製造納期・最低発注数量は仕様に応じて確認します。</p>
+              <a href={quote} className={`${button} mt-5 w-full sm:w-auto`}>オリジナル資材を相談する →</a>
             </div>
           </div>
         </section>
@@ -72,10 +85,9 @@ export default function DanboPage() {
           <p className={label}>QUOTE CHECKLIST</p><h2 className={heading}>お見積りに必要な情報</h2><p className="mt-3 text-sm leading-7 text-zinc-700">分かる範囲でお知らせください。未定の項目があってもご相談いただけます。</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">{[["サイズ・仕様", "縦×横×高さ（mm）、内寸・外寸、形状や材質"], ["数量・購入頻度", "希望枚数、月間使用量、単発・継続"], ["納品先・希望納期", "納品先の地域、ご希望の納品日"], ["現在の価格（任意）", "比較をご希望の場合は、購入単価や送料など"]].map(([name, text]) => <article key={name} className="rounded-xl border border-zinc-200 bg-white p-5"><h3 className="font-bold">{name}</h3><p className="mt-2 text-sm leading-7 text-zinc-700">{text}</p></article>)}</div>
         </div></section>
-        <section className="bg-white py-10 sm:py-14"><div className={container}><p className={label}>ONE STOP SUPPORT</p><h2 className={heading}>資材から、作業・発送まで。</h2><p className="mt-3 text-sm leading-7 text-zinc-700">資材だけの購入はもちろん、物流作業をまとめて外注したい企業様もご相談ください。</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{[["発送代行・EC物流", "/logistics", "梱包・発送・保管のご相談"], ["内職・検品・流通加工", "/naishoku", "セット組み・袋詰めなどの作業のご相談"]].map(([name, href, text]) => <a key={href} href={href} className="block rounded-xl border border-zinc-200 p-5 hover:border-amber-500"><h3 className="font-bold">{name} →</h3><p className="mt-2 text-sm text-zinc-600">{text}</p></a>)}</div></div></section>
-        <section id="faq" className="scroll-mt-24 py-10 sm:py-14"><div className={container}><p className={label}>FAQ</p><h2 className={heading}>よくあるご質問</h2><div className="mt-5 space-y-3">{faqs.map(([q, a]) => <details key={q} className="group rounded-xl border border-zinc-200 bg-white p-4 sm:p-5"><summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 font-bold leading-7 [&::-webkit-details-marker]:hidden"><span>Q. {q}</span><span aria-hidden="true" className="shrink-0 text-xl text-amber-700 group-open:rotate-45">+</span></summary><p className="mt-3 border-t border-zinc-100 pt-3 text-sm leading-7 text-zinc-700">{a}</p></details>)}</div></div></section>
+        <section className="bg-white py-10 sm:py-14"><div className={container}><p className={label}>ONE STOP SUPPORT</p><h2 className={heading}><span className="inline-block">資材から、</span><span className="inline-block">作業・発送まで。</span></h2><p className="mt-3 text-sm leading-7 text-zinc-700">資材だけの購入はもちろん、物流作業をまとめて外注したい企業様もご相談ください。</p><div className="mt-5 grid gap-3 sm:grid-cols-2">{[["発送代行・EC物流", "/logistics", "梱包・発送・保管のご相談"], ["内職・検品・流通加工", "/naishoku", "セット組み・袋詰めなどの作業のご相談"]].map(([name, href, text]) => <a key={href} href={href} className="block rounded-xl border border-zinc-200 p-5 hover:border-amber-500"><h3 className="font-bold">{name} →</h3><p className="mt-2 text-sm text-zinc-600">{text}</p></a>)}</div></div></section>
+        <section id="faq" className="scroll-mt-24 py-10 sm:py-14"><div className={container}><p className={label}>FAQ</p><h2 className={heading}>よくあるご質問</h2><div className="mt-5 space-y-3">{faqs.map(([q, a]) => <details key={q} className="group rounded-xl border border-zinc-200 bg-white p-4 text-zinc-950 sm:p-5"><summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 font-bold leading-7 text-zinc-950 [&::-webkit-details-marker]:hidden"><span className="min-w-0">Q. {q}</span><span aria-hidden="true" className="shrink-0 text-xl text-amber-700 group-open:rotate-45">+</span></summary><p className="mt-3 border-t border-zinc-100 pt-3 text-sm leading-7 text-zinc-700">{a}</p></details>)}</div></div></section>
         <section className="bg-zinc-950 py-12 text-white sm:py-16"><div className={`${container} text-center`}><p className="text-xs font-bold tracking-widest text-amber-400">FREE QUOTE</p><h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">まずは、<span className="block sm:inline">小さなご相談から。</span></h2><p className="mt-3 text-sm leading-7 text-zinc-300">資材だけ・相見積り・数量未定でも歓迎します。</p><a href={quote} className={`${button} mt-6 w-full sm:w-auto`}>無料相談・お見積り →</a></div></section>
-        <p className="mx-auto max-w-6xl px-4 py-4 text-xs leading-relaxed text-zinc-500 sm:px-6">掲載の資材画像は参考イメージです。</p>
       </main>
       <Footer />
     </div>
