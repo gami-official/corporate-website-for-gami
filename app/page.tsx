@@ -197,6 +197,34 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section id="team" className="scroll-mt-24 bg-[#fbfaf7] py-10 sm:py-14">
+          <div className={container}>
+            <p className={label}>OUR TEAM</p>
+            <h2 className={heading}>相談しやすく、決断も、行動も早く。</h2>
+            <p className="mt-3 text-sm leading-7 text-zinc-600">最初のご相談から現場まで、経営陣が連携して対応します。</p>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {[
+                { name: "Kazuhiro Fuchigami", role: "代表取締役社長", image: "/images/seo-team-kazuhiro.webp", height: 1024, title: "必要とされるなら、全国どこへでも。", text: "必要に応じて全国へ直接訪問。海外のお客様のもとへも足を運びます。迅速な判断と行動で物流課題に向き合います。" },
+                { name: "Mayu Kotera", role: "専務取締役", image: "/images/seo-team-mayu.webp", height: 1536, title: "どんな小さなお悩みも、まずは私に。", text: "物流に限らず、日々のお仕事や事業のお悩みもお気軽に。GAMIの最初の相談窓口として、丁寧にお話を聞き、代表・現場と速やかに連携します。" },
+              ].map((person) => (
+                <article key={person.name} className="flex flex-col rounded-2xl border border-black/10 bg-white p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
+                  <img src={person.image} alt={`${person.role} ${person.name}のイラスト`} width={1024} height={person.height} loading="lazy" className="mx-auto h-40 w-40 shrink-0 object-contain sm:mx-0" />
+                  <div className="mt-3 sm:mt-0">
+                    <p className="text-xs font-bold text-amber-700">{person.role}</p>
+                    <h3 className="mt-1 text-lg font-bold">{person.name}</h3>
+                    <p className="mt-3 font-bold leading-7">{person.title}</p>
+                    <p className="mt-2 text-sm leading-7 text-zinc-600">{person.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <a href="/company#contact" className={button}>まずは気軽に相談する →</a>
+              <a href="/company#team" className="inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">役員メッセージ全文を見る →</a>
+            </div>
+          </div>
+        </section>
+
         <section id="case-studies" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className={container}>
             <p className={label}>OUR EXPERIENCE</p>
