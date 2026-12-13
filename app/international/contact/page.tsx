@@ -10,6 +10,7 @@ const inputClass =
   "w-full min-w-0 rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-base text-zinc-950 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
 
 const services = [
+  "Dedicated Logistics Contact & Tailored Operations (Paid Option)",
   "E-commerce Fulfillment & Domestic Shipping",
   "Inspection, Labeling & Kitting",
   "Inventory Storage with Fulfillment",
@@ -60,6 +61,7 @@ const inquirySelections: Record<string, string> = {
   compare: "Logistics Cost Comparison",
   diagnosis: "Free Logistics Cost / Unit Price Review",
   creator: "Creator & Merchandise Fulfillment",
+  dedicated: "Dedicated Logistics Contact & Tailored Operations (Paid Option)",
   urgent: "One-Time / Bulk Shipping Project",
   small: "Other / Not Sure Yet",
   switch: "Switching Logistics Providers",
@@ -139,7 +141,7 @@ export default function InternationalContactPage() {
           checked={selectedServices.includes(service)}
           onChange={event => setSelectedServices(previous => event.target.checked ? [...previous, service] : previous.filter(item => item !== service))}
           className="mt-1 h-4 w-4 shrink-0 accent-amber-600" />
-        <span>{service === "Product Photography" ? "Product Photography (add-on service)" : service}</span>
+        <span className="min-w-0 break-words">{service === "Product Photography" ? "Product Photography (add-on service)" : service}</span>
       </label>
     )
   }
@@ -260,7 +262,7 @@ export default function InternationalContactPage() {
 
               <div>
                 <label htmlFor="message" className="mb-2 block text-sm font-bold">How Can We Help? (optional)</label>
-                <textarea id="message" name="message" maxLength={5000} rows={4} className={`${inputClass} resize-y`} placeholder="Products, quantities, deadlines or other requirements." />
+                <textarea id="message" name="message" maxLength={5000} rows={4} className={`${inputClass} resize-y`} placeholder="Products, quantities, deadlines, desired dedicated support or other requirements." />
               </div>
               <label className="flex items-start gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-sm leading-6">
                 <input type="checkbox" name="logistics_only" value="yes" required className="mt-1 h-4 w-4 shrink-0 accent-amber-600" />
