@@ -251,7 +251,7 @@ export default function HomePage() {
             <h2 className={heading}><span className="block sm:inline-block">人気が出ることを、</span><span className="block sm:inline-block">恐れないでください。</span></h2>
             <div className="mt-5 grid items-center gap-5 md:grid-cols-2">
               <img src="/images/gami-pixel-creator-v3.webp" alt="グッズの検品・梱包・発送を表現したドット絵" width={1280} height={720} loading="lazy" decoding="async" className="h-auto w-full rounded-xl " />
-              <div><p className="text-lg font-bold">商品だけ、GAMIへ。</p><p className="mt-3 text-sm leading-7 text-zinc-700">アーティスト・アイドル・作家・クリエイター・SNS発ブランドの皆様へ。メーカー直納、期間限定の物流、印刷段ボール、検品・梱包・発送まで。個人住所の公開を抑える発送方法もオプションでご相談いただけます。</p><p className="mt-3 font-bold"><span className="block">あなたは、作品をつくる。</span><span className="block">私たちは、感動を届ける。</span></p><a href="/logistics#creator" className={`${button} mt-4`}>グッズ物流の詳細を見る →</a></div>
+              <div><p className="text-lg font-bold">商品だけ、GAMIへ。</p><p className="mt-3 text-sm leading-7 text-zinc-700">アーティスト・アイドル・作家・クリエイター・SNS発ブランドの皆様へ。メーカー直納、期間限定の物流、印刷段ボール、検品・梱包・発送まで。個人住所の公開を抑える発送方法もオプションでご相談いただけます。</p><p className="mt-3 font-bold"><span className="block">あなたは、作品をつくる。</span><span className="block">私たちは、感動を届ける。</span></p><a href="/creator" className={`${button} mt-4`}>グッズ物流の詳細を見る →</a></div>
             </div>
           </div>
         </section>
