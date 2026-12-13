@@ -20,12 +20,12 @@ const button = "inline-flex min-h-[48px] items-center justify-center rounded-ful
 const diagnosisHref = "/company?inquiry=diagnosis#contact"
 const contactHref = "/company?inquiry=naishoku#contact"
 const workItems = [
-  { title: "商品検品・仕分け", en: "INSPECTION", image: "/images/seo-case-inspection.webp", text: "外観・傷・汚れ・数量・品番・付属品の確認、良品と不良品の仕分け。" },
-  { title: "セット組み", en: "KITTING", image: "/images/gami-kitting.webp", text: "販売用セット・限定商品・付属品の同梱、定期便のセット組み。" },
-  { title: "袋詰め・封入", en: "PACKING", image: "/images/seo-warehouse-processing-clean.webp", text: "OPP袋への袋詰め、封筒への封入・封緘、説明書や特典の同梱。" },
-  { title: "シール貼り・タグ付け", en: "LABELING", image: "/images/gami-labeling.webp", text: "バーコード・商品ラベル・値札の貼付、タグ付け。" },
+  { title: "商品検品・仕分け", en: "INSPECTION", image: "/images/gami-pixel-inspection.webp", text: "外観・傷・汚れ・数量・品番・付属品の確認、良品と不良品の仕分け。" },
+  { title: "セット組み", en: "KITTING", image: "/images/gami-pixel-kitting.webp", text: "販売用セット・限定商品・付属品の同梱、定期便のセット組み。" },
+  { title: "袋詰め・封入", en: "PACKING", image: "/images/gami-pixel-packing.webp", text: "OPP袋への袋詰め、封筒への封入・封緘、説明書や特典の同梱。" },
+  { title: "シール貼り・タグ付け", en: "LABELING", image: "/images/gami-pixel-labeling.webp", text: "バーコード・商品ラベル・値札の貼付、タグ付け。" },
   { title: "ギフト梱包", en: "GIFT PACKING", image: "/images/gami-pixel-gift-v2.webp", text: "季節ギフト・記念品・販促品の詰め合わせ、包装、カード封入。" },
-  { title: "大量内職・短期作業", en: "BULK OPERATIONS", image: "/images/seo-section-japan-fulfillment.webp", text: "発売前や繁忙期の作業。協力会社との連携も含めて体制を検討します。" },
+  { title: "大量内職・短期作業", en: "BULK OPERATIONS", image: "/images/gami-pixel-bulk-operation.webp", text: "発売前や繁忙期の作業。協力会社との連携も含めて体制を検討します。" },
 ]
 const products = ["アパレル・帽子", "アクセサリー・雑貨", "化粧品・美容商材", "キャラクターグッズ", "トレーディングカード", "ノベルティ・販促品", "ギフト・限定セット", "小型EC商品", "アーティスト・推し活グッズ", "クリエイター・SNS発ブランド"]
 const faqs = [
