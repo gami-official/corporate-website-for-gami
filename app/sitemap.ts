@@ -1,4 +1,3 @@
-
 import type { MetadataRoute } from "next"
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -38,6 +37,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ギフト発送・セット組み
     {
       url: `${baseUrl}/gift`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+
+    // クリエイター・グッズ発送代行
+    {
+      url: `${baseUrl}/creator`,
       changeFrequency: "weekly",
       priority: 0.9,
     },
