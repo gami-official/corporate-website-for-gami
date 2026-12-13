@@ -319,7 +319,7 @@ export default function LogisticsPage() {
             <img src="/images/gami-pixel-dedicated-operation.webp" alt="専属窓口と物流オペレーションのイラスト" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
             <p className="mt-5 text-sm leading-7 text-zinc-200">自社で倉庫を借りたり、物流スタッフを採用したりすることなく、GAMI OSAKA BASEをブランドの物流拠点としてご活用いただけます。</p>
             <p className="mt-3 text-sm leading-7 text-zinc-200">専属窓口・専用オペレーションの構築にも対応します。ご希望の業務範囲に合わせて個別にご提案する有料オプションです。</p>
-            <a href="/company?inquiry=creator#contact" className={`${button} mt-5 w-full sm:w-auto`}>専用物流体制を相談する →</a>
+            <a href="/company?inquiry=dedicated#contact" className={`${button} mt-5 w-full sm:w-auto`}>専用物流体制を相談する →</a>
           </div>
         </section>
 
