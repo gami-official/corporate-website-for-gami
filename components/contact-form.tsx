@@ -13,6 +13,7 @@ type Language = "ja" | "en"
 type ContactFormProps = { language?: Language }
 
 const inquiryTypes = [
+  { value: "クリエイター・グッズ発送の相談", ja: "クリエイター・推し活グッズ・期間限定物流", en: "Creator merchandise and project-based fulfillment" },
   { value: "物流・発送代行の相談", ja: "発送代行・EC物流", en: "Logistics and fulfillment" },
   { value: "シール貼り・セット組み・内職作業の相談", ja: "内職・流通加工・セット組み", en: "Labeling, kitting and assembly" },
   { value: "検品・品質チェックの相談", ja: "商品検品・仕分け", en: "Inspection and quality checks" },
@@ -190,8 +191,8 @@ const copy = {
     legend: "物流業務のご相談フォーム",
     name: "お名前（必須）",
     namePlaceholder: "山田 太郎",
-    company: "会社名・屋号（必須）",
-    companyPlaceholder: "株式会社〇〇／屋号",
+    company: "会社名・屋号・活動名（必須）",
+    companyPlaceholder: "株式会社〇〇／屋号／活動名",
     email: "メールアドレス（必須）",
     phone: "電話番号（任意）",
     type: "相談の種類（必須）",
@@ -266,6 +267,7 @@ export function ContactForm({
       cardboard: "ダンボール単体のお見積り",
 
       gift: "ギフト梱包・発送の相談",
+      creator: "クリエイター・グッズ発送の相談",
       inspection: "検品・品質チェックの相談",
       cost: "物流費・作業費の比較見積り",
       compare: "物流費・作業費の比較見積り",
