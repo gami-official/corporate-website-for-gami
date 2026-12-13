@@ -156,9 +156,9 @@ export default function HomePage() {
             <h2 className={heading}>GAMIの物流サービス</h2>
             <div className="mt-7 grid gap-5 md:grid-cols-3">
               {[
-                { id: "fulfillment", number: "02", title: "発送代行・EC物流", image: "gami-ec-shipping.webp", text: "日々のEC出荷から小型商品の大量発送まで。ピッキング・梱包・送り状作成をお任せください。", detail: "ネコポス・ゆうパケット・60〜100サイズを中心に対応。", href: "/logistics#ec-fulfillment", quote: "logistics", action: "発送費を見積もる" },
+                { id: "fulfillment", number: "02", title: "発送代行・EC物流", image: "gami-ec-shipping.webp", text: "日々のEC出荷から小型商品の大量発送まで。ピッキング・梱包・送り状作成をお任せください。", detail: "ネコポス・ゆうパケット・60〜100サイズを中心に対応。", href: "/logistics", quote: "logistics", action: "発送費を見積もる" },
                 { id: "inspection", number: "04", title: "内職・検品・流通加工", image: "seo-case-inspection.webp", text: "検品・袋詰め・封入・シール貼り・タグ付け。保管や発送を伴わない作業だけのご依頼も歓迎します。", detail: "スポット・短期・継続案件に対応。", href: "/naishoku", quote: "naishoku", action: "作業費・納期を相談する" },
-                { id: "gifts", number: "09", title: "ギフト発送・セット組み", image: "gami-gift-packing.webp", text: "季節ギフト・記念品・ノベルティ・限定商品などの詰め合わせ、包装、個別発送。", detail: "仕様・資材・納期に合わせてご提案。", href: "/logistics#gift", quote: "gift", action: "ギフト梱包を相談する" },
+                { id: "gifts", number: "09", title: "ギフト発送・セット組み", image: "gami-gift-packing.webp", text: "季節ギフト・記念品・ノベルティ・限定商品などの詰め合わせ、包装、個別発送。", detail: "仕様・資材・納期に合わせてご提案。", href: "/gift", quote: "gift", action: "ギフト梱包を相談する" },
               ].map(item => (
                 <article id={item.id} key={item.id} className="scroll-mt-24 overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]">
                   <span id={`service-${item.number}`} className="block scroll-mt-24" />
