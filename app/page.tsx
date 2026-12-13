@@ -244,6 +244,17 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section id="creator" className="scroll-mt-24 bg-[#fbfaf7] py-10 sm:py-14">
+          <div className={container}>
+            <p className={label}>CREATOR &amp; FAN BUSINESS</p>
+            <h2 className={heading}>人気が出ることを、恐れないでください。</h2>
+            <div className="mt-5 grid items-center gap-5 md:grid-cols-2">
+              <img src="/images/gami-gift-packing.webp" alt="グッズ梱包の参考イメージ" width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-xl object-cover" />
+              <div><p className="text-lg font-bold">商品だけ、GAMIへ。</p><p className="mt-3 text-sm leading-7 text-zinc-700">アーティスト・アイドル・作家・クリエイター・SNS発ブランドの皆様へ。メーカー直納、期間限定の物流、印刷段ボール、検品・梱包・発送まで。個人住所の公開を抑える発送方法もオプションでご相談いただけます。</p><p className="mt-3 font-bold">あなたは、作品をつくる。私たちは、感動を届ける。</p><a href="/logistics#creator" className={`${button} mt-4`}>グッズ物流の詳細を見る →</a></div>
+            </div>
+          </div>
+        </section>
+
         <section id="welcome" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14">
           <div className={container}>
             <p className={label}>WELCOME TO GAMI</p>
