@@ -116,7 +116,7 @@ export default function GiftPage() {
               <h2 className={heading}><span className="block">倉庫を借りない。</span><span className="block">社員を雇わない。</span><span className="mt-2 block text-amber-300">それでも、専属の物流チームを。</span></h2>
               <p className="mt-4 text-sm leading-7 text-zinc-200">GAMI OSAKA BASEを、あなたのブランドの物流拠点に。専属窓口やブランド別の専用オペレーションを有料オプションとしてご提案します。</p>
               <p className="mt-3 text-xs leading-6 text-zinc-300">対応範囲・体制・料金は、案件内容や物量に応じて個別にご案内します。</p>
-              <a href={creator} className={`${button} mt-6`}>専属物流体制を相談する →</a>
+              <a href="/company?inquiry=dedicated#contact" className={`${button} mt-6`}>専属物流体制を相談する →</a>
             </div>
           </div>
         </section>
