@@ -268,7 +268,7 @@ export default function HomePage() {
             <p className="mt-5 text-sm leading-7 text-white/85">診断費0円・契約義務なし。共有可能な資料のみで結構です。機密情報・個人情報は伏せてください。</p>
             <p className="mt-6 text-lg font-bold">今の物流会社をすぐに変える必要はありません。まずは1案件、GAMIを試してください。</p>
             <h3 className="mt-5 text-2xl font-bold leading-relaxed text-amber-300 sm:text-4xl">私たちは、比較されることを恐れません。</h3>
-            <div className="mt-5 flex flex-wrap gap-3"><a href="/company?inquiry=compare#contact" className={button}>無料単価診断・比較見積り →</a><a href="/company?inquiry=spot#contact" className="inline-flex min-h-[50px] items-center rounded-full border border-white/40 px-5 py-3 text-sm font-bold">まずは1案件相談する →</a></div>
+            <div className="mt-5 flex flex-wrap gap-3"><a href="/company?inquiry=diagnosis#contact" className={button}>無料単価診断 →</a><a href="/company?inquiry=spot#contact" className="inline-flex min-h-[50px] items-center rounded-full border border-white/40 px-5 py-3 text-sm font-bold">まずは1案件相談する →</a></div>
           </div>
         </section>
 
