@@ -25,7 +25,7 @@ const labelDark =
   "text-[11px] font-bold tracking-[0.18em] text-amber-400"
 
 const heading =
-  "mt-3 text-[clamp(1.55rem,5.5vw,2.5rem)] font-bold leading-[1.45] tracking-tight"
+  "mt-3 text-[clamp(1.55rem,5.5vw,2.5rem)] font-bold leading-[1.45] tracking-tight [text-wrap:balance] [word-break:auto-phrase]"
 
 const button =
   "inline-flex min-h-[50px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400"
@@ -137,7 +137,7 @@ export default function HomePage() {
         <section id="speed" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
           <div className={container}>
             <p className={labelDark}>GAMI SPEED RESPONSE</p>
-            <h2 className={heading}>規模より、機動力。設備より、成果。</h2>
+            <h2 className={heading}><span className="block sm:inline">規模より、機動力。</span><span className="block sm:inline">設備より、成果。</span></h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[
                 ["01", "迅速なレスポンス", "ご相談を受けたら、現場と速やかに共有します。"],
@@ -186,7 +186,7 @@ export default function HomePage() {
             </div>
             <div className="mt-6 rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
               <p className={labelDark}>DECISION FOR THE FUTURE</p>
-              <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">これまでのお付き合いも大切に。<br /><span className="text-amber-300">これからの未来は、もっと大切に。</span></h3>
+              <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl"><span className="block">これまでの<span className="block sm:inline">お付き合いも大切に。</span></span><span className="mt-2 block text-amber-300">これからの未来は、<span className="block sm:inline">もっと大切に。</span></span></h3>
               <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85 sm:text-base">長年のお付き合い、信頼関係、これまでの経緯。その大切さは私たちも経営者として十分に理解しています。しかし、社員や仲間を守り、会社を成長させることが最優先ではないでしょうか。現状維持が最善とは限りません。物流の見直しで、社員への還元や新たな事業への投資という選択肢を広げましょう。</p>
             </div>
             <h3 className="mt-9 text-xl font-bold sm:text-2xl">物流を任せ、経営資源を取り戻す。<span className="block text-sm mt-2 text-amber-800">5つの経営メリット</span></h3>
@@ -247,11 +247,22 @@ export default function HomePage() {
         <section id="creator" className="scroll-mt-24 bg-[#fbfaf7] py-10 sm:py-14">
           <div className={container}>
             <p className={label}>CREATOR &amp; FAN BUSINESS</p>
-            <h2 className={heading}>人気が出ることを、恐れないでください。</h2>
+            <h2 className={heading}><span className="block sm:inline">人気が出ることを、</span><span className="block sm:inline">恐れないでください。</span></h2>
             <div className="mt-5 grid items-center gap-5 md:grid-cols-2">
-              <img src="/images/gami-gift-packing.webp" alt="グッズ梱包の参考イメージ" width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-xl object-cover" />
-              <div><p className="text-lg font-bold">商品だけ、GAMIへ。</p><p className="mt-3 text-sm leading-7 text-zinc-700">アーティスト・アイドル・作家・クリエイター・SNS発ブランドの皆様へ。メーカー直納、期間限定の物流、印刷段ボール、検品・梱包・発送まで。個人住所の公開を抑える発送方法もオプションでご相談いただけます。</p><p className="mt-3 font-bold">あなたは、作品をつくる。私たちは、感動を届ける。</p><a href="/logistics#creator" className={`${button} mt-4`}>グッズ物流の詳細を見る →</a></div>
+              <img src="/images/gami-pixel-team.webp" alt="GAMIの役員を描いたドット絵イラスト" width={1440} height={720} loading="lazy" decoding="async" className="aspect-[2/1] w-full rounded-xl object-cover" />
+              <div><p className="text-lg font-bold">商品だけ、GAMIへ。</p><p className="mt-3 text-sm leading-7 text-zinc-700">アーティスト・アイドル・作家・クリエイター・SNS発ブランドの皆様へ。メーカー直納、期間限定の物流、印刷段ボール、検品・梱包・発送まで。個人住所の公開を抑える発送方法もオプションでご相談いただけます。</p><p className="mt-3 font-bold"><span className="block">あなたは、作品をつくる。</span><span className="block">私たちは、感動を届ける。</span></p><a href="/logistics#creator" className={`${button} mt-4`}>グッズ物流の詳細を見る →</a></div>
             </div>
+          </div>
+        </section>
+
+        <section id="dedicated-logistics" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
+          <div className={container}>
+            <p className={labelDark}>GAMI OSAKA BASE</p>
+            <h2 className={heading}><span className="block">倉庫を借りずに、</span><span className="block text-amber-300">物流拠点を持つ。</span></h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/85">クリエイターも、EC事業者も。GAMI OSAKA BASEをブランドの物流拠点としてご活用いただけます。</p>
+            <h3 className="mt-6 text-xl font-bold"><span className="block">専属の窓口と、</span><span className="block">専用オペレーション。</span></h3>
+            <p className="mt-3 text-sm leading-7 text-white/85">有料オプションとして、専属窓口・ブランド別の物流オペレーションをご提案します。発送元や返品先としての住所利用も、契約条件・配送会社の規定に応じてご相談いただけます。</p>
+            <a href="/company?inquiry=creator#contact" className={`${button} mt-5`}>専属物流体制を相談する →</a>
           </div>
         </section>
 
@@ -388,24 +399,24 @@ export default function HomePage() {
             <div className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">{[["1円","利益を守る"],["1分","時間を守る"],["1件","仕事を大切に"],["1社","共に成長する"]].map(([n,t]) => <div key={n} className="rounded-xl border border-white/20 p-4"><p className="text-2xl font-bold text-amber-300">{n}</p><p className="mt-2 text-sm">{t}</p></div>)}</div>
             <p className="mt-6 text-lg font-bold leading-8">1円の見直しから。1つの相談から。<br />1つの取引から、長いお付き合いへ。</p>
             <p className="mt-6 text-2xl font-bold text-amber-300">〜上へ。前へ。〜</p>
-            <section id="faq" className="scroll-mt-24 bg-white py-10 sm:py-14">
+            <div className="mx-auto mt-7 flex w-fit items-center justify-center rounded-xl bg-white p-5"><img src="/images/logo.png" alt="株式会社GAMI" className="h-auto w-40 sm:w-52" /></div>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-white/80">GAMIのロゴは、上と前を示す矢印。現状に満足せず、常に未来進行形であり続けることを大切にしています。</p>
+            <a href="/company#team" className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-300 underline underline-offset-4">役員メッセージを見る →</a><div><a href="/company#contact" className={`${button} mt-4 w-full sm:w-auto`}>無料お見積り・お問い合わせ →</a></div>
+            <p className="mt-4 text-xs leading-6 text-white/60">詳細が未定でもご相談いただけます。営業・勧誘目的のご連絡はご遠慮ください。</p>
+          </div>
+        </section>
+        <section id="faq" className="scroll-mt-24 bg-white text-zinc-900 py-10 sm:py-14">
           <div className={container}>
             <p className={label}>FAQ</p>
             <h2 className={heading}>よくあるご質問</h2>
             <div className="mt-5 divide-y divide-black/10 rounded-xl border border-black/10">
-              {homeFaq.map(({q,a}) => <details key={q} className="group p-4 sm:p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold [&::-webkit-details-marker]:hidden"><span className="min-w-0">{q}</span><span aria-hidden="true" className="shrink-0 text-amber-700 group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-zinc-700">{a}</p></details>)}
+              {homeFaq.map(({q,a}) => <details key={q} className="group p-4 sm:p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-left text-zinc-900 font-bold [&::-webkit-details-marker]:hidden"><span className="min-w-0">{q}</span><span aria-hidden="true" className="shrink-0 text-amber-700 group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-zinc-700">{a}</p></details>)}
             </div>
             <p className="mt-5 font-bold">まずは、小さなご相談から。</p>
             <a href="/company#contact" className={`${button} mt-3`}>無料相談・お見積り →</a>
           </div>
         </section>
 
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-white/80">GAMIのロゴは、上と前を示す矢印。現状に満足せず、常に未来進行形であり続けることを大切にしています。</p>
-            <a href="/company#team" className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-300 underline underline-offset-4">役員メッセージを見る →</a><div><a href="/company#contact" className={`${button} mt-4 w-full sm:w-auto`}>無料お見積り・お問い合わせ →</a></div>
-            <p className="mt-4 text-xs leading-6 text-white/60">詳細が未定でもご相談いただけます。営業・勧誘目的のご連絡はご遠慮ください。</p>
-          </div>
-        </section>
-        <p className="mx-auto max-w-6xl px-4 py-3 text-[10px] leading-5 text-zinc-500 sm:px-6">掲載画像にはサービス内容を表現した生成画像が含まれます。</p>
       </main>
       <Footer />
     </div>
