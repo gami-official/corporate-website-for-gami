@@ -77,7 +77,8 @@ const homeFaq = [
   {q: "1回限りのスポット依頼でも大丈夫ですか？", a: "はい。単発・短期・繁忙期だけのご依頼も歓迎します。"},
   {q: "内職や検品だけでも依頼できますか？", a: "はい。保管や発送を伴わない作業だけのご依頼も歓迎します。"},
   {q: "急ぎの案件はいつから作業できますか？", a: "商品の入荷状況や作業内容、空き状況に応じて、最短当日から作業開始できます。"},
-  {q: "他社の見積りと比較できますか？", a: "はい。同じ条件を確認したうえで比較・ご提案します。物流会社の切り替えもご相談ください。"},
+  {q: "他社の見積りと比較できますか？", a: "はい。共有可能な見積書・請求書・単価表、または現在の単価をお知らせください。数量・作業範囲・運賃等の条件を確認し、速やかに比較・ご提案します。機密情報や個人情報は伏せていただいて構いません。"},
+  {q: "比較見積りだけでも大丈夫ですか？", a: "もちろんです。契約や委託先の変更を前提とする必要はありません。見積書がなくても現在の単価が分かればご相談いただけます。資料はフォーム送信後にメールでお送りいただけます。"},
   {q: "数量や納期が未定でも相談できますか？", a: "はい。計画段階からご相談ください。分かる範囲でお聞かせいただければ大丈夫です。"},
   {q: "大阪以外からも依頼できますか？", a: "はい。全国の企業様からのご相談を歓迎します。"},
   {q: "見積りだけでも大丈夫ですか？", a: "はい。正式なご依頼が決まっていなくても、無料でお見積りをご相談いただけます。"},
@@ -172,7 +173,7 @@ export default function HomePage() {
                 </ul>
                 <p className="mt-4 text-lg font-bold leading-relaxed text-amber-800">物流会社に、御社が合わせる必要はありません。</p>
                 <p className="mt-3 text-sm leading-7 text-zinc-700">お客様の事業に合わせた物流を提案するのが私たちの仕事です。今の価格・品質・対応力・スピードを、GAMIと比較してください。</p>
-                <a href="/company?inquiry=switch#contact" className={`${button} mt-5 w-full`}>今の物流会社と比較する →</a>
+                <a href="/company?inquiry=compare#contact" className={`${button} mt-5 w-full`}>今の物流会社と比較する →</a>
               </article>
             </div>
             <div className="mt-6 rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
@@ -223,7 +224,13 @@ export default function HomePage() {
               <p className={labelDark}>CHALLENGE GAMI</p>
               <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">今の物流会社を、すぐに変えなくても結構です。<span className="mt-2 block text-amber-300">まずは1案件。GAMIを試してください。</span></h3>
               <p className="mt-4 text-sm leading-8 text-white/85">検品だけ、セット組みだけ、段ボール数箱の発送、急なスポット案件からでも。価格・品質・レスポンス・スピードを実際に比較してください。</p>
-              <p className="mt-4 text-xl font-bold text-amber-300">私たちは、比較されることを恐れません。</p>
+              <div className="mt-5 border-y border-white/20 py-5">
+                <h4 className="text-xl font-bold text-amber-300 sm:text-2xl">今のお見積書、私たちに見せてください。</h4>
+                <p className="mt-3 text-sm leading-8 text-white/85">見積書・請求書・単価表、または現在の単価。先に条件を共有いただければ、すぐに比較に着手します。余計なやり取りを減らし、お客様の時間を守ります。</p>
+                <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">{["発送運賃", "保管料金", "ピッキング料金", "検品・流通加工費", "梱包・セット組み費", "システム・業務管理費"].map(item => <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-amber-300">✓</span>{item}</li>)}</ul>
+                <p className="mt-4 text-sm leading-7 text-white/85">価格だけでなく、数量・作業範囲・品質・対応条件まで確認して比較します。見積りだけでも歓迎。共有可能な資料のみで結構です。</p>
+              </div>
+              <p className="mt-4 text-xl font-bold text-amber-300 sm:text-2xl">私たちは、比較されることを恐れません。</p>
               <a href="/company?inquiry=compare#contact" className={`${button} mt-5`}>無料で比較見積りを依頼する →</a>
             </div>
           </div>
@@ -326,9 +333,9 @@ export default function HomePage() {
           <div className={container}>
             <p className={label}>COST &amp; SPEED</p>
             <h2 className={heading}>コストも、スピードも。<br />まずはご相談ください。</h2>
-            <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-700 sm:text-base">今の物流費を見直したい、もう少し早く届けたい。そんなお悩みをお聞かせください。他社様のお見積りをお持ちでしたら、同じ条件を確認したうえで比較・ご提案いたします。</p>
+            <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-700 sm:text-base">今の物流費を見直したい、もう少し早く届けたい。現在の見積書や単価を先にお知らせください。条件を確認し、速やかに比較・ご提案します。</p>
             <p className="mt-3 text-sm leading-7 text-zinc-700">お客様にとって、より良い物流を一緒に考えます。</p>
-            <a href="/company#contact" className={`${button} mt-5 w-full sm:w-auto`}>物流費・配送スピードのご相談 →</a>
+            <a href="/company?inquiry=compare#contact" className={`${button} mt-5 w-full sm:w-auto`}>現在の物流費を比較する →</a>
           </div>
         </section>
 
