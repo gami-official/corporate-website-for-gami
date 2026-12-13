@@ -5,7 +5,7 @@ import { MetricsBar } from "@/components/metrics-bar"
 
 const pageTitle = "大阪の内職外注・検品代行・流通加工・セット組み｜株式会社GAMI"
 const pageDescription = "大阪府守口市の株式会社GAMI。内職外注・検品代行・袋詰め・シール貼り・セット組み・ギフト梱包に対応。作業のみ、スポット、継続、大量案件も全国からご相談いただけます。条件が整えば最短当日から作業開始。内職・検品・流通加工の単価1項目から無料診断。"
-const image = "/images/seo-section-logistics-team.webp"
+const image = "/images/gami-pixel-naishoku.webp"
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
   description: pageDescription,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 }
 const container = "mx-auto max-w-6xl px-4 sm:px-6"
 const label = "text-xs font-bold tracking-widest text-amber-700"
-const heading = "mt-3 text-[clamp(1.5rem,4.5vw,2.4rem)] font-bold leading-[1.5] tracking-tight [overflow-wrap:break-word]"
+const heading = "mt-3 text-[clamp(1.25rem,5.5vw,2.4rem)] font-bold leading-[1.5] tracking-tight [text-wrap:balance]"
 const button = "inline-flex min-h-[48px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
 const diagnosisHref = "/company?inquiry=diagnosis#contact"
 const contactHref = "/company?inquiry=naishoku#contact"
@@ -24,7 +24,7 @@ const workItems = [
   { title: "セット組み", en: "KITTING", image: "/images/gami-kitting.webp", text: "販売用セット・限定商品・付属品の同梱、定期便のセット組み。" },
   { title: "袋詰め・封入", en: "PACKING", image: "/images/seo-warehouse-processing-clean.webp", text: "OPP袋への袋詰め、封筒への封入・封緘、説明書や特典の同梱。" },
   { title: "シール貼り・タグ付け", en: "LABELING", image: "/images/gami-labeling.webp", text: "バーコード・商品ラベル・値札の貼付、タグ付け。" },
-  { title: "ギフト梱包", en: "GIFT PACKING", image: "/images/gami-gift-packing.webp", text: "季節ギフト・記念品・販促品の詰め合わせ、包装、カード封入。" },
+  { title: "ギフト梱包", en: "GIFT PACKING", image: "/images/gami-pixel-gift-v2.webp", text: "季節ギフト・記念品・販促品の詰め合わせ、包装、カード封入。" },
   { title: "大量内職・短期作業", en: "BULK OPERATIONS", image: "/images/seo-section-japan-fulfillment.webp", text: "発売前や繁忙期の作業。協力会社との連携も含めて体制を検討します。" },
 ]
 const products = ["アパレル・帽子", "アクセサリー・雑貨", "化粧品・美容商材", "キャラクターグッズ", "トレーディングカード", "ノベルティ・販促品", "ギフト・限定セット", "小型EC商品", "アーティスト・推し活グッズ", "クリエイター・SNS発ブランド"]
@@ -52,7 +52,8 @@ const structuredData = {
   serviceType: ["内職作業代行", "検品代行", "流通加工", "セット組み", "袋詰め", "封入作業", "ラベル貼付", "ギフト梱包"],
 }
 function ServiceImage({ src, alt }: { src: string; alt: string }) {
-  return <div className="overflow-hidden"><img src={src} alt={alt} width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" /></div>
+  const pixel = src.includes("gami-pixel-")
+  return <div className="overflow-hidden rounded-lg"><img src={src} alt={alt} width={pixel ? 1280 : 1536} height={pixel ? 720 : 1024} loading="lazy" decoding="async" className={pixel ? "h-auto w-full object-contain" : "aspect-[16/10] w-full object-cover"} /></div>
 }
 export default function NaishokuPage() {
   return (
@@ -67,7 +68,7 @@ export default function NaishokuPage() {
           <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/70 to-black/50" />
           <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-32">
             <p className="text-[11px] font-bold tracking-[0.2em] text-amber-300 sm:text-sm">INSPECTION &amp; VALUE-ADDED SERVICES</p>
-            <h1 className="mt-5 text-[clamp(1.8rem,7vw,3.8rem)] font-bold leading-[1.4] tracking-tight">
+            <h1 className="mt-5 text-[clamp(1.55rem,6.5vw,3.8rem)] font-bold leading-[1.4] tracking-tight">
               <span className="block text-amber-400">内職・検品・流通加工</span>
               <span className="mt-3 block text-[0.65em]">作業だけでも、GAMIへ。</span>
             </h1>
@@ -92,6 +93,7 @@ export default function NaishokuPage() {
         <section id="work-items" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className={container}>
             <p id="services" className={`${label} scroll-mt-24`}>OUR SERVICES</p><h2 className={heading}>対応作業</h2>
+            <div className="mt-5 max-w-3xl"><ServiceImage src="/images/gami-pixel-naishoku.webp" alt="内職・検品・流通加工のドット絵イラスト" /></div>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {workItems.map(item => <article key={item.en} id={({ INSPECTION: "inspection", KITTING: "kitting", PACKING: "packing", LABELING: "labeling", "GIFT PACKING": "gift", "BULK OPERATIONS": "bulk" } as Record<string, string>)[item.en]} className="min-w-0 scroll-mt-24 overflow-hidden rounded-xl border border-black/10 bg-[#fafaf9]">
                 <ServiceImage src={item.image} alt={`${item.title}のイメージ`} />
@@ -102,7 +104,7 @@ export default function NaishokuPage() {
           </div>
         </section>
         <section id="welcome" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14">
-          <div className={container}><p className={label}>YOUR CHALLENGES</p><h2 className={heading}>こんなお悩み、ありませんか？</h2>
+          <div className={container}><p className={label}>YOUR CHALLENGES</p><h2 className={heading}><span className="block sm:inline">こんなお悩み、</span><span className="block sm:inline">ありませんか？</span></h2>
             <div className="mt-5 grid gap-2 sm:grid-cols-2">{["急な検品が発生した", "人手が足りず納期に間に合わない", "少量なので他社に断られた", "繁忙期だけ外注したい", "現在の作業費を見直したい", "今の委託先の対応が遅い"].map(item => <p key={item} className="rounded-lg bg-white p-3 text-sm font-semibold">✓ {item}</p>)}</div>
             <p className="mt-4 text-sm leading-7">数量・仕様・予算が未定でも、まずはご相談ください。同業の物流会社様からの外注や委託先の切り替え相談も歓迎します。</p>
             <a href={contactHref} className={`${button} mt-5 w-full sm:w-auto`}>作業について相談する →</a>
@@ -112,6 +114,7 @@ export default function NaishokuPage() {
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">FREE UNIT COST REVIEW</p>
             <h2 className={heading}><span className="block">たった1円と考えるか。</span><span className="block text-amber-400">年間120万円と考えるか。</span></h2>
+            <div className="mt-5 max-w-3xl"><ServiceImage src="/images/gami-pixel-cost-diagnosis.webp" alt="物流コスト無料診断のイラスト" /></div>
             <p className="mt-4 max-w-2xl text-sm leading-8 text-zinc-300">検品・袋詰め・シール貼り・セット組みなど、1つの作業単価から無料で診断します。現在の単価と作業内容、数量をお知らせください。共有可能な見積書があれば、すぐに比較に着手します。</p>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[["1円", "1個あたりの単価差"], ["10万個", "月間作業数量"], ["120万円", "年間のコスト差"]].map(([value, text]) => <div key={value} className="rounded-xl border border-white/20 p-4"><p className="text-2xl font-bold text-amber-400 sm:text-3xl">{value}</p><p className="mt-2 text-xs text-zinc-300">{text}</p></div>)}
@@ -123,8 +126,8 @@ export default function NaishokuPage() {
         </section>
         <section id="creator" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
-            <ServiceImage src="/images/gami-kitting.webp" alt="グッズのセット組み作業イメージ" />
-            <div><p className={label}>CREATOR &amp; FAN GOODS</p><h2 className={heading}>作品づくりに集中してください。</h2><p className="mt-4 text-sm leading-8 text-zinc-600">アーティスト・作家・アイドル・クリエイターの限定グッズも、1案件から。メーカー直納、検品、特典封入、セット組み、印刷段ボールの手配、発送までご相談いただけます。箱を開ける瞬間の感動まで考えます。</p><a href="/company?inquiry=creator#contact" className={`${button} mt-5 w-full sm:w-auto`}>グッズ作業・発送を相談する →</a></div>
+            <ServiceImage src="/images/gami-pixel-creator-v3.webp" alt="クリエイター向けグッズ物流のイラスト" />
+            <div><p className={label}>CREATOR &amp; FAN GOODS</p><h2 className={heading}><span className="block">作品づくりに、</span><span className="block">集中してください。</span></h2><p className="mt-4 text-sm leading-8 text-zinc-600">アーティスト・作家・アイドル・クリエイターの限定グッズも、1案件から。メーカー直納、検品、特典封入、セット組み、印刷段ボールの手配、発送までご相談いただけます。箱を開ける瞬間の感動まで考えます。</p><p className="mt-3 text-sm leading-7 text-zinc-600">GAMI OSAKA BASEをブランドの物流拠点として活用できます。専属窓口・専用オペレーションも有料オプションとして個別にご提案します。</p><a href="/company?inquiry=creator#contact" className={`${button} mt-5 w-full sm:w-auto`}>グッズ作業・発送を相談する →</a></div>
           </div>
         </section>
         <section id="products" className="scroll-mt-24 py-12 sm:py-16">
@@ -152,10 +155,9 @@ export default function NaishokuPage() {
         <section id="workflow" className="scroll-mt-24 bg-white py-10 sm:py-14">
           <div className={container}><p className={label}>HOW TO START</p><h2 className={heading}>ご利用の流れ</h2><ol className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">{["お問い合わせ", "作業条件の確認", "無料お見積り", "作業開始・納品"].map((item,i) => <li key={item} className="rounded-lg border border-black/10 p-4"><p className={label}>0{i+1}</p><p className="mt-2 text-sm font-bold">{item}</p></li>)}</ol></div>
         </section>
-        <section id="faq" className="scroll-mt-24 py-12 sm:py-16">
-          <div className={container}><p className={label}>FAQ</p><h2 className={heading}>よくある質問</h2><div className="mt-5 space-y-2">{faqs.map(([q,a]) => <details key={q} className="group rounded-xl border border-black/10 bg-white p-4"><summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold leading-7 [&::-webkit-details-marker]:hidden">{q}<span aria-hidden="true" className="shrink-0 text-xl text-amber-700 group-open:rotate-45">+</span></summary><p className="mt-2 border-t border-black/10 pt-3 text-sm leading-7 text-zinc-600">{a}</p></details>)}</div></div>
+        <section id="faq" className="scroll-mt-24 bg-white py-12 text-zinc-950 sm:py-16">
+          <div className={container}><p className={label}>FAQ</p><h2 className={heading}>よくある質問</h2><div className="mt-5 space-y-2">{faqs.map(([q,a]) => <details key={q} className="group rounded-xl border border-black/10 bg-white p-4"><summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold leading-7 text-zinc-950 [&::-webkit-details-marker]:hidden"><span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{q}</span><span aria-hidden="true" className="shrink-0 text-xl text-amber-700 group-open:rotate-45">+</span></summary><p className="mt-2 border-t border-black/10 pt-3 text-sm leading-7 text-zinc-600">{a}</p></details>)}</div></div>
         </section>
-        <p className={`${container} pb-5 text-xs leading-6 text-zinc-500`}>掲載画像にはサービス内容を説明するためのイメージ画像（AI生成を含む）が含まれます。</p>
         <section className="bg-zinc-950 py-12 text-white sm:py-16">
           <div className={`${container} text-center`}><p className="text-xs font-bold tracking-widest text-amber-400">COST &amp; SPEED</p><h2 className={heading}><span className="block">作業費も、納期も。</span><span className="block text-amber-400">まずはご相談ください。</span></h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-zinc-300">他社様のお見積りをお持ちでしたら、作業条件を確認し、比較できるお見積りをご提案します。数量や仕様が未定でもお気軽にご相談ください。</p><a href={contactHref} className={`${button} mt-6 w-full sm:w-auto`}>無料相談・お見積り →</a></div>
         </section>
