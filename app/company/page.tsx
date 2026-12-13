@@ -6,11 +6,11 @@ import { ContactForm } from "@/components/contact-form"
 
 export const metadata: Metadata = {
   title: { absolute: "会社概要・物流のご相談｜株式会社GAMI" },
-  description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・小ロット保管・国際物流を承ります。",
+  description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・物流に伴う小ロット保管・国際物流を承ります。",
   alternates: { canonical: "https://www.gamigami.net/company",
   },
-  openGraph: { type: "website", locale: "ja_JP", url: "https://www.gamigami.net/company", siteName: "株式会社GAMI", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・小ロット保管・国際物流を承ります。", images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "株式会社GAMI｜大阪の物流・発送代行・倉庫保管" }] },
-  twitter: { card: "summary_large_image", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・小ロット保管・国際物流を承ります。", images: ["/ogp.jpg"] },
+  openGraph: { type: "website", locale: "ja_JP", url: "https://www.gamigami.net/company", siteName: "株式会社GAMI", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・物流に伴う小ロット保管・国際物流を承ります。", images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "株式会社GAMI｜大阪の物流・発送代行・倉庫保管" }] },
+  twitter: { card: "summary_large_image", title: "会社概要・物流のご相談｜株式会社GAMI", description: "株式会社GAMIの会社概要・代表紹介・許認可・物流のお見積り。大阪府守口市の約100坪の自社倉庫を拠点に、内職・検品・流通加工・ギフト発送・EC物流・物流に伴う小ロット保管・国際物流を承ります。", images: ["/ogp.jpg"] },
 }
 
 const companyInfo = [
@@ -20,7 +20,7 @@ const companyInfo = [
   {
     label: "主要事業",
     value:
-      "発送代行・EC物流・内職・検品・流通加工・ギフト梱包・倉庫保管・輸送手配・国際物流支援",
+      "発送代行・EC物流・内職・検品・流通加工・ギフト梱包・物流に伴う保管・輸送手配・国際物流支援",
   },
   {
     label: "メール",
@@ -65,7 +65,7 @@ const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/images/logo.png`,
   description:
-    "大阪府守口市の自社倉庫を主軸に、福岡・神戸の協力ネットワークと連携。物流運送、発送代行、倉庫保管、流通加工、内職作業に対応しています。",
+    "大阪府守口市の自社倉庫を主軸に、近隣および全国の提携物流ネットワークと連携。発送代行、流通加工、内職作業、物流に伴う保管に対応しています。",
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+81-6-6115-9935",
@@ -174,14 +174,30 @@ export default function CompanyPage() {
           </div>
         </section>
 
-        <section className="bg-white py-10 sm:py-14">
+        <section id="philosophy" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <p className="text-xs font-bold tracking-widest text-amber-700">PHILOSOPHY</p>
-            <h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">上を目指し、前へ進む。</h2>
-            <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-600 sm:text-base">
-              「〜上へ。前へ。〜」には、代表・淵上の名前と、上と前を示すGAMIのロゴに込めた想いがあります。現状に満足せず、常に未来進行形であり続けることを大切にしています。
-            </p>
-            <p className="mt-4 text-lg font-bold leading-relaxed">早く返す。早く動く。最後までやり切る。</p>
+            <h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-4xl">No.1ではなく、<br /><span className="text-amber-700">ONLY 1へ。</span></h2>
+            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-700 sm:text-base">「〜上へ。前へ。〜」には、代表・淵上の名前と、上と前を示すGAMIのロゴに込めた想いがあります。現状に満足せず、常に未来進行形であり続ける。規模を競うのではなく、お客様にとってかけがえのない存在を目指します。</p>
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {[
+                ["1円", "利益を大切に"],
+                ["1分", "時間を大切に"],
+                ["1件", "仕事を大切に"],
+                ["1社", "お客様を大切に"],
+              ].map(([value, label]) => (
+                <div key={value} className="rounded-xl border border-black/10 p-4 text-center">
+                  <p className="text-3xl font-bold text-amber-700">{value}</p>
+                  <p className="mt-2 text-sm font-medium">{label}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 rounded-2xl bg-zinc-950 p-6 text-white sm:p-9">
+              <h3 className="text-xl font-bold leading-relaxed text-amber-300 sm:text-3xl">ビジネスを動かす倉庫。</h3>
+              <p className="mt-4 max-w-3xl text-sm leading-8 text-white/90">倉庫を埋めることが、私たちの目的ではありません。商品が動き、販売が進み、お客様の事業が成長する。その流れを検品・流通加工・発送・在庫管理で支えます。保管のみをご希望の場合は、条件に合う別の倉庫をご紹介できる場合があります。</p>
+              <p className="mt-5 text-lg font-bold leading-relaxed">規模より、機動力。設備より、成果。</p>
+              <p className="mt-3 text-sm leading-7 text-white/80">商品特性や物量に合わせて、人員・設備・作業工程を組み立てます。お客様の事業に必要な方法を選ぶことを大切にしています。</p>
+            </div>
           </div>
         </section>
 
@@ -226,7 +242,8 @@ export default function CompanyPage() {
         <section id="network" className="scroll-mt-24 bg-white py-10 sm:py-14">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <p className="text-xs font-bold tracking-widest text-amber-700">OUR NETWORK</p>
-            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">大阪を拠点に、全国へ。</h2>
+            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">100坪は、私たちの限界ではない。</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-600">大阪府守口市の自社倉庫を起点に、近隣や全国の提携倉庫と連携します。案件の規模・作業内容・各拠点の受入状況に合わせ、必要な物流体制をご提案します。</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
               {[
                 {area: "OSAKA", name: "GAMI OSAKA BASE", note: "約100坪の自社倉庫"},
@@ -251,7 +268,7 @@ export default function CompanyPage() {
             <p className="mt-4 text-sm leading-8 text-zinc-600">最初のご相談から現場の対応まで。経営陣が連携し、お客様の物流課題に向き合います。</p>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {[
-                { name: "Kazuhiro Fuchigami", role: "代表取締役社長", image: "/images/seo-team-kazuhiro.webp", height: 1024, title: "必要とされるなら、全国どこへでも。", paragraphs: ["お客様からご相談をいただいたら、まず動く。それが私の信条です。必要に応じて全国どこへでも直接お伺いし、お客様と顔を合わせてお打ち合わせします。国内にとどまらず、海外のお客様のもとへも足を運んでいます。", "小さな案件でも、大きな案件でも、向き合う姿勢は変わりません。コスト、納期、品質、現在の物流体制。経営者として責任を持って向き合い、迅速な判断と行動で解決を目指します。"], closing: "早く返す。早く動く。最後までやり切る。", link: "訪問・物流体制の相談をする" },
+                { name: "Kazuhiro Fuchigami", role: "代表取締役社長", image: "/images/seo-team-kazuhiro.webp", height: 1024, title: "必要とされるなら、全国どこへでも。", paragraphs: ["お客様からご相談をいただいたら、まず動く。それが私の信条です。必要に応じて全国どこへでも直接お伺いし、お客様と顔を合わせてお打ち合わせします。国内にとどまらず、海外のお客様のもとへも足を運んでいます。", "小さな案件でも、大きな案件でも、向き合う姿勢は変わりません。コスト、納期、品質、現在の物流体制。経営者として責任を持って向き合い、迅速な判断と行動で解決を目指します。", "物流をお任せいただいたお客様には、これまで国内外で築いてきた企業や経営者とのつながりも、役に立てる場面があればご紹介します。お客様の事業が成長することが、私たちの成長にもつながると考えています。"], closing: "早く返す。早く動く。最後までやり切る。", link: "訪問・物流体制の相談をする" },
                 { name: "Mayu Kotera", role: "専務取締役", image: "/images/seo-team-mayu.webp", height: 1536, title: "どんな小さなお悩みも、まずは私に。", paragraphs: ["「こんなことまで相談してもいいのかな？」と思うようなことでも、遠慮なくお聞かせください。お客様からは物流に限らず、日々のお仕事や事業のお悩みをお聞きすることもよくあります。物流のご依頼が初めての方、数量や予算が未定の方も歓迎します。", "お客様とGAMIをつなぐ最初の窓口として、相談しやすさとレスポンスの早さを大切にしています。まずはお話を丁寧にお聞きし、代表や現場と速やかに連携します。すぐに答えが出ないことも、一緒に考え、できることから動いていきます。"], closing: "相談してよかった。頼んでよかった。", link: "小さなお悩みから相談する" },
               ].map((person) => (
                 <article key={person.name} className="flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
@@ -279,8 +296,8 @@ export default function CompanyPage() {
             <p className="mt-3 max-w-2xl text-sm leading-7 text-white/80">ご相談から現場まで、距離が近い。作業条件を速やかに確認し、見積りから作業開始まで柔軟に対応します。</p>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[
-                {title: "迅速なレスポンス", text: "数量や仕様が未定でもご相談いただけます。"},
-                {title: "スピーディーなお見積り", text: "相見積りや委託先の切り替え相談も歓迎。"},
+                {title: "迅速なレスポンス", text: "専務が一次窓口となり、代表と現場が連携して対応します。"},
+                {title: "スピーディーなお見積り", text: "現在の単価や見積書をもとに、迅速に比較・検討します。"},
                 {title: "最短当日から作業開始", text: "商品の入荷状況・作業内容・受入体制によります。"},
               ].map(item => (
                 <article key={item.title} className="rounded-xl border border-white/20 p-4">
@@ -293,6 +310,16 @@ export default function CompanyPage() {
           </div>
         </section>
 
+        <section className="bg-white py-10 sm:py-14">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <p className="text-xs font-bold tracking-widest text-amber-700">GROW TOGETHER</p>
+            <h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">1つの相談から、1つの取引へ。<br />そして、長いお付き合いへ。</h2>
+            <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-600">内職・検品・流通加工など、1項目の単価から無料で診断します。現在の条件が適切であれば、継続をおすすめします。無理に契約を勧めることはありません。</p>
+            <p className="mt-5 text-xl font-bold text-amber-700">私たちは、比較されることを恐れません。</p>
+            <a href="/company?inquiry=diagnosis#contact" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-sm font-bold text-zinc-950 hover:bg-amber-400">無料物流コスト・単価診断 →</a>
+          </div>
+        </section>
+
         <CredentialsSection />
 
         <section id="contact" className="scroll-mt-24 bg-[#fbfaf7] px-4 py-10 sm:px-6 sm:py-14">
@@ -301,7 +328,7 @@ export default function CompanyPage() {
             <h2 className="mt-3 text-[clamp(1.5rem,6vw,2.25rem)] font-bold leading-relaxed">
               <span className="block">物流のご相談・お見積り</span>
             </h2>
-            <p className="mt-4 text-sm leading-7 text-zinc-600">全国の企業様から、小ロット・スポット・作業のみのご相談も歓迎します。数量・予算・納期が未定でも、相見積りだけでもお気軽にお問い合わせください。</p>
+            <p className="mt-4 text-sm leading-7 text-zinc-600">全国の企業様から、小ロット・スポット・作業のみのご相談も歓迎します。数量・予算・納期が未定でも、無料単価診断・相見積りだけでもお気軽にお問い合わせください。</p>
             <div className="mt-6 min-w-0"><ContactForm /></div>
           </div>
         </section>
