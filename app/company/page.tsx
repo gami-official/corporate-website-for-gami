@@ -334,7 +334,7 @@ export default function CompanyPage() {
               <h2 className="mt-3 text-[clamp(1.35rem,5vw,1.875rem)] font-bold leading-relaxed"><span className="block">御社の物流部門へ。</span><span className="block text-amber-300">専属の物流チームを。</span></h2>
               <p className="mt-4 text-sm leading-7 text-white/90">倉庫を借りずに、ブランドの物流拠点を持つ。メーカーからの直接納品や、検品・梱包・発送まで、必要な体制をご提案します。</p>
               <p className="mt-3 text-sm leading-7 text-white/90">専属窓口・専用オペレーションも有料オプションとして対応可能です。業務範囲や体制は個別にご相談ください。</p>
-              <a href="#contact" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-5 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-300">専属物流体制を相談する →</a>
+              <a href="/company?inquiry=dedicated#contact" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-5 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-300">専属物流体制を相談する →</a>
             </div>
           </div>
         </section>
