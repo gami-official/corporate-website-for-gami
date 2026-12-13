@@ -5,7 +5,7 @@ import { useEffect, useState } from "react"
 import { ArrowRight, Mail, Phone } from "lucide-react"
 
 const publicPages = new Set([
-  "/", "/logistics", "/naishoku", "/gift", "/danbo", "/warehouse",
+  "/", "/logistics", "/naishoku", "/gift", "/creator", "/danbo", "/warehouse",
   "/company", "/international",
 ])
 
@@ -56,7 +56,7 @@ export function FloatingCta() {
 
   if (!publicPages.has(pathname) || contactVisible || menuOpen || editing) return null
 
-  const quoteHref = isInternational ? "/international/contact" : "/company#contact"
+  const quoteHref = isInternational ? "/international/contact" : pathname === "/creator" ? "/company?inquiry=creator#contact" : "/company#contact"
   const secondaryHref = isInternational ? "mailto:info@gamigami.email" : "tel:0661159935"
 
   return (
