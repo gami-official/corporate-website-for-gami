@@ -12,13 +12,13 @@ export function MetricsBar({
           value: "330",
           unit: "m²",
           label: "Osaka Warehouse",
-          detail: "Approx. floor area",
+          detail: "Nationwide Partner Network",
         },
         {
           value: "3.3",
           unit: "m²+",
-          label: "Small-lot Storage",
-          detail: "Flexible space",
+          label: "Small-lot Fulfillment",
+          detail: "Storage with Logistics",
         },
         {
           value: "365",
@@ -31,14 +31,14 @@ export function MetricsBar({
         {
           value: "100",
           unit: "坪",
-          label: "大阪府守口市",
-          detail: "自社倉庫・約",
+          label: "大阪自社倉庫・約",
+          detail: "全国提携倉庫あり",
         },
         {
           value: "1",
           unit: "坪〜",
-          label: "小ロット",
-          detail: "保管対応",
+          label: "小ロット対応",
+          detail: "物流に伴う保管",
         },
         {
           value: "365",
