@@ -71,7 +71,7 @@ const services = [
     english: "BULK SHIPPING",
     title: "スポット・大量発送",
     text: "キャンペーン商品・トレーディングカード・グッズなどの一斉発送。大量案件もご相談ください。",
-    image: "",
+    image: "/images/gami-pixel-bulk-shipping.webp",
   },
   {
     id: "kitting",
