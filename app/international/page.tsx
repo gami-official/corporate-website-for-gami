@@ -316,15 +316,11 @@ export default function InternationalPage() {
                   </h3>
 
                   <p className="mt-5 font-semibold text-zinc-900">
-                    Every shipment matters, no matter the size.
+                    Wherever our customers need us, we take action.
                   </p>
 
                   <p className="mt-3 text-sm leading-8 text-zinc-600">
-                    We approach every project with care and
-                    responsibility, from small shipments to
-                    large-scale fulfillment operations.
-                    Our goal is to be a logistics partner
-                    you can always count on.
+                    When an in-person meeting is needed, I travel across Japan to meet customers directly. I also visit customers overseas. Whether your project is small or large, I take responsibility for understanding your challenges and making timely decisions. Quick replies, prompt action, and commitment through completion are central to our approach.
                   </p>
                 </div>
               </article>
@@ -350,15 +346,11 @@ export default function InternationalPage() {
                   </h3>
 
                   <p className="mt-5 font-semibold text-zinc-900">
-                    Great service starts with great communication.
+                    No question is too small. Start with me.
                   </p>
 
                   <p className="mt-3 text-sm leading-8 text-zinc-600">
-                    We believe in clear communication,
-                    attention to detail, and flexible solutions.
-                    Even if your plans are still taking shape,
-                    we&apos;re here to help you find
-                    the right approach.
+                    As your first point of contact at GAMI, I listen carefully and prioritize prompt replies. Customers often share everyday business concerns with me, beyond logistics alone. You are welcome to talk to me even if you are unsure where to start. Even if your quantities, budget, or schedule are undecided, please feel free to reach out. I work closely with our president and operations team to help you find the right approach.
                   </p>
                 </div>
               </article>
