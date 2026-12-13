@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { MetricsBar } from "@/components/metrics-bar"
+import { LogisticsCostSimulator } from "@/components/logistics-cost-simulator"
 
 const pageTitle = "大阪の発送代行・EC物流・内職・検品｜株式会社GAMI"
 const pageDescription = "発送代行・EC物流、内職・検品・ギフト梱包。大阪府守口市の自社倉庫から全国へ。365日発送対応、海外企業の国内物流もご相談ください。"
@@ -147,6 +148,84 @@ export default function HomePage() {
               ))}
             </div>
             <a href="/company?inquiry=spot#contact" className={`${button} mt-5`}>お急ぎの案件を相談する →</a>
+          </div>
+        </section>
+
+        <section id="why-outsource" className="scroll-mt-24 bg-[#fbfaf7] py-12 sm:py-16">
+          <div className={container}>
+            <p className={label}>BREAK THE STATUS QUO</p>
+            <h2 className={heading}><span className="block">物流に追われる経営から。</span><span className="block text-amber-700">事業を伸ばす経営へ。</span></h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <article className="rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
+                <p className={labelDark}>自社で物流を行っている企業様へ</p>
+                <h3 className="mt-3 text-2xl font-bold leading-relaxed">その仕事、<br />御社がやる必要がありますか？</h3>
+                <p className="mt-4 text-sm leading-8 text-white/85">開梱、検品、セット組み、ギフト包装、梱包、送り状作成、運賃交渉、荷物の持ち込み、配送会社との調整。既存の社員が行えば追加の外注費はかかりません。しかし、その時間も人材も場所も無料ではありません。</p>
+                <p className="mt-4 text-lg font-bold leading-relaxed text-amber-300">社員の時間を、もっと売上を生む仕事へ。<br />オフィスを、新しい仕事が生まれる場所へ。</p>
+                <p className="mt-3 text-sm leading-7 text-white/85">注文が増えるたびに人員やスペースを増やす前に、物流はプロへ。営業・商品開発・販路拡大に集中できる体制を考えませんか。</p>
+                <a href="/company?inquiry=logistics#contact" className={`${button} mt-5 w-full`}>自社物流の外注を相談する →</a>
+              </article>
+              <article className="rounded-2xl border border-amber-200 bg-white p-5 sm:p-8">
+                <p className={label}>すでに物流を委託している企業様へ</p>
+                <h3 className="mt-3 text-2xl font-bold leading-relaxed">その物流会社、<br />本当に最適ですか？</h3>
+                <ul className="mt-4 space-y-2 text-sm leading-7 text-zinc-700">
+                  {["返信が遅いのに待っている。", "急な依頼を断られても我慢している。", "値上げされても比較していない。", "融通が利かなくても諦めている。"].map(text => <li key={text} className="flex gap-2"><span aria-hidden="true" className="font-bold text-amber-700">✓</span><span>{text}</span></li>)}
+                </ul>
+                <p className="mt-4 text-lg font-bold leading-relaxed text-amber-800">物流会社に、御社が合わせる必要はありません。</p>
+                <p className="mt-3 text-sm leading-7 text-zinc-700">お客様の事業に合わせた物流を提案するのが私たちの仕事です。今の価格・品質・対応力・スピードを、GAMIと比較してください。</p>
+                <a href="/company?inquiry=switch#contact" className={`${button} mt-5 w-full`}>今の物流会社と比較する →</a>
+              </article>
+            </div>
+            <div className="mt-6 rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
+              <p className={labelDark}>DECISION FOR THE FUTURE</p>
+              <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">これまでのお付き合いも大切に。<br /><span className="text-amber-300">これからの未来は、もっと大切に。</span></h3>
+              <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85 sm:text-base">長年のお付き合い、信頼関係、これまでの経緯。その大切さは私たちも経営者として十分に理解しています。しかし、社員や仲間を守り、会社を成長させることが最優先ではないでしょうか。現状維持が最善とは限りません。物流の見直しで、社員への還元や新たな事業への投資という選択肢を広げましょう。</p>
+            </div>
+            <h3 className="mt-9 text-xl font-bold sm:text-2xl">物流を任せ、経営資源を取り戻す。<span className="block text-sm mt-2 text-amber-800">5つの経営メリット</span></h3>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["01", "時間を取り戻す。", "梱包・発送の時間を、営業・商品開発・販路拡大へ。"],
+                ["02", "人材を取り戻す。", "社員が本来の能力を発揮できる仕事に集中しやすくする。"],
+                ["03", "スペースを取り戻す。", "在庫や段ボールに占有されたオフィスを、仕事を生む場所へ。"],
+                ["04", "利益を見直す。", "人件費・家賃・残業・運賃・資材・管理工数を含めた総コストで比較する。"],
+                ["05", "成長の機会を取り戻す。", "専門の物流会社と連携し、繁忙期の負担や作業ミスを減らし、事業拡大に備える。"],
+              ].map(([number, title, text]) => (
+                <article key={number} className="rounded-xl border border-black/10 bg-white p-5">
+                  <p className="text-2xl font-bold text-amber-700">{number}</p>
+                  <h4 className="mt-2 text-lg font-bold">{title}</h4>
+                  <p className="mt-2 text-sm leading-7 text-zinc-700">{text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="mt-8 rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
+              <p className={labelDark}>THE HIDDEN COST</p>
+              <h3 className="mt-3 text-2xl font-bold leading-relaxed">インコストという名の、<br /><span className="text-amber-300">見えないコスト。</span></h3>
+              <p className="mt-3 text-sm leading-7 text-white/85">社員3人が毎日2時間、物流作業を行う場合。東京都内の企業を想定し、総人件費を1時間2,500円、月20営業日として試算します。</p>
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                {[["年間人件費相当", "360万円"], ["年間作業時間", "1,440時間"], ["月間人件費相当", "30万円"], ["8時間勤務換算", "180人日"]].map(([title, value]) => <div key={title} className="rounded-xl border border-white/20 p-3 sm:p-5"><p className="text-xs text-white/80">{title}</p><p className="mt-2 text-xl font-bold tabular-nums text-amber-300 sm:text-3xl">{value}</p></div>)}
+              </div>
+              <p className="mt-5 text-lg font-bold leading-relaxed">外注費が発生しないことと、コストが発生していないことは、まったく別の話です。</p>
+              <p className="mt-3 text-xs leading-6 text-white/70">※2,500円は会社負担分等を含む想定値で、東京都の公式平均時給ではありません。運賃・資材費・保管費・委託費は含まない人件費相当額の試算であり、実際の削減額ではありません。</p>
+            </div>
+            <LogisticsCostSimulator />
+            <div className="mt-6 rounded-xl border border-black/10 bg-white p-5 sm:p-6">
+              <h3 className="text-xl font-bold">月々の差を、年間で考える。</h3>
+              <p className="mt-2 text-sm leading-7 text-zinc-700">仮に物流の総コストを見直せた場合、その差は会社の未来に使える資金になります。</p>
+              <div className="mt-4 space-y-3">
+                {[1, 3, 5, 10, 20].map(amount => <div key={amount}><div className="flex justify-between gap-2 text-sm"><span>月{amount}万円</span><strong className="text-amber-800">年間{amount * 12}万円</strong></div><div className="mt-1 h-2 overflow-hidden rounded-full bg-zinc-100"><div className="h-full rounded-full bg-amber-600" style={{ width: `${amount / 20 * 100}%` }} /></div></div>)}
+              </div>
+              <p className="mt-3 text-xs leading-6 text-zinc-600">※改善額が実現した場合の年間換算例です。削減を保証するものではありません。</p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-lg bg-zinc-100 p-4"><p className="font-bold">自社物流</p><p className="mt-2 text-sm leading-7 text-zinc-700">人件費 ＋ 保管・作業スペース ＋ 資材費 ＋ 運賃 ＋ 管理工数</p></div>
+                <div className="rounded-lg bg-amber-50 p-4"><p className="font-bold">物流委託</p><p className="mt-2 text-sm leading-7 text-zinc-700">委託費 ＋ 運賃・資材等 ＋ 自社に残る管理工数</p></div>
+              </div>
+            </div>
+            <div className="mt-6 rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
+              <p className={labelDark}>CHALLENGE GAMI</p>
+              <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">今の物流会社を、すぐに変えなくても結構です。<span className="mt-2 block text-amber-300">まずは1案件。GAMIを試してください。</span></h3>
+              <p className="mt-4 text-sm leading-8 text-white/85">検品だけ、セット組みだけ、段ボール数箱の発送、急なスポット案件からでも。価格・品質・レスポンス・スピードを実際に比較してください。</p>
+              <p className="mt-4 text-xl font-bold text-amber-300">私たちは、比較されることを恐れません。</p>
+              <a href="/company?inquiry=compare#contact" className={`${button} mt-5`}>無料で比較見積りを依頼する →</a>
+            </div>
           </div>
         </section>
 
