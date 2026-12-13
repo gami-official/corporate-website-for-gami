@@ -19,8 +19,9 @@ const inquiryTypes = [
   { value: "ギフト梱包・発送の相談", ja: "ギフト梱包・発送", en: "Gift packing and fulfillment" },
   { value: "大量発送・封入・梱包の相談", ja: "大量発送・封入", en: "High-volume mailing, inserting and packing" },
   { value: "スポット出荷・急ぎ案件の相談", ja: "スポット・急ぎ案件", en: "One-time or urgent shipments" },
+  { value: "無料物流コスト・単価診断", ja: "無料物流コスト・単価診断（1項目から）", en: "Free logistics cost and unit-price review" },
   { value: "物流費・作業費の比較見積り", ja: "コスト・スピード・比較見積り", en: "Logistics cost comparison" },
-  { value: "倉庫保管・流通加工の相談", ja: "商品保管・在庫管理", en: "Warehousing and value-added services" },
+  { value: "倉庫保管・流通加工の相談", ja: "物流作業に伴う保管・在庫管理", en: "Warehousing and value-added services" },
   { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材", en: "Cosmetics and beauty product inspection / kitting" },
   { value: "物流会社の切り替え相談", ja: "物流会社の切り替え", en: "Switching logistics providers" },
   { value: "小ロットの物流相談", ja: "小ロット・少量案件", en: "Small-volume projects" },
@@ -249,7 +250,8 @@ export function ContactForm({
   const [error, setError] = useState("")
   const t = copy[language]
   const [inquiryType, setInquiryType] = useState("")
-  const isComparisonQuote = inquiryType === "物流費・作業費の比較見積り" || inquiryType === "物流会社の切り替え相談"
+  const isDiagnosis = inquiryType === "無料物流コスト・単価診断"
+  const isComparisonQuote = isDiagnosis || inquiryType === "物流費・作業費の比較見積り" || inquiryType === "物流会社の切り替え相談"
   const isCardboardQuote = inquiryType === "ダンボール単体のお見積り"
   const isTransportQuote = inquiryType === "全国チャーター・輸送費のお見積り"
   const isBeautyQuote = inquiryType === "化粧品・美容商材の検品・セット組み"
@@ -267,6 +269,7 @@ export function ContactForm({
       inspection: "検品・品質チェックの相談",
       cost: "物流費・作業費の比較見積り",
       compare: "物流費・作業費の比較見積り",
+      diagnosis: "無料物流コスト・単価診断",
       urgent: "スポット出荷・急ぎ案件の相談",
       small: "小ロットの物流相談",
       switch: "物流会社の切り替え相談",
@@ -423,7 +426,7 @@ export function ContactForm({
         className="min-w-0 rounded-3xl border border-black/10 bg-white p-5 sm:p-8"
       >
         <p className="mb-5 text-sm leading-7 text-zinc-600">
-          {language === "ja" ? "小ロット・スポット・相見積り歓迎。数量・納期・予算が未定でも、必須項目だけで無料相談できます。" : "Small orders, one-time projects and comparison quotes are welcome. Submit a free inquiry using only the required fields."}
+          {language === "ja" ? "小ロット・スポット歓迎。無料単価診断は1項目から、契約不要。数量・納期・予算が未定でもご相談いただけます。" : "Small orders, one-time projects and comparison quotes are welcome. Submit a free inquiry using only the required fields."}
         </p>
 
         <fieldset
@@ -619,6 +622,12 @@ export function ContactForm({
             </details>
           )}
 
+          {isDiagnosis && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-zinc-800">
+              <p className="font-bold">1つの単価から、無料で診断します。</p>
+              <p className="mt-2">内職・検品・流通加工・セット組み・運賃など、気になる項目だけで結構です。現在の作業内容・数量・単価を分かる範囲でお知らせください。契約や切り替えは不要です。現在の条件が適切であれば、継続をおすすめします。</p>
+            </div>
+          )}
           <details key={inquiryType} open={isComparisonQuote ? true : undefined} className="rounded-2xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5">
             <summary className="cursor-pointer text-sm font-bold leading-7">{language === "ja" ? "現在の料金・希望予算を伝える（任意）＋" : "Share current pricing or a target budget (optional) +"}</summary>
             <p className="mt-3 text-sm leading-7 text-zinc-600">{language === "ja" ? "現在の単価を先にお知らせいただければ、速やかに比較を開始します。見積書がなくても単価だけでご相談いただけます。数量・作業範囲・税区分・運賃など、分かる範囲でお知らせください。" : "This helps us prepare a comparable quote. Share current pricing or a target only if comfortable. You can request a quote without providing either."}</p>
@@ -634,7 +643,7 @@ export function ContactForm({
               <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-zinc-800">
                 <p className="font-bold">見積書・請求書・単価表をお持ちの方へ</p>
                 <p className="mt-2">フォーム送信後、同じ会社名・お名前を記載して info@gamigami.email へ資料を添付してお送りください。共有可能な資料のみで結構です。機密情報・個人情報は伏せてください。</p>
-                <p className="mt-2">資料の送付は任意です。比較見積りだけでも歓迎します。</p>
+                <p className="mt-2">資料の送付は任意です。単価1項目の診断・比較見積りだけでも歓迎します。</p>
               </div>
             )}
           </details>
