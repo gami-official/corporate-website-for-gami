@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const companyInfo = [
   { label: "会社名", value: "株式会社GAMI" },
-  { label: "代表", value: "代表取締役社長 淵上 和博" },
+  { label: "代表", value: "代表取締役社長 Kazuhiro Fuchigami" },
   { label: "設立", value: "2025年6月17日" },
   {
     label: "主要事業",
@@ -210,7 +210,11 @@ export default function CompanyPage() {
                 </dt>
 
                 <dd className="min-w-0 break-words text-sm leading-6 text-zinc-800 sm:leading-7">
-                  {row.value}
+                  {row.label === "TEL" ? (
+                    <a href="tel:0661159935" className="underline decoration-amber-600 underline-offset-4">{row.value}</a>
+                  ) : row.label === "メール" ? (
+                    <a href="mailto:info@gamigami.email" className="break-all underline decoration-amber-600 underline-offset-4">{row.value}</a>
+                  ) : row.value}
                 </dd>
               </div>
             ))}
@@ -274,7 +278,7 @@ export default function CompanyPage() {
                   </p>
 
                   <h3 className="mt-2 text-xl font-bold">
-                    淵上 和博 / Kazuhiro Fuchigami
+                    Kazuhiro Fuchigami
                   </h3>
 
                   <p className="mt-4 text-base font-bold">
@@ -307,7 +311,7 @@ export default function CompanyPage() {
                   </p>
 
                   <h3 className="mt-2 text-xl font-bold">
-                    小寺 まゆ / Mayu Kotera
+                    Mayu Kotera
                   </h3>
 
                   <p className="mt-4 text-base font-bold">
@@ -326,6 +330,27 @@ export default function CompanyPage() {
           </div>
         </section>
 
+        <section className="bg-zinc-950 py-10 text-white sm:py-14">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <p className="text-xs font-bold tracking-widest text-amber-300">SPEED & FLEXIBILITY</p>
+            <h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">早く返す。早く動く。</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-white/80">ご相談から現場まで、距離が近い。作業条件を速やかに確認し、見積りから作業開始まで柔軟に対応します。</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              {[
+                {title: "迅速なレスポンス", text: "数量や仕様が未定でもご相談いただけます。"},
+                {title: "スピーディーなお見積り", text: "相見積りや委託先の切り替え相談も歓迎。"},
+                {title: "最短当日から作業開始", text: "商品の入荷状況・作業内容・受入体制によります。"},
+              ].map(item => (
+                <article key={item.title} className="rounded-xl border border-white/20 p-4">
+                  <h3 className="font-bold text-amber-300">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-white/80">{item.text}</p>
+                </article>
+              ))}
+            </div>
+            <a href="#contact" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-zinc-950 hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">無料相談・お見積り →</a>
+          </div>
+        </section>
+
         <CredentialsSection />
 
         <section id="contact" className="scroll-mt-24 bg-[#fbfaf7] px-4 py-10 sm:px-6 sm:py-14">
@@ -334,7 +359,7 @@ export default function CompanyPage() {
             <h2 className="mt-3 text-[clamp(1.5rem,6vw,2.25rem)] font-bold leading-relaxed">
               <span className="block">物流のご相談・お見積り</span>
             </h2>
-            <p className="mt-4 text-sm leading-7 text-zinc-600">全国の企業様からのご相談を歓迎します。数量や納期が未定でも、お気軽にお問い合わせください。</p>
+            <p className="mt-4 text-sm leading-7 text-zinc-600">全国の企業様から、小ロット・スポット・作業のみのご相談も歓迎します。数量・予算・納期が未定でも、相見積りだけでもお気軽にお問い合わせください。</p>
             <div className="mt-6 min-w-0"><ContactForm /></div>
           </div>
         </section>
