@@ -22,6 +22,8 @@ const inquiryTypes = [
   { value: "物流費・作業費の比較見積り", ja: "コスト・スピード・比較見積り", en: "Logistics cost comparison" },
   { value: "倉庫保管・流通加工の相談", ja: "商品保管・在庫管理", en: "Warehousing and value-added services" },
   { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材", en: "Cosmetics and beauty product inspection / kitting" },
+  { value: "物流会社の切り替え相談", ja: "物流会社の切り替え", en: "Switching logistics providers" },
+  { value: "小ロットの物流相談", ja: "小ロット・少量案件", en: "Small-volume projects" },
   { value: "物流会社からの作業外注の相談", ja: "物流会社からの作業外注", en: "Outsourcing for logistics providers" },
   { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "国際物流・輸出入", en: "International logistics / import, export and Japan inventory base" },
   { value: "365日対応・土日祝・年末年始の出荷相談", ja: "365日発送", en: "365-day fulfillment / weekend and New Year dispatch" },
@@ -201,12 +203,12 @@ const copy = {
     failed:
       "送信できませんでした。再度お試しいただくか、会社概要記載の連絡先へご連絡ください。",
     sending: "送信中…",
-    submit: "この内容で問い合わせる",
+    submit: "無料相談・お見積りを依頼する",
     privacy:
       "入力いただいた情報は、ご相談への対応・連絡に使用します。",
     success: "ご相談を受け付けました。",
     successDescription:
-      "内容を確認し、担当よりご連絡します。",
+      "内容を確認し、担当より速やかにご連絡します。",
   },
   en: {
     legend: "Logistics inquiry form",
@@ -226,7 +228,7 @@ const copy = {
     failed:
       "We could not send your inquiry. Please try again or use the contact details on our company page.",
     sending: "Sending…",
-    submit: "Send inquiry",
+    submit: "Request a free quote / consultation",
     privacy:
       "We use the information you provide to respond to your inquiry.",
     success:
@@ -260,6 +262,13 @@ export function ContactForm({
       cardboard: "ダンボール単体のお見積り",
 
       gift: "ギフト梱包・発送の相談",
+      inspection: "検品・品質チェックの相談",
+      cost: "物流費・作業費の比較見積り",
+      compare: "物流費・作業費の比較見積り",
+      urgent: "スポット出荷・急ぎ案件の相談",
+      small: "小ロットの物流相談",
+      switch: "物流会社の切り替え相談",
+      outsourcing: "物流会社からの作業外注の相談",
       photography: "商品写真撮影の相談",
       international: "国際物流・輸出入・日本国内物流拠点の相談",
       logistics: "物流・発送代行の相談",
@@ -294,6 +303,8 @@ export function ContactForm({
     })
     const projectKind = String(formData.get("project_kind") || "").trim()
     if (projectKind) detailLines.push(`${language === "ja" ? "案件形態" : "Project type"}: ${projectKind}`)
+    const urgency = String(formData.get("urgency") || "").trim()
+    if (urgency) detailLines.push(`${language === "ja" ? "対応希望" : "Priority"}: ${urgency}`)
     const quotedDetails = detailLines.join("\n")
     const combinedMessage = [notes, quotedDetails].filter(Boolean).join("\n\n")
     const payload = {
@@ -402,7 +413,7 @@ export function ContactForm({
         className="min-w-0 rounded-3xl border border-black/10 bg-white p-5 sm:p-8"
       >
         <p className="mb-5 text-sm leading-7 text-zinc-600">
-          {language === "ja" ? "必須項目だけでもご相談いただけます。" : "You can submit an inquiry using only the required fields."}
+          {language === "ja" ? "小ロット・スポット・相見積り歓迎。数量・納期・予算が未定でも、必須項目だけで無料相談できます。" : "Small orders, one-time projects and comparison quotes are welcome. Submit a free inquiry using only the required fields."}
         </p>
 
         <fieldset
@@ -529,6 +540,11 @@ export function ContactForm({
             </select>
           </div>
 
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4 text-sm leading-6">
+            <input type="checkbox" name="urgency" value="最短対応希望 / Earliest available start" defaultChecked={false} className="mt-1 h-5 w-5 shrink-0 accent-amber-600" />
+            <span>{language === "ja" ? "お急ぎの案件・最短対応希望（任意）" : "Urgent project / earliest available start (optional)"}</span>
+          </label>
+
           {!isCardboardQuote && (
             <details className="space-y-4 rounded-xl border border-black/10 bg-[#fafaf9] p-4">
               <summary className="cursor-pointer text-sm font-bold">{language === "ja" ? "商品・数量・納期など（任意）" : "Product, volume and schedule (optional)"}</summary>
@@ -551,7 +567,8 @@ export function ContactForm({
           )}
 
           {isCardboardQuote && (
-            <div className="space-y-5 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5">
+            <details className="space-y-5 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5">
+              <summary className="cursor-pointer text-sm font-bold">{language === "ja" ? "お見積り条件を入力する（任意）" : "Add quote specifications (optional)"}</summary>
               <div>
                 <h4 className="text-base font-bold leading-7">
                   {language === "ja" ? "段ボールのお見積り条件" : "Cardboard box specifications"}
@@ -573,11 +590,12 @@ export function ContactForm({
                   </div>
                 ))}
               </div>
-            </div>
+            </details>
           )}
 
           {(isTransportQuote || isBeautyQuote) && (
-            <div className="space-y-5 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5">
+            <details className="space-y-5 rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5">
+              <summary className="cursor-pointer text-sm font-bold">{language === "ja" ? "お見積り条件を入力する（任意）" : "Add quote specifications (optional)"}</summary>
               <h4 className="text-base font-bold">{language === "ja" ? (isTransportQuote ? "チャーター便・輸送のお見積り条件" : "化粧品・美容商材の作業条件") : (isTransportQuote ? "Transport details" : "Cosmetics and beauty project details")}</h4>
               <p className="text-sm leading-7 text-zinc-600">{language === "ja" ? "すべて任意です。分かる範囲だけご入力ください。未定の項目は担当者と相談できます。" : "All fields are optional. Share what you know; we can discuss undecided details."}</p>
               <div className="grid min-w-0 gap-5 sm:grid-cols-2">
@@ -588,7 +606,7 @@ export function ContactForm({
                   </div>
                 ))}
               </div>
-            </div>
+            </details>
           )}
 
           <details key={inquiryType} className="rounded-2xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5">
