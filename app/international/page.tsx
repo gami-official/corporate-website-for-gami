@@ -149,6 +149,11 @@ const services = [
   { id: "bulk", title: "Bulk & One-Time Shipping", image: "gami-bulk-shipping.webp", body: "Product launches, trading cards, collectibles and campaign mailings. Large volumes are reviewed against capacity and deadlines." },
 ]
 const faq = [
+  { q: "Can we start with a small trial shipment?", a: "Yes. Small batches, trial launches and one-time projects are welcome. Tell us your estimated volume, even if it is not final." },
+  { q: "How quickly can work begin?", a: "Same-day work may be possible once goods are received, requirements are agreed and capacity is available. Please tell us your deadline." },
+  { q: "Can we switch from our current fulfillment provider?", a: "Yes. We can discuss inventory transfer, operating requirements and a phased transition." },
+  { q: "Can another logistics company outsource work to GAMI?", a: "Yes. We welcome project-based inspection, kitting and fulfillment inquiries from logistics partners." },
+  { q: "Is a quotation free?", a: "Yes. A quotation does not commit you to placing an order. Existing quotes are welcome for a like-for-like comparison." },
   { q: "Can GAMI handle customs clearance or act as importer of record?", a: "Import and export arrangements can be discussed with logistics partners. Importer responsibilities, customs clearance, duties, taxes and product compliance must be agreed before shipment. GAMI does not automatically assume these roles." },
   { q: "Can we outsource only inspection or kitting?", a: "Yes. One-time manual work is welcome without a storage or shipping commitment." },
   { q: "Can you record serial numbers or use our order system?", a: "Outbound serial-number recording, tracking, CSV exchange and customer-system workflows can be discussed. Compatibility, traceability scope and integration costs are reviewed individually." },
@@ -162,6 +167,10 @@ const label = "text-xs font-bold uppercase tracking-widest text-amber-700"
 const heading = "mt-3 text-2xl font-bold leading-tight sm:text-4xl"
 const button = "inline-flex min-h-[52px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400"
 const contact = "/international/contact"
+const serviceQuote = (id: string) => {
+  const keys: Record<string, string> = { "ec-fulfillment": "logistics", storage: "warehouse", inspection: "inspection", gift: "gift", bulk: "bulk" }
+  return keys[id] ? `${contact}?inquiry=${keys[id]}` : contact
+}
 
 export default function InternationalPage() {
   return (
@@ -184,45 +193,30 @@ export default function InternationalPage() {
           >
             <source src="/video/hero-logistics.mp4" type="video/mp4" />
           </video>
-          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/80 via-black/65 to-black/80 sm:bg-gradient-to-r sm:from-black/85 sm:via-black/70 sm:to-black/50" />
-
-          <div className="relative mx-auto flex min-h-[min(760px,calc(100svh-76px))] max-w-7xl items-center px-4 py-14 sm:min-h-[650px] sm:px-6 sm:py-24 lg:px-12">
-            <div className="mx-auto w-full max-w-5xl text-center">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-amber-300 sm:text-sm sm:tracking-[0.22em]">
-                Japan Fulfillment &amp; 3PL | Osaka, Japan
-              </p>
-              <h1 className="mx-auto mt-5 max-w-5xl text-[clamp(2.05rem,9vw,3.2rem)] font-bold leading-[1.12] tracking-[-0.045em] sm:mt-7 sm:text-6xl lg:text-7xl">
-                Store in Japan.
-                <span className="mt-1 block text-amber-400">Ship Locally.</span>
-              </h1>
-              <p className="mx-auto mt-6 max-w-3xl text-sm leading-7 text-white/85 sm:mt-7 sm:text-lg sm:leading-9">
-                Keep your inventory in Osaka and ship orders across Japan. A responsive local team for ecommerce, gift kits and bulk shipping.
-              </p>
-              <p className="mx-auto mt-5 max-w-2xl text-xs font-semibold leading-6 text-amber-200 sm:text-sm">
-                Quick replies. Prompt action.
-              </p>
-              <div className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:justify-center">
-                <a
-                  href="/international/contact"
-                  className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 shadow-lg transition hover:bg-amber-400 sm:px-8"
-                >
-                  Request a Japan Logistics Quote
-                </a>
-                <a
-                  href="#services"
-                  className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/40 bg-black/20 px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-white/10 sm:px-8"
-                >
-                  Explore Our Services
-                </a>
-              </div>
-              <p className="mt-5 text-xs leading-6 text-white/65">
-                English inquiries welcome · One-time and ongoing projects
-              </p>
-            </div>
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/70 to-black/50" />
+          <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-32">
+            <p className="text-[11px] font-bold tracking-[0.2em] text-amber-300 sm:text-sm">JAPAN FULFILLMENT &amp; 3PL</p>
+            <h1 className="mt-5 text-[clamp(1.8rem,7vw,3.8rem)] font-bold leading-[1.4] tracking-tight">
+              <span className="block text-amber-400">Store in Japan.<br />Ship Locally.</span>
+              <span className="mt-3 block text-[0.65em]">Quick replies. Prompt action.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">Your local logistics partner in Osaka. Small trials, one-time projects and ongoing fulfillment welcome.</p>
+            <a href={contact} className={`${button} mt-6`}>Request a Free Quote →</a>
           </div>
         </section>
 
         <MetricsBar language="en" />
+        <section id="speed" className={`${section} bg-zinc-950 text-white`}>
+          <div className={container}>
+            <p className="text-xs font-bold tracking-widest text-amber-400">SPEED &amp; FLEXIBILITY</p>
+            <h2 className={heading}>Quick replies.<br /><span className="text-amber-400">Prompt action.</span></h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {[["Responsive communication", "Discuss your project directly with our team."], ["Prompt quotations", "We review your requirements and prepare a proposal."], ["Same-day start possible", "Urgent work may begin on the day goods arrive, subject to agreed requirements and available capacity."]].map(([title, body]) => <article key={title} className="rounded-xl border border-white/20 p-5"><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{body}</p></article>)}
+            </div>
+            <p className="mt-5 text-sm leading-7 text-zinc-300">Small trials · One-time projects · Work-only orders · Provider transitions · Logistics partners welcome</p>
+            <a href={contact} className={`${button} mt-5`}>Discuss Your Deadline →</a>
+          </div>
+        </section>
         <section id="local-fulfillment" className={`${section} bg-white`}>
           <div className={container}>
             <p className={label}>LOCAL INVENTORY</p>
@@ -240,8 +234,8 @@ export default function InternationalPage() {
             <p className={label}>OUR SERVICES</p><h2 className={heading}>Your logistics in Japan.</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map(item => <article key={item.title} id={item.id} className="scroll-mt-24 overflow-hidden rounded-xl border border-zinc-200 bg-white">
-                {<figure><Image src={`/images/${item.image}`} alt={`${item.title} illustration`} width={1536} height={1024} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[16/9] w-full object-cover" /><figcaption className="px-4 pt-2 text-[10px] text-zinc-500">{item.image.startsWith("gami-") ? "AI-generated service illustration" : "Service illustration"}</figcaption></figure>}
-                <div className="p-5"><h3 className="text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-zinc-600">{item.body}</p></div>
+                {<figure><Image src={`/images/${item.image}`} alt={`${item.title} illustration`} width={1536} height={1024} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[16/9] w-full object-cover" /></figure>}
+                <div className="p-5"><h3 className="text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-zinc-600">{item.body}</p><a href={serviceQuote(item.id)} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-amber-800 hover:underline">Request a Quote →</a></div>
               </article>)}
             </div>
             <p id="beauty-logistics" className="mt-5 scroll-mt-24 text-xs leading-6 text-zinc-600">For regulated cosmetics work, we coordinate with A-produce Co., Ltd., a licensed partner operating within the same Osaka warehouse. Scope and availability must be confirmed before acceptance.</p>
@@ -258,9 +252,9 @@ export default function InternationalPage() {
         </section>
         <section id="why-gami" className={`${section} bg-zinc-950 text-white`}>
           <div className={container}>
-            <p className="text-xs font-bold tracking-widest text-amber-400">WHY GAMI</p><h2 className={heading}>Quick replies.<br /><span className="text-amber-400">Prompt action.</span></h2>
+            <p className="text-xs font-bold tracking-widest text-amber-400">WHY GAMI</p><h2 className={heading}>A flexible local partner.</h2>
             <div className="mt-6 grid gap-5 sm:grid-cols-3">
-              {[["Responsive team", "Direct communication with the people handling your products."], ["Flexible operations", "From small inventory to high-volume projects, we plan around your needs."], ["365-day dispatch", "Weekend and holiday shipping arrangements under agreed operating conditions."]].map(([title,body]) => <article key={title}><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{body}</p></article>)}
+              {[["Responsive team", "Close coordination between our team and warehouse operations."], ["Flexible operations", "From small inventory to high-volume projects, we plan around your needs."], ["365-day dispatch", "Weekend and holiday shipping arrangements under agreed operating conditions."]].map(([title,body]) => <article key={title}><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{body}</p></article>)}
             </div>
           </div>
         </section>
@@ -270,7 +264,7 @@ export default function InternationalPage() {
             <p className="mt-3 text-xs text-zinc-500">Swipe or scroll to explore five customer stories.</p>
             <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" role="region" aria-label="Customer stories" tabIndex={0}>
               {caseStudies.map(item => <article id={`case-${item.id}`} key={item.id} className="w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border border-zinc-200 bg-white sm:w-[48%] lg:w-[32%]">
-                <figure><Image src={item.image} alt={item.alt} width={1536} height={1024} sizes="(max-width: 640px) 85vw, (max-width: 1024px) 48vw, 32vw" className="aspect-[16/9] w-full object-cover" /><figcaption className="px-4 pt-2 text-[10px] text-zinc-500">Illustrative image</figcaption></figure>
+                <figure><Image src={item.image} alt={item.alt} width={1536} height={1024} sizes="(max-width: 640px) 85vw, (max-width: 1024px) 48vw, 32vw" className="aspect-[16/9] w-full object-cover" /></figure>
                 <div className="p-5"><p className="text-xs font-bold text-amber-700">{item.industry}</p><h3 className="mt-2 text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-zinc-600">{item.summary}</p><details className="mt-3"><summary className="cursor-pointer text-sm font-bold text-amber-800">Read the story</summary>{item.paragraphs.map(p => <p key={p} className="mt-3 text-sm leading-7 text-zinc-600">{p}</p>)}</details></div>
               </article>)}
             </div>
@@ -374,15 +368,22 @@ export default function InternationalPage() {
         <section id="warehouse" className={`${section} bg-white`}>
           <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
             <div><p className={label}>GAMI OSAKA BASE</p><h2 className={heading}>Your local base in Osaka.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Our own warehouse in Moriguchi, Osaka, supported by independent partners in Fukuoka and Kobe as needed.</p><address className="mt-4 text-sm not-italic leading-7">1-8-18 Dainichicho, Moriguchi<br />Osaka 570-0003, Japan</address><p className="mt-4 text-xs leading-6 text-zinc-500">GAMI holds Type I Freight Forwarding Business registration. Import and export coordination is available through appropriate partners.</p></div>
-            <figure><Image src="/images/seo-warehouse-moriguchi.webp" alt="GAMI Osaka warehouse exterior" width={1536} height={1024} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-xl object-cover" /><figcaption className="mt-2 text-xs text-zinc-500">GAMI OSAKA BASE exterior</figcaption></figure>
+            <figure><Image src="/images/seo-warehouse-moriguchi.webp" alt="GAMI Osaka warehouse exterior" width={1536} height={1024} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-xl object-cover" /></figure>
+          </div>
+        </section>
+        <section id="process" className={`${section} bg-white`}>
+          <div className={container}>
+            <p className={label}>GETTING STARTED</p><h2 className={heading}>Four simple steps.</h2>
+            <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[["Send an inquiry", "Estimates and preliminary plans are welcome."], ["Review requirements", "We confirm products, scope and timing."], ["Receive a quote", "Compare costs and service conditions."], ["Start operations", "Begin once terms, goods and capacity are ready."]].map(([title, body], index) => <li key={title} className="rounded-xl border border-zinc-200 p-4"><p className="font-bold text-amber-700">0{index + 1}</p><h3 className="mt-2 font-bold">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-600">{body}</p></li>)}</ol>
           </div>
         </section>
         <section id="faq" className={section}>
-          <div className={container}><p className={label}>FAQ</p><h2 className={heading}>Frequently asked questions.</h2><div className="mt-5 space-y-2">{faq.map(item => <details key={item.q} className="rounded-xl border border-zinc-200 bg-white p-4"><summary className="cursor-pointer text-sm font-bold leading-7">{item.q}</summary><p className="mt-3 text-sm leading-7 text-zinc-600">{item.a}</p></details>)}</div></div>
+          <div className={container}><p className={label}>FAQ</p><h2 className={heading}>Frequently asked questions.</h2><div className="mt-5 space-y-2">{faq.map(item => <details key={item.q} className="rounded-xl border border-zinc-200 bg-white p-4"><summary className="cursor-pointer text-sm font-bold leading-7">{item.q}</summary><p className="mt-3 text-sm leading-7 text-zinc-600">{item.a}</p></details>)}</div><a href={contact} className={`${button} mt-6`}>Ask Us / Request a Free Quote →</a></div>
         </section>
         <section className={`${section} bg-zinc-950 text-center text-white`}>
           <div className={container}><p className="text-xs font-bold tracking-widest text-amber-400">COST &amp; SPEED</p><h2 className={heading}>Let&apos;s discuss your Japan project.</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-300">Looking to improve costs or delivery speed? Share your requirements and any existing quote, if available. We can prepare a comparable proposal based on your logistics needs.</p><a href={contact} className={`${button} mt-6`}>Request a Logistics Quote →</a></div>
         </section>
+        <p className="mx-auto max-w-6xl px-4 py-4 text-xs leading-6 text-zinc-500 sm:px-6">Service and case-study images are illustrative and may be AI-generated; they do not depict actual customer operations. The warehouse exterior is shown separately.</p>
       </main>
       <Footer />
     </div>
