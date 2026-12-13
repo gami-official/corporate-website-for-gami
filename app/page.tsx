@@ -34,7 +34,7 @@ const caseStudies = [
   {
     "id": "apparel",
     "industry": "アパレル販売事業者様",
-    "image": "/images/seo-case-apparel.webp",
+    "image": "/images/gami-pixel-case-apparel.webp",
     "alt": "帽子・衣類の梱包を表現したイメージ",
     "title": "届くまでの2日を、1日へ。",
     "summary": "大阪での仕分けと即日出荷を組み合わせ、お届けまでの時間を短縮しました。"
@@ -42,7 +42,7 @@ const caseStudies = [
   {
     "id": "distribution",
     "industry": "九州地方の事業者様",
-    "image": "/images/seo-case-distribution.webp",
+    "image": "/images/gami-pixel-case-distribution.webp",
     "alt": "大阪を拠点に各地へ届ける物流のイメージ",
     "title": "会社は九州地方に。物流拠点は大阪へ。",
     "summary": "主要な届け先に合わせて出荷拠点を見直し、配送リードタイムの課題を解消しました。"
@@ -50,7 +50,7 @@ const caseStudies = [
   {
     "id": "rice",
     "industry": "ふるさと納税返礼品を扱う食品事業者様",
-    "image": "/images/seo-case-rice.webp",
+    "image": "/images/gami-pixel-case-rice.webp",
     "alt": "お米の返礼品と発送用ダンボールのイメージ",
     "title": "返礼品を、もっと早く。待つ間の不安を減らす。",
     "summary": "大阪で作業・発送する体制に変え、寄附者様の安心と配送確認の負担軽減につなげています。"
@@ -58,7 +58,7 @@ const caseStudies = [
   {
     "id": "beauty",
     "industry": "美容関連事業者様",
-    "image": "/images/seo-case-beauty.webp",
+    "image": "/images/gami-pixel-case-beauty.webp",
     "alt": "美容商材を丁寧に梱包するイメージ",
     "title": "365日対応の、その先へ。相談と現場が近い物流。",
     "summary": "出荷できる日を増やし、素早いレスポンスと細かな提案で日々の運営を支えています。"
@@ -66,7 +66,7 @@ const caseStudies = [
   {
     "id": "inspection",
     "industry": "化粧品メーカー様",
-    "image": "/images/seo-case-inspection.webp",
+    "image": "/images/gami-pixel-case-inspection.webp",
     "alt": "手袋を着けて化粧品容器を検品するイメージ",
     "title": "急な検品にも、すぐ動く。品質と納期に向き合う。",
     "summary": "急ぎの容器検品を納期までに対応。現在も大阪と九州地方で検品を行っています。"
@@ -338,7 +338,7 @@ export default function HomePage() {
             <div tabIndex={0} aria-label="物流の改善事例" className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
               {caseStudies.map(item => (
                 <article id={`case-${item.id}`} key={item.id} className="w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border border-black/10 sm:w-[48%] lg:w-[32%]">
-                  <figure><img src={item.image} alt={item.alt} width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" /></figure>
+                  <figure><img src={item.image} alt={item.alt} width={1280} height={720} loading="lazy" decoding="async" className="aspect-video w-full object-contain" /></figure>
                   <div className="p-4 sm:p-5"><p className="text-xs font-bold text-amber-700">{item.industry}</p><h3 className="mt-2 text-lg font-bold leading-relaxed [word-break:auto-phrase]">{item.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-600">{item.summary}</p></div>
                 </article>
               ))}
