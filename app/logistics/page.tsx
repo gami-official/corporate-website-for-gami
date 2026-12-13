@@ -7,7 +7,7 @@ const pageTitle =
   "大阪の発送代行・EC物流・ギフト発送｜株式会社GAMI"
 
 const pageDescription =
-  "大阪府守口市の発送代行・EC物流。小ロット・単発・ギフト発送・小型商品の大量発送まで全国対応。条件が整えば最短当日から作業開始。物流費の見直し・相見積りもご相談ください。"
+  "大阪府守口市の発送代行・EC物流。小ロット・単発・ギフト発送・小型商品の大量発送まで全国対応。条件が整えば最短当日から作業開始。クリエイター・推し活グッズの短期発送、メーカー直納、オリジナル梱包、無料単価診断もご相談ください。"
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -96,13 +96,19 @@ const products = [
 ]
 
 const faqs = [
+  { question: "メーカーから直接納品できますか？", answer: "はい。入荷日・数量・発送先データ等を事前に確認し、メーカーからGAMIに直納できます。長期保管契約は不要です。" },
+  { question: "期間限定のグッズ販売でも依頼できますか？", answer: "はい。案件ごとの短期物流オペレーションをご提案します。専用体制の構築はオプションです。" },
+  { question: "自宅住所を購入者に知られずに発送できますか？", answer: "発送元・返品先としてGAMIの倉庫を利用するオプションをご相談いただけます。法定表示や配送会社の規定に従うため、完全な匿名性を保証するものではありません。" },
+  { question: "オリジナル印刷の段ボールも手配できますか？", answer: "はい。仕様・数量・納期を確認し、速やかに手配をご提案します。" },
+  { question: "保管だけでも依頼できますか？", answer: "GAMIは作業・発送を伴う物流を中心としています。保管のみの場合は適した倉庫をご紹介できる場合があります。" },
+  { question: "検品など1項目の単価だけでも診断できますか？", answer: "はい。現在の単価と作業条件から無料で診断します。契約や切り替えは不要です。" },
   { question: "少量の発送でもお願いできますか？", answer: "はい。段ボール数箱からでもご相談いただけます。毎日の発送だけでなく、単発のご依頼も歓迎します。" },
   { question: "急ぎですが、いつから作業できますか？", answer: "条件が整えば最短当日から作業を開始します。商品入荷・作業内容・希望納期を確認して対応可否をご案内します。" },
   { question: "検品やセット組みだけでも依頼できますか？", answer: "はい。発送や保管を伴わない作業だけのご相談も歓迎します。" },
   { question: "数量や予算が未定でも見積りできますか？", answer: "はい。分かる範囲の情報からご相談いただけます。条件を確認してお見積りをご案内します。" },
   { question: "現在の物流会社から切り替えたいのですが？", answer: "現在の作業内容・出荷量・費用などを確認し、在庫移管や発送体制の進め方をご提案します。" },
   { question: "物流会社からの外注依頼も可能ですか？", answer: "はい。繁忙期の作業、検品、梱包、スポット発送など、同業の企業様からもご相談いただけます。" },
-  { question: "大阪以外の会社でも依頼できますか？", answer: "はい。全国の企業様からご相談いただけます。商品の入荷方法や配送条件もご案内します。" },
+  { question: "大阪以外の会社でも依頼できますか？", answer: "はい。全国の企業・個人事業主・クリエイターからご相談いただけます。商品の入荷方法や配送条件もご案内します。" },
   {
     question: "単発の発送でも依頼できますか？",
     answer:
@@ -182,7 +188,7 @@ export default function LogisticsPage() {
               <span className="block text-amber-400">発送代行・EC物流</span>
               <span className="mt-3 block text-[0.65em]">早く返す。早く動く。</span>
             </h1>
-            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">小ロット・単発から継続出荷まで。<br />全国の企業様からご相談いただけます。</p>
+            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">小ロット・単発から継続出荷まで。<br />全国の企業・個人事業主・クリエイターからご相談いただけます。</p>
             <a href={contactHref} className={`${button} mt-5`}>無料相談・お見積り →</a>
           </div>
         </section>
@@ -293,6 +299,23 @@ export default function LogisticsPage() {
             <a href={contactHref} className={`${button} mt-5`}>物流のお悩みを相談する →</a>
           </div>
         </section>
+
+        <section id="creator" className="scroll-mt-24 bg-[#101010] py-12 text-white sm:py-16">
+          <div className={container}>
+            <p className="text-xs font-bold tracking-widest text-amber-400">CREATOR &amp; FAN BUSINESS LOGISTICS</p>
+            <h2 className={heading}>商品だけ、送ってください。<span className="block text-amber-400">あとはGAMIが動きます。</span></h2>
+            <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85">アーティスト・アイドル・作家・VTuber・インフルエンサー・SNS発のブランドへ。人気が出て発送に追われる前に、物流をお任せください。メーカーから直接納品し、長期保管を前提とせず、検品からファンへの発送まで対応します。</p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[["01","メーカー直納","自宅や事務所を経由せず、商品をGAMIへ。"],["02","案件別の物流体制","期間限定・イベント・クラウドファンディングも。専用オペレーションはオプション。"],["03","感動まで届ける","印刷段ボールの迅速な手配、ギフト包装、特典・メッセージ封入。箱を開ける瞬間まで考えます。"]].map(([n,t,d]) => <article key={n} className="rounded-xl border border-white/20 p-5"><p className="text-2xl font-bold text-amber-400">{n}</p><h3 className="mt-2 font-bold">{t}</h3><p className="mt-2 text-sm leading-7 text-white/80">{d}</p></article>)}
+            </div>
+            <div className="mt-5 rounded-xl border border-amber-400/40 p-5"><h3 className="font-bold text-amber-300">個人住所の公開を抑えたい方へ</h3><p className="mt-2 text-sm leading-7 text-white/85">発送元・返品先として当社倉庫を利用するオプションもご相談ください。法定表示や配送会社の規定、契約条件に沿って対応します。完全な匿名性を保証するものではありません。</p></div>
+            <p className="mt-5 text-xl font-bold">あなたは、作品をつくる。<span className="block text-amber-400">私たちは、感動を届ける。</span></p>
+            <p className="mt-2 text-xs leading-6 text-white/70">資材製造納期・作業開始日・発送条件は仕様、数量、入荷状況に応じて確認します。</p>
+            <a href="/company?inquiry=creator#contact" className={`${button} mt-5`}>グッズ発送・短期物流を相談する →</a>
+          </div>
+        </section>
+
+        <section id="cost-review" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14"><div className={container}><p className={label}>FREE COST REVIEW</p><h2 className={heading}>1つの単価から、無料診断。</h2><p className="mt-3 text-sm leading-7 text-zinc-700">現在の運賃・検品費・内職費・梱包費など、気になる1項目だけでも結構です。共有可能な見積書や単価と作業条件をもとに迅速に比較します。契約義務はありません。</p><a href="/company?inquiry=diagnosis#contact" className={`${button} mt-5`}>無料単価診断 →</a></div></section>
 
         {/* SHIPPING SIZE */}
         <section
