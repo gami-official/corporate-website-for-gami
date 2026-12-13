@@ -13,6 +13,7 @@ type Language = "ja" | "en"
 type ContactFormProps = { language?: Language }
 
 const inquiryTypes = [
+  { value: "専属窓口・専用物流オペレーションの相談", ja: "専属窓口・専用物流オペレーション（有料オプション）", en: "Dedicated logistics contact and tailored operations (paid option)" },
   { value: "クリエイター・グッズ発送の相談", ja: "クリエイター・推し活グッズ・期間限定物流", en: "Creator merchandise and project-based fulfillment" },
   { value: "物流・発送代行の相談", ja: "発送代行・EC物流", en: "Logistics and fulfillment" },
   { value: "シール貼り・セット組み・内職作業の相談", ja: "内職・流通加工・セット組み", en: "Labeling, kitting and assembly" },
@@ -268,6 +269,7 @@ export function ContactForm({
 
       gift: "ギフト梱包・発送の相談",
       creator: "クリエイター・グッズ発送の相談",
+      dedicated: "専属窓口・専用物流オペレーションの相談",
       inspection: "検品・品質チェックの相談",
       cost: "物流費・作業費の比較見積り",
       compare: "物流費・作業費の比較見積り",
@@ -425,7 +427,7 @@ export function ContactForm({
       <form
         onSubmit={handleSubmit}
         aria-busy={isSending}
-        className="min-w-0 rounded-3xl border border-black/10 bg-white p-5 sm:p-8"
+        className="min-w-0 rounded-3xl border border-black/10 bg-white p-4 sm:p-8"
       >
         <p className="mb-5 text-sm leading-7 text-zinc-600">
           {language === "ja" ? "小ロット・スポット歓迎。無料単価診断は1項目から、契約不要。数量・納期・予算が未定でもご相談いただけます。" : "Small orders, one-time projects and comparison quotes are welcome. Submit a free inquiry using only the required fields."}
@@ -555,6 +557,9 @@ export function ContactForm({
             </select>
           </div>
 
+          {inquiryType === "専属窓口・専用物流オペレーションの相談" && (
+            <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-7 text-zinc-800">{language === "ja" ? "専属窓口・専用オペレーションは有料オプションです。ご希望の業務範囲や体制、期間に合わせて個別にご提案します。ご相談・お見積りは無料です。" : "Dedicated support and tailored operations are paid options. Scope, staffing, duration and fees are agreed individually. Initial consultation and quotes are free."}</p>
+          )}
           <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4 text-sm leading-6">
             <input type="checkbox" name="urgency" value="最短対応希望 / Earliest available start" defaultChecked={false} className="mt-1 h-5 w-5 shrink-0 accent-amber-600" />
             <span>{language === "ja" ? "お急ぎの案件・最短対応希望（任意）" : "Urgent project / earliest available start (optional)"}</span>
