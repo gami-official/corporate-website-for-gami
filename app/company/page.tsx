@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const companyInfo = [
   { label: "会社名", value: "株式会社GAMI" },
-  { label: "代表", value: "代表取締役社長 Kazuhiro Fuchigami" },
+  { label: "代表", value: "代表取締役社長 淵上和博" },
   { label: "設立", value: "2025年6月17日" },
   {
     label: "主要事業",
@@ -244,88 +244,30 @@ export default function CompanyPage() {
         </section>
 
         {/* EXECUTIVE MESSAGES */}
-        <section id="team" className="scroll-mt-24 py-10 sm:py-14">
+        <section id="team" className="scroll-mt-24 bg-[#fbfaf7] py-12 sm:py-16">
           <div id="executive-messages" className="mx-auto max-w-5xl scroll-mt-24 px-4 sm:px-6">
             <p className="text-xs font-bold tracking-widest text-amber-700">OUR TEAM</p>
-            <p className="mt-2 text-sm font-bold text-zinc-600">役員紹介・メッセージ</p>
-            <h2 className="mt-3 text-3xl font-bold leading-[1.45] tracking-tight sm:text-4xl">
-              顔が見える、
-              <br />
-              物流パートナー。
-            </h2>
-
-            <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-600">
-              大切な商品を安心してお任せいただけるように。
-              GAMIは一つひとつのご相談に、人が向き合います。
-            </p>
-
+            <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">相談しやすく、<br />決断も、行動も早く。</h2>
+            <p className="mt-4 text-sm leading-8 text-zinc-600">最初のご相談から現場の対応まで。経営陣が連携し、お客様の物流課題に向き合います。</p>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
-                <div className="flex h-64 items-center justify-center bg-[#fafaf9] sm:h-80">
-                  <img
-                    src="/images/seo-team-kazuhiro.webp"
-                    alt="代表取締役社長 Kazuhiro Fuchigami"
-                    width={1024}
-                    height={1024}
-                    loading="lazy"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-
-                <div className="p-6">
-                  <p className="text-xs font-bold text-amber-700">
-                    代表取締役社長
-                  </p>
-
-                  <h3 className="mt-2 text-xl font-bold">
-                    Kazuhiro Fuchigami
-                  </h3>
-
-                  <p className="mt-4 text-base font-bold">
-                    小さなご相談にも、大きな責任を。
-                  </p>
-
-                  <p className="mt-3 text-sm leading-7 text-zinc-600">
-                    段ボール数箱の保管から大規模な発送案件まで、
-                    一つひとつのご依頼に真剣に向き合います。
-                    気軽に相談でき、安心して任せていただける会社を目指しています。
-                  </p>
-                </div>
-              </article>
-
-              <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
-                <div className="flex h-64 items-center justify-center bg-[#fafaf9] sm:h-80">
-                  <img
-                    src="/images/seo-team-mayu.webp"
-                    alt="専務取締役 Mayu Kotera"
-                    width={1024}
-                    height={1536}
-                    loading="lazy"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-
-                <div className="p-6">
-                  <p className="text-xs font-bold text-amber-700">
-                    専務取締役
-                  </p>
-
-                  <h3 className="mt-2 text-xl font-bold">
-                    Mayu Kotera
-                  </h3>
-
-                  <p className="mt-4 text-base font-bold">
-                    相談しやすさも、私たちのサービスです。
-                  </p>
-
-                  <p className="mt-3 text-sm leading-7 text-zinc-600">
-                    物流のご相談が初めてでも、
-                    まだ内容が決まっていなくても大丈夫です。
-                    お客様とのコミュニケーションを大切にしながら、
-                    最適な進め方を一緒に考えます。
-                  </p>
-                </div>
-              </article>
+              {[
+                { name: "Kazuhiro Fuchigami", role: "代表取締役社長", image: "/images/seo-team-kazuhiro.webp", height: 1024, title: "必要とされるなら、全国どこへでも。", paragraphs: ["お客様からご相談をいただいたら、まず動く。それが私の信条です。必要に応じて全国どこへでも直接お伺いし、お客様と顔を合わせてお打ち合わせします。国内にとどまらず、海外のお客様のもとへも足を運んでいます。", "小さな案件でも、大きな案件でも、向き合う姿勢は変わりません。コスト、納期、品質、現在の物流体制。経営者として責任を持って向き合い、迅速な判断と行動で解決を目指します。"], closing: "早く返す。早く動く。最後までやり切る。", link: "訪問・物流体制の相談をする" },
+                { name: "Mayu Kotera", role: "専務取締役", image: "/images/seo-team-mayu.webp", height: 1536, title: "どんな小さなお悩みも、まずは私に。", paragraphs: ["「こんなことまで相談してもいいのかな？」と思うようなことでも、遠慮なくお聞かせください。お客様からは物流に限らず、日々のお仕事や事業のお悩みをお聞きすることもよくあります。物流のご依頼が初めての方、数量や予算が未定の方も歓迎します。", "お客様とGAMIをつなぐ最初の窓口として、相談しやすさとレスポンスの早さを大切にしています。まずはお話を丁寧にお聞きし、代表や現場と速やかに連携します。すぐに答えが出ないことも、一緒に考え、できることから動いていきます。"], closing: "相談してよかった。頼んでよかった。", link: "小さなお悩みから相談する" },
+              ].map((person) => (
+                <article key={person.name} className="flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
+                  <div className="flex h-64 items-center justify-center bg-[#fafaf9] sm:h-80">
+                    <img src={person.image} alt={`${person.role} ${person.name}のイラスト`} width={1024} height={person.height} loading="lazy" className="h-full w-full object-contain" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-7">
+                    <p className="text-xs font-bold text-amber-700">{person.role}</p>
+                    <h3 className="mt-2 text-2xl font-bold">{person.name}</h3>
+                    <p className="mt-5 text-xl font-bold leading-relaxed">{person.title}</p>
+                    {person.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-sm leading-8 text-zinc-700">{paragraph}</p>)}
+                    <p className="mt-5 border-l-2 border-amber-500 pl-3 text-base font-bold leading-7">{person.closing}</p>
+                    <div className="mt-auto pt-6"><a href="#contact" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-amber-500 px-4 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400">{person.link} →</a></div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
