@@ -55,7 +55,7 @@ const recruitmentLinks = [
 ]
 
 const linkClass =
-  "group flex min-h-[44px] min-w-0 items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-3 text-xs font-medium leading-5 text-zinc-300 transition hover:border-amber-500/60 hover:bg-amber-500/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 sm:text-sm"
+  "group flex min-h-[44px] min-w-0 items-center justify-between gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-medium leading-5 text-zinc-300 transition hover:border-amber-500/60 hover:bg-amber-500/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500 sm:text-sm"
 
 const primaryButton =
   "flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-amber-500 px-5 py-4 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
@@ -87,20 +87,20 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0c0c0c] text-white">
 
-      <div className="mx-auto max-w-6xl px-4 pb-7 pt-10 sm:px-6 sm:pt-16">
+      <div className="mx-auto max-w-6xl px-4 pb-7 pt-7 sm:px-6 sm:pt-16">
 
         {/* CONTACT CTA */}
         {!hideContact && (
         <section
           aria-labelledby="footer-contact-heading"
-          className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-zinc-950 p-5 sm:p-9"
+          className="relative overflow-hidden rounded-2xl border border-amber-500/30 bg-zinc-950 p-4 sm:p-9"
         >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-amber-500/10 blur-3xl"
           />
 
-          <div className="relative grid gap-7 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div className="relative grid gap-4 lg:grid-cols-[1.2fr_1fr] lg:items-center">
 
             <div>
               <p className="text-[11px] font-bold tracking-[0.2em] text-amber-400">
@@ -222,7 +222,7 @@ export function Footer() {
         )}
 
         {/* FOOTER MAIN CONTENT */}
-        <div className="mt-8 grid gap-9 border-t border-white/10 pt-9 lg:grid-cols-[0.95fr_1.4fr_0.8fr] lg:gap-8">
+        <div className="mt-6 grid gap-6 border-t border-white/10 pt-6 lg:grid-cols-[0.95fr_1.4fr_0.8fr] lg:gap-8">
 
           {/* COMPANY INFORMATION */}
           <section className="min-w-0">
@@ -343,7 +343,7 @@ export function Footer() {
                 : "物流サービス"}
             </p>
 
-            <ul className="mt-4 grid grid-cols-2 gap-2">
+            <ul className="mt-4 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
 
               {currentServiceLinks.map((link) => (
                 <li
@@ -390,7 +390,7 @@ export function Footer() {
                 : "サイト案内"}
             </p>
 
-            <ul className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-1">
+            <ul className="mt-4 grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 lg:grid-cols-1">
 
               {currentMenuLinks.map((link) => (
                 <li
