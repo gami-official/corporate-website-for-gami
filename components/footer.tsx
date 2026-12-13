@@ -6,7 +6,7 @@ import { useState } from "react"
 const serviceLinks = [
   { href: "/logistics", label: "発送代行・EC物流" },
   { href: "/naishoku", label: "内職・検品・流通加工" },
-  { href: "/#gifts", label: "ギフト発送・セット組み" },
+  { href: "/gift", label: "ギフト発送・セット組み" },
   { href: "/#spot", label: "小ロット・スポット案件" },
   { href: "/#warehouse", label: "保管・在庫管理" },
   { href: "/danbo", label: "段ボール・梱包資材" },
