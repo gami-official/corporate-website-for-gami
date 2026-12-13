@@ -162,7 +162,7 @@ const priceFields = [
     "name": "current_price",
     "ja": "現在の料金・単価（分かれば）",
     "en": "Current fee or unit price, if available",
-    "placeholderJa": "例：1便50,000円／1個30円／月20万円",
+    "placeholderJa": "例：60サイズ500円／検品1個30円／月20万円",
     "placeholderEn": "e.g. JPY 50,000/trip, 30/item or 200,000/month"
   },
   {
@@ -244,10 +244,12 @@ export function ContactForm({
   const id = useId()
   const sendingRef = useRef(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submittedComparison, setSubmittedComparison] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [error, setError] = useState("")
   const t = copy[language]
   const [inquiryType, setInquiryType] = useState("")
+  const isComparisonQuote = inquiryType === "物流費・作業費の比較見積り" || inquiryType === "物流会社の切り替え相談"
   const isCardboardQuote = inquiryType === "ダンボール単体のお見積り"
   const isTransportQuote = inquiryType === "全国チャーター・輸送費のお見積り"
   const isBeautyQuote = inquiryType === "化粧品・美容商材の検品・セット組み"
@@ -373,6 +375,7 @@ export function ContactForm({
         // Analytics failure must not change a confirmed submission.
       }
 
+      setSubmittedComparison(isComparisonQuote)
       setSubmitted(true)
       form.reset()
       setInquiryType("")
@@ -400,6 +403,13 @@ export function ContactForm({
         <p className="mt-4 text-sm leading-7 text-zinc-600">
           {t.successDescription}
         </p>
+        {language === "ja" && submittedComparison && (
+          <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-left text-sm leading-7">
+            <p className="font-bold">比較用の資料をお持ちでしたら、メールでお送りください。</p>
+            <p className="mt-2">フォームと同じ会社名・お名前を記載し、共有可能な見積書・請求書・単価表を添付してください。機密情報・個人情報は伏せてください。</p>
+            <a href="mailto:info@gamigami.email?subject=物流費の比較見積り資料" className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-amber-500 px-5 py-2 font-bold text-zinc-950">資料をメールで送る →</a>
+          </div>
+        )}
 
       </div>
     )
@@ -609,9 +619,9 @@ export function ContactForm({
             </details>
           )}
 
-          <details key={inquiryType} className="rounded-2xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5">
+          <details key={inquiryType} open={isComparisonQuote ? true : undefined} className="rounded-2xl border border-black/10 bg-[#fafaf9] p-4 sm:p-5">
             <summary className="cursor-pointer text-sm font-bold leading-7">{language === "ja" ? "現在の料金・希望予算を伝える（任意）＋" : "Share current pricing or a target budget (optional) +"}</summary>
-            <p className="mt-3 text-sm leading-7 text-zinc-600">{language === "ja" ? "他社様のお見積りや現在の料金をもとに、比較してご提案することも可能です。" : "This helps us prepare a comparable quote. Share current pricing or a target only if comfortable. You can request a quote without providing either."}</p>
+            <p className="mt-3 text-sm leading-7 text-zinc-600">{language === "ja" ? "現在の単価を先にお知らせいただければ、速やかに比較を開始します。見積書がなくても単価だけでご相談いただけます。数量・作業範囲・税区分・運賃など、分かる範囲でお知らせください。" : "This helps us prepare a comparable quote. Share current pricing or a target only if comfortable. You can request a quote without providing either."}</p>
             <div className="mt-4 grid min-w-0 gap-5 sm:grid-cols-2">
               {priceFields.filter(field => !isCardboardQuote || field.name !== "current_price").map(field => (
                 <div key={field.name} className="min-w-0">
@@ -620,6 +630,13 @@ export function ContactForm({
                 </div>
               ))}
             </div>
+            {language === "ja" && isComparisonQuote && (
+              <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-zinc-800">
+                <p className="font-bold">見積書・請求書・単価表をお持ちの方へ</p>
+                <p className="mt-2">フォーム送信後、同じ会社名・お名前を記載して info@gamigami.email へ資料を添付してお送りください。共有可能な資料のみで結構です。機密情報・個人情報は伏せてください。</p>
+                <p className="mt-2">資料の送付は任意です。比較見積りだけでも歓迎します。</p>
+              </div>
+            )}
           </details>
 
           <div>
