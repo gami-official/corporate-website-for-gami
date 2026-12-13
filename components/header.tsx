@@ -8,13 +8,14 @@ const japaneseNavLinks = [
   { href: "/naishoku", label: "内職・検品" },
   { href: "/gift", label: "ギフト発送" },
   { href: "/danbo", label: "梱包資材" },
-  { href: "/#case-studies", label: "導入事例" },
+  { href: "/company?inquiry=diagnosis#contact", label: "無料単価診断" },
   { href: "/company", label: "会社概要" },
 ]
 const internationalNavLinks = [
   { href: "/international", label: "HOME" },
   { href: "/international#services", label: "SERVICES" },
   { href: "/international#why-gami", label: "WHY GAMI" },
+  { href: "/international/contact?inquiry=diagnosis", label: "FREE COST REVIEW" },
   { href: "/international#faq", label: "FAQ" },
 ]
 export function Header() {
@@ -54,7 +55,7 @@ export function Header() {
     setIsOpen(false)
   }
   function isActive(href: string) {
-    if (href.includes("#")) return false
+    if (href.includes("#") || href.includes("?")) return false
     if (href === "/") return pathname === "/"
     if (href === "/international") {
       return pathname === "/international"
@@ -244,8 +245,8 @@ export function Header() {
                   </p>
                   <p className="mt-1 text-[10px] text-white/65">
                     {isInternational
-                      ? "Small-lot storage"
-                      : "小ロット保管"}
+                      ? "Fulfillment storage"
+                      : "物流に伴う保管"}
                   </p>
                 </div>
                 <div className="text-center">
@@ -278,7 +279,7 @@ export function Header() {
             <p className="mt-3 text-center text-[11px] leading-6 text-zinc-500">
               {isInternational
                 ? "One-time projects and ongoing fulfillment are welcome."
-                : "小ロット・スポット・相見積り歓迎。詳細が未定でもご相談ください。"}
+                : "小ロット・スポット歓迎。単価1項目から無料診断します。"}
             </p>
             {/* MOBILE MENU LINKS */}
             <ul className="mt-5 space-y-2">
@@ -338,7 +339,7 @@ export function Header() {
                       label: "ギフト発送",
                     },
                     {
-                      href: "/company#contact",
+                      href: "/company?inquiry=spot#contact",
                       label: "急ぎの案件を相談",
                     },
                     {
@@ -352,6 +353,14 @@ export function Header() {
                     {
                       href: "/danbo",
                       label: "段ボール見積り",
+                    },
+                    {
+                      href: "/logistics#creator",
+                      label: "クリエイター物流",
+                    },
+                    {
+                      href: "/#case-studies",
+                      label: "導入事例",
                     },
                   ].map((item) => (
                     <a
