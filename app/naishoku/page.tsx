@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer"
 import { MetricsBar } from "@/components/metrics-bar"
 
 const pageTitle = "大阪の内職外注・検品代行・流通加工・セット組み｜株式会社GAMI"
-const pageDescription = "大阪府守口市の株式会社GAMI。内職外注・検品代行・袋詰め・シール貼り・セット組み・ギフト梱包に対応。作業のみ、スポット、継続、大量案件も全国からご相談いただけます。条件が整えば最短当日から作業開始。"
+const pageDescription = "大阪府守口市の株式会社GAMI。内職外注・検品代行・袋詰め・シール貼り・セット組み・ギフト梱包に対応。作業のみ、スポット、継続、大量案件も全国からご相談いただけます。条件が整えば最短当日から作業開始。内職・検品・流通加工の単価1項目から無料診断。"
 const image = "/images/seo-section-logistics-team.webp"
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -17,6 +17,7 @@ const container = "mx-auto max-w-6xl px-4 sm:px-6"
 const label = "text-xs font-bold tracking-widest text-amber-700"
 const heading = "mt-3 text-[clamp(1.5rem,4.5vw,2.4rem)] font-bold leading-[1.5] tracking-tight [overflow-wrap:break-word]"
 const button = "inline-flex min-h-[48px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+const diagnosisHref = "/company?inquiry=diagnosis#contact"
 const contactHref = "/company?inquiry=naishoku#contact"
 const workItems = [
   { title: "商品検品・仕分け", en: "INSPECTION", image: "/images/seo-case-inspection.webp", text: "外観・傷・汚れ・数量・品番・付属品の確認、良品と不良品の仕分け。" },
@@ -26,7 +27,7 @@ const workItems = [
   { title: "ギフト梱包", en: "GIFT PACKING", image: "/images/gami-gift-packing.webp", text: "季節ギフト・記念品・販促品の詰め合わせ、包装、カード封入。" },
   { title: "大量内職・短期作業", en: "BULK OPERATIONS", image: "/images/seo-section-japan-fulfillment.webp", text: "発売前や繁忙期の作業。協力会社との連携も含めて体制を検討します。" },
 ]
-const products = ["アパレル・帽子", "アクセサリー・雑貨", "化粧品・美容商材", "キャラクターグッズ", "トレーディングカード", "ノベルティ・販促品", "ギフト・限定セット", "小型EC商品"]
+const products = ["アパレル・帽子", "アクセサリー・雑貨", "化粧品・美容商材", "キャラクターグッズ", "トレーディングカード", "ノベルティ・販促品", "ギフト・限定セット", "小型EC商品", "アーティスト・推し活グッズ", "クリエイター・SNS発ブランド"]
 const faqs = [
   ["段ボール数箱の少量でも依頼できますか？", "はい。小ロットからご相談いただけます。作業内容・数量を確認してお見積りします。"],
   ["1回限りのスポット作業でも大丈夫ですか？", "はい。単発・短期・繁忙期だけの外注も歓迎します。"],
@@ -34,7 +35,10 @@ const faqs = [
   ["作業だけでも依頼できますか？", "はい。保管や発送を伴わない検品・袋詰め・セット組みなども歓迎します。"],
   ["数量や仕様が未定でも相談できますか？", "はい。計画段階でもご相談いただけます。必要な情報を一緒に整理します。"],
   ["見積りだけ、他社との比較だけでも大丈夫ですか？", "はい。無料でお見積りします。他社様のお見積りをお持ちの場合は、条件を確認して比較できるご提案をします。"],
-  ["大量案件にも対応できますか？", "数万個以上の案件も作業内容・納期に応じて体制を検討します。"],
+  ["検品や内職の単価1項目だけでも診断できますか？", "はい。現在の単価・数量・作業内容を分かる範囲でお知らせください。無料で見直しのポイントをご提案します。契約義務はありません。"],
+  ["メーカーから直接納品できますか？", "はい。事前に入荷条件を確認したうえで、製造元から直接納品し、検品・加工・発送までご相談いただけます。長期保管契約は不要です。"],
+  ["クリエイターの限定グッズやイベント商品も依頼できますか？", "はい。袋詰め・特典封入・セット組み・オリジナル梱包など、案件単位でご相談いただけます。"],
+  ["大量案件にも対応できますか？", "数万個以上の案件も作業内容・納期に応じ、近隣・全国の提携拠点を含めて体制を検討します。"],
   ["物流会社からの作業外注も可能ですか？", "はい。人員不足や繁忙期の作業外注、既存委託先の切り替え相談も歓迎します。"],
   ["大阪以外からも依頼できますか？", "はい。全国の企業様からご相談いただけます。商品の搬入・納品方法もご相談ください。"],
   ["作業後に発送もお願いできますか？", "はい。保管・梱包・発送まで一括でご相談いただけます。"],
@@ -76,7 +80,7 @@ export default function NaishokuPage() {
             <p className="text-xs font-bold tracking-widest text-amber-400">SPEED &amp; FLEXIBILITY</p>
             <h2 className="mt-3 text-3xl font-bold leading-relaxed sm:text-4xl">早く返す。<span className="block text-amber-400 sm:inline">早く動く。</span></h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
-              {[["迅速なレスポンス", "急なご相談にも速やかに対応。"], ["スピーディーなお見積り", "作業条件を確認し、迅速にご提案。"], ["最短当日から作業開始", "条件が整えば、ご依頼当日から作業します。"]].map(([title, text]) => (
+              {[["迅速なレスポンス", "急なご相談にも速やかに対応。"], ["スピーディーなお見積り", "作業条件を確認し、迅速にご提案。"], ["最短当日から作業開始", "条件が整えば、ご依頼当日から作業します。経営層と現場が連携し、迅速に判断します。"]].map(([title, text]) => (
                 <article key={title} className="rounded-xl border border-white/20 p-4"><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{text}</p></article>
               ))}
             </div>
@@ -104,11 +108,30 @@ export default function NaishokuPage() {
             <a href={contactHref} className={`${button} mt-5 w-full sm:w-auto`}>作業について相談する →</a>
           </div>
         </section>
+        <section id="unit-diagnosis" className="scroll-mt-24 bg-zinc-950 py-12 text-white sm:py-16">
+          <div className={container}>
+            <p className="text-xs font-bold tracking-widest text-amber-400">FREE UNIT COST REVIEW</p>
+            <h2 className={heading}><span className="block">たった1円と考えるか。</span><span className="block text-amber-400">年間120万円と考えるか。</span></h2>
+            <p className="mt-4 max-w-2xl text-sm leading-8 text-zinc-300">検品・袋詰め・シール貼り・セット組みなど、1つの作業単価から無料で診断します。現在の単価と作業内容、数量をお知らせください。共有可能な見積書があれば、すぐに比較に着手します。</p>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {[["1円", "1個あたりの単価差"], ["10万個", "月間作業数量"], ["120万円", "年間のコスト差"]].map(([value, text]) => <div key={value} className="rounded-xl border border-white/20 p-4"><p className="text-2xl font-bold text-amber-400 sm:text-3xl">{value}</p><p className="mt-2 text-xs text-zinc-300">{text}</p></div>)}
+            </div>
+            <p className="mt-3 text-xs leading-6 text-zinc-400">※月10万個×1円×12ヶ月の試算。実際の削減額を保証するものではありません。</p>
+            <p className="mt-5 text-sm leading-8 text-zinc-300">現在の条件が適切なら継続をおすすめします。価格だけでなく品質・納期・作業条件も確認します。契約や委託先の変更は不要です。</p>
+            <a href={diagnosisHref} className={`${button} mt-5 w-full sm:w-auto`}>無料単価診断を依頼する →</a>
+          </div>
+        </section>
+        <section id="creator" className="scroll-mt-24 bg-white py-12 sm:py-16">
+          <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
+            <ServiceImage src="/images/gami-kitting.webp" alt="グッズのセット組み作業イメージ" />
+            <div><p className={label}>CREATOR &amp; FAN GOODS</p><h2 className={heading}>作品づくりに集中してください。</h2><p className="mt-4 text-sm leading-8 text-zinc-600">アーティスト・作家・アイドル・クリエイターの限定グッズも、1案件から。メーカー直納、検品、特典封入、セット組み、印刷段ボールの手配、発送までご相談いただけます。箱を開ける瞬間の感動まで考えます。</p><a href="/company?inquiry=creator#contact" className={`${button} mt-5 w-full sm:w-auto`}>グッズ作業・発送を相談する →</a></div>
+          </div>
+        </section>
         <section id="products" className="scroll-mt-24 py-12 sm:py-16">
           <div className={container}>
             <p className={label}>PRODUCTS</p><h2 className={heading}>主な取扱商品</h2>
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">{products.map(item => <div key={item} className="rounded-lg border border-black/10 bg-white p-3 text-sm font-semibold leading-6">{item}</div>)}</div>
-            <p className="mt-4 text-sm leading-7 text-zinc-600">メーカー・EC事業者・商社・広告代理店・物流会社など、法人・事業者様向けのサービスです。</p>
+            <p className="mt-4 text-sm leading-7 text-zinc-600">メーカー・EC事業者・商社・広告代理店・物流会社など、法人・個人事業主・クリエイターなど、事業者様向けのサービスです。</p>
           </div>
         </section>
         <section id="cosmetics" className="scroll-mt-24 bg-white py-12 sm:py-16">
@@ -120,7 +143,7 @@ export default function NaishokuPage() {
         <section className="scroll-mt-24 py-12 sm:py-16">
           <div className={container}>
             <div>
-              <article id="fulfillment" className="scroll-mt-24 rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>FULFILLMENT</p><h2 className="mt-3 text-xl font-bold">作業後、そのまま発送。</h2><p className="mt-3 text-sm leading-7 text-zinc-600">商品を別の拠点に移さず、保管・梱包・全国への発送まで一括でご相談いただけます。</p><a href="/logistics" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">発送代行・EC物流 →</a></article>
+              <article id="fulfillment" className="scroll-mt-24 rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>FULFILLMENT</p><h2 className="mt-3 text-xl font-bold">作業後、そのまま発送。</h2><p className="mt-3 text-sm leading-7 text-zinc-600">メーカーから直接納品し、検品・加工・梱包・発送まで一括でご相談いただけます。必要な期間の保管にも対応し、長期保管契約は不要です。</p><a href="/logistics" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">発送代行・EC物流 →</a></article>
             </div>
             <p id="photography" className="mt-3 scroll-mt-24 text-xs leading-6 text-zinc-500">商品写真撮影などの付帯業務も、内容に応じてご相談いただけます。</p>
             <p id="international" className="mt-4 scroll-mt-24 text-sm leading-7 text-zinc-600">輸入後の商品検品や日本語ラベル貼付もご相談いただけます。許認可が必要な工程は条件を確認します。</p>
