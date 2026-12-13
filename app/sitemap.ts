@@ -21,6 +21,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
 
+    // 発送代行・EC物流
+    {
+      url: `${baseUrl}/logistics`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+
     // 内職・検品・流通加工
     {
       url: `${baseUrl}/naishoku`,
@@ -28,18 +35,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
 
-    // 発送代行・EC物流・ギフト発送
+    // ギフト発送・セット組み
     {
-      url: `${baseUrl}/logistics`,
+      url: `${baseUrl}/gift`,
       changeFrequency: "weekly",
       priority: 0.9,
     },
 
-    // 倉庫保管・小ロット保管
+    // 段ボール・梱包資材
     {
-      url: `${baseUrl}/warehouse`,
-      changeFrequency: "weekly",
-      priority: 0.9,
+      url: `${baseUrl}/danbo`,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
 
     // 国際物流・海外企業向け英語ページ
@@ -50,13 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: {
         languages: languageAlternates,
       },
-    },
-
-    // 段ボール・梱包資材
-    {
-      url: `${baseUrl}/danbo`,
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
 
     // 会社概要・物流お問い合わせ
