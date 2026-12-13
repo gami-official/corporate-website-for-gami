@@ -7,6 +7,7 @@ const japaneseNavLinks = [
   { href: "/logistics", label: "発送・EC物流" },
   { href: "/naishoku", label: "内職・検品" },
   { href: "/gift", label: "ギフト発送" },
+  { href: "/creator", label: "グッズ物流" },
   { href: "/danbo", label: "梱包資材" },
   { href: "/company?inquiry=diagnosis#contact", label: "無料単価診断" },
   { href: "/company", label: "会社概要" },
@@ -28,7 +29,7 @@ export function Header() {
     : japaneseNavLinks
   const contactHref = isInternational
     ? "/international/contact"
-    : "/company#contact"
+    : pathname === "/creator" ? "/company?inquiry=creator#contact" : "/company#contact"
   const contactLabel = isInternational
     ? "CONTACT US"
     : "ご相談・お見積り"
@@ -355,7 +356,7 @@ export function Header() {
                       label: "段ボール見積り",
                     },
                     {
-                      href: "/logistics#creator",
+                      href: "/creator",
                       label: "クリエイター物流",
                     },
                     {
