@@ -25,7 +25,7 @@ const labelDark =
   "text-[11px] font-bold tracking-[0.18em] text-amber-400"
 
 const heading =
-  "mt-3 text-[clamp(1.55rem,5.5vw,2.5rem)] font-bold leading-[1.45] tracking-tight [text-wrap:balance] [word-break:auto-phrase]"
+  "mt-3 text-[clamp(1.375rem,5.2vw,2.5rem)] font-bold leading-[1.45] tracking-tight [text-wrap:balance] [word-break:auto-phrase]"
 
 const button =
   "inline-flex min-h-[50px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400"
@@ -74,6 +74,7 @@ const caseStudies = [
 ]
 
 const homeFaq = [
+  {q: "専属の物流窓口を依頼できますか？", a: "はい。有料オプションとして専属窓口やブランド別の物流オペレーションをご提案します。対応範囲・費用は個別にご相談ください。"},
   {q: "単価1項目だけでも無料診断できますか？", a: "はい。内職・検品・流通加工・運賃など、現在の単価と作業内容をお知らせください。契約義務はありません。"},
   {q: "保管だけの依頼はできますか？", a: "当社は作業・発送に伴う保管を中心としています。保管のみの場合は、条件に合う他の倉庫をご紹介できる場合があります。"},
   {q: "少量の商品でも依頼できますか？", a: "はい。段ボール数箱からでもご相談ください。物流作業・発送に伴う保管は1坪からご相談いただけます。"},
@@ -137,7 +138,7 @@ export default function HomePage() {
         <section id="speed" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
           <div className={container}>
             <p className={labelDark}>GAMI SPEED RESPONSE</p>
-            <h2 className={heading}><span className="block sm:inline">規模より、機動力。</span><span className="block sm:inline">設備より、成果。</span></h2>
+            <h2 className={heading}><span className="block sm:inline-block">規模より、機動力。</span><span className="block sm:inline-block">設備より、成果。</span></h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[
                 ["01", "迅速なレスポンス", "ご相談を受けたら、現場と速やかに共有します。"],
@@ -167,7 +168,7 @@ export default function HomePage() {
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               <article className="rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
                 <p className={labelDark}>自社で物流を行っている企業様へ</p>
-                <h3 className="mt-3 text-2xl font-bold leading-relaxed">その仕事、<br />御社がやる必要がありますか？</h3>
+                <h3 className="mt-3 text-2xl font-bold leading-relaxed">その仕事、<br /><span className="block">御社がやる必要が</span><span className="block">ありますか？</span></h3>
                 <p className="mt-4 text-sm leading-8 text-white/85">開梱、検品、セット組み、ギフト包装、梱包、送り状作成、運賃交渉、荷物の持ち込み、配送会社との調整。既存の社員が行えば追加の外注費はかかりません。しかし、その時間も人材も場所も無料ではありません。</p>
                 <p className="mt-4 text-lg font-bold leading-relaxed text-amber-300">社員の時間を、もっと売上を生む仕事へ。<br />オフィスを、新しい仕事が生まれる場所へ。</p>
                 <p className="mt-3 text-sm leading-7 text-white/85">注文が増えるたびに人員やスペースを増やす前に、物流はプロへ。営業・商品開発・販路拡大に集中できる体制を考えませんか。</p>
@@ -186,7 +187,7 @@ export default function HomePage() {
             </div>
             <div className="mt-6 rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
               <p className={labelDark}>DECISION FOR THE FUTURE</p>
-              <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl"><span className="block">これまでの<span className="block sm:inline">お付き合いも大切に。</span></span><span className="mt-2 block text-amber-300">これからの未来は、<span className="block sm:inline">もっと大切に。</span></span></h3>
+              <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl"><span className="block">これまでの<span className="block sm:inline-block">お付き合いも大切に。</span></span><span className="mt-2 block text-amber-300">これからの未来は、<span className="block sm:inline-block">もっと大切に。</span></span></h3>
               <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85 sm:text-base">長年のお付き合い、信頼関係、これまでの経緯。その大切さは私たちも経営者として十分に理解しています。しかし、社員や仲間を守り、会社を成長させることが最優先ではないでしょうか。現状維持が最善とは限りません。物流の見直しで、社員への還元や新たな事業への投資という選択肢を広げましょう。</p>
             </div>
             <h3 className="mt-9 text-xl font-bold sm:text-2xl">物流を任せ、経営資源を取り戻す。<span className="block text-sm mt-2 text-amber-800">5つの経営メリット</span></h3>
@@ -216,14 +217,14 @@ export default function HomePage() {
             <h2 className={heading}>GAMIの物流サービス</h2>
             <div className="mt-7 grid gap-5 md:grid-cols-3">
               {[
-                { id: "fulfillment", number: "02", title: "発送代行・EC物流", image: "gami-ec-shipping.webp", text: "日々のEC出荷から小型商品の大量発送まで。ピッキング・梱包・送り状作成をお任せください。", detail: "ネコポス・ゆうパケット・60〜100サイズを中心に対応。", href: "/logistics", quote: "logistics", action: "発送費を見積もる" },
-                { id: "inspection", number: "04", title: "内職・検品・流通加工", image: "seo-case-inspection.webp", text: "検品・袋詰め・封入・シール貼り・タグ付け。保管や発送を伴わない作業だけのご依頼も歓迎します。", detail: "スポット・短期・継続案件に対応。", href: "/naishoku", quote: "naishoku", action: "作業費・納期を相談する" },
-                { id: "gifts", number: "09", title: "ギフト発送・セット組み", image: "gami-gift-packing.webp", text: "季節ギフト・記念品・ノベルティ・限定商品などの詰め合わせ、包装、個別発送。", detail: "仕様・資材・納期に合わせてご提案。", href: "/gift", quote: "gift", action: "ギフト梱包を相談する" },
+                { id: "fulfillment", number: "02", title: "発送代行・EC物流", image: "gami-pixel-ec-shipping.webp", text: "日々のEC出荷から小型商品の大量発送まで。ピッキング・梱包・送り状作成をお任せください。", detail: "ネコポス・ゆうパケット・60〜100サイズを中心に対応。", href: "/logistics", quote: "logistics", action: "発送費を見積もる" },
+                { id: "inspection", number: "04", title: "内職・検品・流通加工", image: "gami-pixel-naishoku.webp", text: "検品・袋詰め・封入・シール貼り・タグ付け。保管や発送を伴わない作業だけのご依頼も歓迎します。", detail: "スポット・短期・継続案件に対応。", href: "/naishoku", quote: "naishoku", action: "作業費・納期を相談する" },
+                { id: "gifts", number: "09", title: "ギフト発送・セット組み", image: "gami-pixel-gift-v2.webp", text: "季節ギフト・記念品・ノベルティ・限定商品などの詰め合わせ、包装、個別発送。", detail: "仕様・資材・納期に合わせてご提案。", href: "/gift", quote: "gift", action: "ギフト梱包を相談する" },
               ].map(item => (
                 <article id={item.id} key={item.id} className="scroll-mt-24 overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]">
                   <span id={`service-${item.number}`} className="block scroll-mt-24" />
                   {item.id === "inspection" && <span id="service-03" className="block scroll-mt-24" />}
-                  {item.image && <figure><img src={`/images/${item.image}`} alt={`${item.title}の参考イメージ`} width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full object-cover" /></figure>}
+                  {item.image && <figure><img src={`/images/${item.image}`} alt={`${item.title}を表現したドット絵`} width={1280} height={720} loading="lazy" decoding="async" className="h-auto w-full" /></figure>}
                   <div className="p-5 sm:p-6">
                     <h3 className="text-xl font-bold leading-relaxed [word-break:auto-phrase]">{item.title}</h3>
                     <p className="mt-3 text-sm leading-7 text-zinc-700">{item.text}</p>
@@ -247,9 +248,9 @@ export default function HomePage() {
         <section id="creator" className="scroll-mt-24 bg-[#fbfaf7] py-10 sm:py-14">
           <div className={container}>
             <p className={label}>CREATOR &amp; FAN BUSINESS</p>
-            <h2 className={heading}><span className="block sm:inline">人気が出ることを、</span><span className="block sm:inline">恐れないでください。</span></h2>
+            <h2 className={heading}><span className="block sm:inline-block">人気が出ることを、</span><span className="block sm:inline-block">恐れないでください。</span></h2>
             <div className="mt-5 grid items-center gap-5 md:grid-cols-2">
-              <img src="/images/gami-pixel-team.webp" alt="GAMIの役員を描いたドット絵イラスト" width={1440} height={720} loading="lazy" decoding="async" className="aspect-[2/1] w-full rounded-xl object-cover" />
+              <img src="/images/gami-pixel-creator-v3.webp" alt="グッズの検品・梱包・発送を表現したドット絵" width={1280} height={720} loading="lazy" decoding="async" className="h-auto w-full rounded-xl " />
               <div><p className="text-lg font-bold">商品だけ、GAMIへ。</p><p className="mt-3 text-sm leading-7 text-zinc-700">アーティスト・アイドル・作家・クリエイター・SNS発ブランドの皆様へ。メーカー直納、期間限定の物流、印刷段ボール、検品・梱包・発送まで。個人住所の公開を抑える発送方法もオプションでご相談いただけます。</p><p className="mt-3 font-bold"><span className="block">あなたは、作品をつくる。</span><span className="block">私たちは、感動を届ける。</span></p><a href="/logistics#creator" className={`${button} mt-4`}>グッズ物流の詳細を見る →</a></div>
             </div>
           </div>
@@ -259,17 +260,22 @@ export default function HomePage() {
           <div className={container}>
             <p className={labelDark}>GAMI OSAKA BASE</p>
             <h2 className={heading}><span className="block">倉庫を借りずに、</span><span className="block text-amber-300">物流拠点を持つ。</span></h2>
+            <div className="mt-5 grid gap-5 md:grid-cols-2 md:items-center">
+              <img src="/images/gami-pixel-dedicated-operation.webp" alt="専属窓口と物流オペレーションを表現したドット絵" width={1280} height={720} loading="lazy" decoding="async" className="h-auto w-full rounded-xl " />
+              <div className="min-w-0">
             <p className="mt-4 max-w-2xl text-sm leading-7 text-white/85">クリエイターも、EC事業者も。GAMI OSAKA BASEをブランドの物流拠点としてご活用いただけます。</p>
             <h3 className="mt-6 text-xl font-bold"><span className="block">専属の窓口と、</span><span className="block">専用オペレーション。</span></h3>
             <p className="mt-3 text-sm leading-7 text-white/85">有料オプションとして、専属窓口・ブランド別の物流オペレーションをご提案します。発送元や返品先としての住所利用も、契約条件・配送会社の規定に応じてご相談いただけます。</p>
             <a href="/company?inquiry=creator#contact" className={`${button} mt-5`}>専属物流体制を相談する →</a>
+              </div>
+            </div>
           </div>
         </section>
 
         <section id="welcome" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14">
           <div className={container}>
             <p className={label}>WELCOME TO GAMI</p>
-            <h2 className={heading}>小さなご依頼から、大量案件まで。</h2>
+            <h2 className={heading}><span className="block sm:inline-block">小さなご依頼から、</span><span className="block sm:inline-block">大量案件まで。</span></h2>
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {["小ロット歓迎", "スポット歓迎", "作業のみ歓迎", "急ぎの案件歓迎", "相見積り歓迎", "継続案件歓迎"].map(item => <p key={item} className="rounded-lg border border-amber-200 bg-white p-3 text-sm font-bold text-zinc-800">✓ {item}</p>)}
             </div>
@@ -282,14 +288,15 @@ export default function HomePage() {
         <section id="osaka-leadtime" className="scroll-mt-24 bg-zinc-950 py-12 text-white sm:py-16">
           <div className={container}>
             <p className={labelDark}>FREE LOGISTICS COST REVIEW</p>
-            <h2 className={heading}>その単価、本当に適正ですか？</h2>
-            <p className="mt-3 text-xl font-bold text-amber-300">たった1項目から、無料で診断します。</p>
+            <h2 className={heading}><span className="block sm:inline-block">その単価、</span><span className="block sm:inline-block">本当に適正ですか？</span></h2>
+            <p className="mt-3 text-lg font-bold text-amber-300 sm:text-xl"><span className="block sm:inline-block">たった1項目から、</span><span className="block sm:inline-block">無料で診断します。</span></p>
+            <div className="mt-5 max-w-3xl"><img src="/images/gami-pixel-cost-diagnosis.webp" alt="物流コスト無料診断を表現したドット絵" width={1280} height={720} loading="lazy" decoding="async" className="h-auto w-full rounded-xl " /></div>
             <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85">現在の見積書・請求書・契約単価、または作業内容と単価だけでも結構です。条件を確認し、すぐに比較に着手します。今の条件が良ければ継続をおすすめし、改善の余地があればご提案します。</p>
             <div className="mt-4 flex flex-wrap gap-2">{["内職", "検品", "流通加工", "袋詰め", "シール貼り", "セット組み", "ギフト包装", "ピッキング", "発送運賃", "段ボール", "保管・管理費"].map(x => <span key={x} className="rounded-full border border-white/25 px-3 py-2 text-xs">{x}</span>)}</div>
             <UnitCostSimulator />
             <p className="mt-5 text-sm leading-7 text-white/85">診断費0円・契約義務なし。共有可能な資料のみで結構です。機密情報・個人情報は伏せてください。</p>
             <p className="mt-6 text-lg font-bold">今の物流会社をすぐに変える必要はありません。まずは1案件、GAMIを試してください。</p>
-            <h3 className="mt-5 text-2xl font-bold leading-relaxed text-amber-300 sm:text-4xl">私たちは、比較されることを恐れません。</h3>
+            <h3 className="mt-5 text-2xl font-bold leading-relaxed text-amber-300 sm:text-4xl"><span className="block">私たちは、</span><span className="block">比較されることを</span><span className="block">恐れません。</span></h3>
             <div className="mt-5 flex flex-wrap gap-3"><a href="/company?inquiry=diagnosis#contact" className={button}>無料単価診断 →</a><a href="/company?inquiry=spot#contact" className="inline-flex min-h-[50px] items-center rounded-full border border-white/40 px-5 py-3 text-sm font-bold">まずは1案件相談する →</a></div>
           </div>
         </section>
@@ -297,7 +304,8 @@ export default function HomePage() {
         <section id="team" className="scroll-mt-24 bg-[#fbfaf7] py-10 sm:py-14">
           <div className={container}>
             <p className={label}>OUR TEAM</p>
-            <h2 className={heading}>相談しやすく、決断も、行動も早く。</h2>
+            <h2 className={heading}><span className="block sm:inline-block">相談しやすく、</span><span className="block sm:inline-block">決断も、行動も早く。</span></h2>
+            <div className="mt-5 max-w-3xl"><img src="/images/gami-pixel-team.webp" alt="GAMIの経営陣を描いたドット絵" width={1440} height={720} loading="lazy" decoding="async" className="h-auto w-full rounded-xl " /></div>
             <p className="mt-3 text-sm leading-7 text-zinc-600">最初のご相談から現場まで、経営陣が連携して対応します。お客様を社内事情で待たせない。それが私たちの姿勢です。</p>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {[
@@ -342,7 +350,7 @@ export default function HomePage() {
 
         <section id="cardboard" className="scroll-mt-24 bg-white py-10 sm:py-14">
           <div className={`${container} grid gap-5 sm:grid-cols-2 sm:items-center`}>
-            <img src="/images/seo-section-cardboard-supply.webp" alt="段ボール・梱包資材の参考イメージ" width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-xl object-cover" />
+            <img src="/images/gami-pixel-cardboard.webp" alt="段ボール・梱包資材を表現したドット絵" width={1280} height={720} loading="lazy" decoding="async" className="h-auto w-full rounded-xl " />
             <div>
               <p className={label}>PACKAGING MATERIALS</p>
               <h2 className={heading}>段ボール・梱包資材</h2>
@@ -357,12 +365,12 @@ export default function HomePage() {
           <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
             <div>
               <p className={labelDark}>JAPAN FULFILLMENT</p>
-              <h2 className={heading}>海外から毎回発送するより、<br />日本に物流拠点を。</h2>
+              <h2 className={heading}><span className="block">海外から毎回</span><span className="block">発送するより、</span><span className="block text-amber-300">日本に物流拠点を。</span></h2>
               <p className="mt-4 text-sm leading-8 text-white/80">商品をまとめて日本へ輸送し、大阪で在庫を保管。国内発送に切り替えることで、配送費や配送日数の改善につながる場合があります。返品・交換品発送や輸出入もご相談ください。</p>
               <p className="mt-3 text-xs leading-6 text-white/60">輸出入・通関・商品規制・対応範囲は個別に確認します。</p>
               <a href="/international" lang="en" className="mt-5 inline-flex min-h-[44px] items-center rounded-full border border-white/35 px-5 py-2 text-sm font-bold">ENGLISH →</a>
             </div>
-            <figure><img src="/images/seo-section-japan-fulfillment.webp" alt="国内保管・発送のイメージ" width={1536} height={1024} loading="lazy" decoding="async" className="aspect-[16/9] w-full rounded-xl object-cover" /></figure>
+            <figure><img src="/images/gami-pixel-international.webp" alt="海外企業向け日本国内物流を表現したドット絵" width={1280} height={720} loading="lazy" decoding="async" className="h-auto w-full rounded-xl " /></figure>
           </div>
         </section>
 
@@ -372,7 +380,7 @@ export default function HomePage() {
             <div>
               <span id="osaka-base" className="block scroll-mt-24" /><span id="osaka" className="block scroll-mt-24" /><span id="storage" className="block scroll-mt-24" /><span id="service-01" className="block scroll-mt-24" />
               <p className={label}>GAMI OSAKA BASE</p>
-              <h2 className={heading}>100坪は、私たちの限界ではない。</h2>
+              <h2 className={heading}><span className="block">100坪は、</span><span className="block">私たちの限界ではない。</span></h2>
               <p className="mt-4 text-sm leading-8 text-zinc-700">大阪府守口市の約100坪の自社倉庫を主軸に、近隣や全国の提携倉庫と連携。案件規模・空き状況・作業条件に合わせて物流体制を構築します。</p>
               <p id="operations-365" className="mt-3 scroll-mt-24 text-sm leading-7 text-zinc-700">物流に伴う1坪からの保管、土日祝・年末年始の発送もご相談いただけます。出荷条件・受付締切は案件ごとに確認します。</p>
               <p id="access" className="mt-4 scroll-mt-24 text-xs leading-6 text-zinc-600">〒570-0003 大阪府守口市大日町1-8-18</p>
@@ -397,23 +405,23 @@ export default function HomePage() {
             <p className={labelDark}>OUR PHILOSOPHY</p>
             <h2 className="mt-3 text-3xl font-bold tracking-wider sm:text-4xl">No.1ではなく、<span className="mt-2 block text-5xl text-amber-300 sm:text-7xl">ONLY 1へ。</span></h2>
             <div className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">{[["1円","利益を守る"],["1分","時間を守る"],["1件","仕事を大切に"],["1社","共に成長する"]].map(([n,t]) => <div key={n} className="rounded-xl border border-white/20 p-4"><p className="text-2xl font-bold text-amber-300">{n}</p><p className="mt-2 text-sm">{t}</p></div>)}</div>
-            <p className="mt-6 text-lg font-bold leading-8">1円の見直しから。1つの相談から。<br />1つの取引から、長いお付き合いへ。</p>
+            <p className="mt-6 text-lg font-bold leading-8"><span className="block sm:inline-block">1円の見直しから。</span><span className="block sm:inline-block">1つの相談から。</span><span className="block sm:inline-block">1つの取引から。</span><span className="block text-amber-300">そして、長いお付き合いへ。</span></p>
             <p className="mt-6 text-2xl font-bold text-amber-300">〜上へ。前へ。〜</p>
             <div className="mx-auto mt-7 flex w-fit items-center justify-center rounded-xl bg-white p-5"><img src="/images/logo.png" alt="株式会社GAMI" className="h-auto w-40 sm:w-52" /></div>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-white/80">GAMIのロゴは、上と前を示す矢印。現状に満足せず、常に未来進行形であり続けることを大切にしています。</p>
-            <a href="/company#team" className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-300 underline underline-offset-4">役員メッセージを見る →</a><div><a href="/company#contact" className={`${button} mt-4 w-full sm:w-auto`}>無料お見積り・お問い合わせ →</a></div>
-            <p className="mt-4 text-xs leading-6 text-white/60">詳細が未定でもご相談いただけます。営業・勧誘目的のご連絡はご遠慮ください。</p>
+            <a href="/company#team" className="mt-5 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-300 underline underline-offset-4">役員メッセージを見る →</a>
           </div>
         </section>
         <section id="faq" className="scroll-mt-24 bg-white text-zinc-900 py-10 sm:py-14">
           <div className={container}>
             <p className={label}>FAQ</p>
-            <h2 className={heading}>よくあるご質問</h2>
+            <h2 className={`${heading} text-zinc-900`}>よくあるご質問</h2>
             <div className="mt-5 divide-y divide-black/10 rounded-xl border border-black/10">
-              {homeFaq.map(({q,a}) => <details key={q} className="group p-4 sm:p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-left text-zinc-900 font-bold [&::-webkit-details-marker]:hidden"><span className="min-w-0">{q}</span><span aria-hidden="true" className="shrink-0 text-amber-700 group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-zinc-700">{a}</p></details>)}
+              {homeFaq.map(({q,a}) => <details key={q} className="group p-4 sm:p-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-left text-zinc-900 font-bold [&::-webkit-details-marker]:hidden"><span className="min-w-0 text-zinc-900 [overflow-wrap:anywhere]">{q}</span><span aria-hidden="true" className="shrink-0 text-amber-700 group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-zinc-700">{a}</p></details>)}
             </div>
             <p className="mt-5 font-bold">まずは、小さなご相談から。</p>
-            <a href="/company#contact" className={`${button} mt-3`}>無料相談・お見積り →</a>
+            <a href="/company#contact" className={`${button} mt-3 w-full sm:w-auto`}>無料相談・お見積り →</a>
+            <p className="mt-3 text-xs leading-6 text-zinc-600">詳細が未定でもご相談いただけます。営業・勧誘目的のご連絡はご遠慮ください。</p>
           </div>
         </section>
 
