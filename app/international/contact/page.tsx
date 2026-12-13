@@ -26,6 +26,7 @@ const services = [
   "Domestic Charter Transport",
   "Packaging Materials / Cardboard Boxes",
   "Logistics Cost Comparison",
+  "Switching Logistics Providers",
   "Other / Not Sure Yet",
 ]
 
@@ -54,6 +55,10 @@ const inquirySelections: Record<string, string> = {
   naishoku: "Inspection, Labeling & Kitting",
   spot: "One-Time / Bulk Shipping Project",
   cost: "Logistics Cost Comparison",
+  compare: "Logistics Cost Comparison",
+  urgent: "One-Time / Bulk Shipping Project",
+  small: "Other / Not Sure Yet",
+  switch: "Switching Logistics Providers",
   international: "Consolidated Imports & Local Inventory in Japan",
 }
 
@@ -139,22 +144,24 @@ export default function InternationalContactPage() {
     <div lang="en" className="min-h-screen bg-zinc-50 text-zinc-950">
       <Header />
       <main>
-        <section className="bg-zinc-950 text-white">
-          <div className="mx-auto max-w-4xl px-4 py-9 text-center sm:px-6 sm:py-14">
+        <section className="relative isolate overflow-hidden bg-zinc-950 text-white">
+          <video autoPlay loop muted playsInline preload="metadata" poster="/images/hero-logistics.png" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover" aria-hidden="true"><source src="/video/hero-logistics.mp4" type="video/mp4" /></video>
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/70 to-black/50" />
+          <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:py-32">
             <p className="text-xs font-bold tracking-widest text-amber-400">CONTACT GAMI</p>
             <h1 className="mt-3 text-[clamp(1.65rem,5vw,3rem)] font-black leading-tight tracking-tight">
               <span className="block">Your Japan Logistics</span>
               <span className="block text-amber-400">Starts Here.</span>
             </h1>
-            <p className="mt-4 text-sm leading-7 text-zinc-300">Tell us what you need. Early-stage inquiries are welcome.</p>
+            <p className="mt-4 text-sm leading-7 text-zinc-300">Quick replies. Prompt action. Small orders and one-time projects are welcome.</p>
           </div>
         </section>
 
         <section className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
           <form onSubmit={handleSubmit} aria-busy={isSubmitting} className="rounded-2xl border border-zinc-200 bg-white p-4 sm:p-8">
             <input type="hidden" name="inquiry_source" value="International Website" />
-            <h2 className="text-xl font-bold">Request a Quote</h2>
-            <p className="mt-2 text-xs leading-6 text-zinc-600">* Required. Share only the details you know.</p>
+            <h2 className="text-xl font-bold">Request a Free Quote</h2>
+            <p className="mt-2 text-xs leading-6 text-zinc-600">* Required. Quantities, budget and timing can be undecided. Comparison quotes are welcome.</p>
             <fieldset disabled={isSubmitting} className="mt-5 min-w-0 space-y-5">
               <legend className="sr-only">Logistics inquiry</legend>
               <div className="grid min-w-0 gap-4 sm:grid-cols-2">
@@ -181,6 +188,10 @@ export default function InternationalContactPage() {
                 </details>
               </fieldset>
 
+              <label className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4 text-sm leading-6">
+                <input type="checkbox" name="urgency" value="Earliest available start requested" className="mt-1 h-4 w-4 shrink-0 accent-amber-600" />
+                <span>Urgent project / earliest available start (optional)</span>
+              </label>
               <details className="rounded-xl border border-zinc-200 p-4">
                 <summary className="cursor-pointer text-sm font-bold">Project details (optional)</summary>
                 <div className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2">
