@@ -6,6 +6,7 @@ const japaneseNavLinks = [
   { href: "/", label: "トップ" },
   { href: "/logistics", label: "発送・EC物流" },
   { href: "/naishoku", label: "内職・検品" },
+  { href: "/gift", label: "ギフト発送" },
   { href: "/danbo", label: "梱包資材" },
   { href: "/#case-studies", label: "導入事例" },
   { href: "/company", label: "会社概要" },
@@ -333,7 +334,7 @@ export function Header() {
                       label: "セット組み",
                     },
                     {
-                      href: "/logistics",
+                      href: "/gift",
                       label: "ギフト発送",
                     },
                     {
