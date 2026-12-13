@@ -7,7 +7,7 @@ const pageTitle =
   "大阪の発送代行・EC物流・ギフト発送｜株式会社GAMI"
 
 const pageDescription =
-  "大阪府守口市の株式会社GAMI。発送代行・EC物流・ギフト発送・セット組み・小型商品の大量発送に対応。全国の企業様からご相談可能。物流費・配送スピード・相見積もりもご相談ください。"
+  "大阪府守口市の発送代行・EC物流。小ロット・単発・ギフト発送・小型商品の大量発送まで全国対応。条件が整えば最短当日から作業開始。物流費の見直し・相見積りもご相談ください。"
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -43,11 +43,13 @@ const heading =
 const button =
   "inline-flex min-h-[52px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400"
 
-const contactHref = "/company#contact"
+const contactHref = "/company?inquiry=logistics#contact"
 
 const services = [
   {
     id: "ec-fulfillment",
+    quote: "logistics",
+    action: "発送費を見積る",
     english: "EC FULFILLMENT",
     title: "EC物流・発送代行",
     text: "注文に応じたピッキング・梱包・送り状作成・発送。日々のEC出荷をお任せいただけます。",
@@ -55,6 +57,8 @@ const services = [
   },
   {
     id: "gift",
+    quote: "gift",
+    action: "ギフト発送を相談する",
     english: "GIFT FULFILLMENT",
     title: "ギフト梱包・発送",
     text: "季節ギフト・記念品・ノベルティの詰め合わせ、包装、カード封入、個別発送。",
@@ -62,6 +66,8 @@ const services = [
   },
   {
     id: "spot",
+    quote: "bulk",
+    action: "スポット・大量発送を相談する",
     english: "BULK SHIPPING",
     title: "スポット・大量発送",
     text: "キャンペーン商品・トレーディングカード・グッズなどの一斉発送。大量案件もご相談ください。",
@@ -69,6 +75,8 @@ const services = [
   },
   {
     id: "kitting",
+    quote: "naishoku",
+    action: "作業費・納期を相談する",
     english: "VALUE-ADDED SERVICES",
     title: "検品・セット組み",
     text: "袋詰め・シール貼り・特典封入・セット組みなど、発送前の作業にも対応します。",
@@ -88,6 +96,13 @@ const products = [
 ]
 
 const faqs = [
+  { question: "少量の発送でもお願いできますか？", answer: "はい。段ボール数箱からでもご相談いただけます。毎日の発送だけでなく、単発のご依頼も歓迎します。" },
+  { question: "急ぎですが、いつから作業できますか？", answer: "条件が整えば最短当日から作業を開始します。商品入荷・作業内容・希望納期を確認して対応可否をご案内します。" },
+  { question: "検品やセット組みだけでも依頼できますか？", answer: "はい。発送や保管を伴わない作業だけのご相談も歓迎します。" },
+  { question: "数量や予算が未定でも見積りできますか？", answer: "はい。分かる範囲の情報からご相談いただけます。条件を確認してお見積りをご案内します。" },
+  { question: "現在の物流会社から切り替えたいのですが？", answer: "現在の作業内容・出荷量・費用などを確認し、在庫移管や発送体制の進め方をご提案します。" },
+  { question: "物流会社からの外注依頼も可能ですか？", answer: "はい。繁忙期の作業、検品、梱包、スポット発送など、同業の企業様からもご相談いただけます。" },
+  { question: "大阪以外の会社でも依頼できますか？", answer: "はい。全国の企業様からご相談いただけます。商品の入荷方法や配送条件もご案内します。" },
   {
     question: "単発の発送でも依頼できますか？",
     answer:
@@ -156,63 +171,44 @@ export default function LogisticsPage() {
       <main>
 
         {/* HERO */}
-        <section className="bg-zinc-950 text-white">
-          <div className={`${container} grid gap-8 py-12 sm:py-16 lg:grid-cols-2 lg:items-center`}>
-
-            <div className="min-w-0">
-
-              <p className="text-xs font-bold tracking-[0.18em] text-amber-400">
-                SHIPPING &amp; EC FULFILLMENT
-              </p>
-
-              <h1 className="mt-5 text-[clamp(1.9rem,6vw,3.5rem)] font-black leading-[1.4] tracking-tight">
-                <span className="block">発送代行・EC物流。</span>
-                <span className="block text-amber-400">
-                  早く返す。早く動く。
-                </span>
-              </h1>
-
-              <p className="mt-5 text-sm leading-8 text-zinc-300 sm:text-base">
-                毎日のEC発送から、一度限りの大量発送まで。
-                大阪の自社倉庫を拠点に、
-                お客様の事業に合わせた物流をご提案します。
-              </p>
-
-              <p className="mt-4 text-sm font-bold text-white sm:text-base">
-                全国どこからでもご相談ください。
-              </p>
-
-              <a
-                href={contactHref}
-                className={`${button} mt-7 w-full sm:w-auto`}
-              >
-                ご相談・お見積り →
-              </a>
-
-            </div>
-
-            <figure className="overflow-hidden rounded-2xl border border-white/15">
-
-              <img
-                src="/images/seo-section-365-fulfillment.webp"
-                alt="EC商品の梱包・発送代行イメージ"
-                width={1536}
-                height={1024}
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-[4/3] w-full object-cover"
-              />
-
-              <figcaption className="px-4 py-2 text-[10px] text-zinc-400">
-                サービスイメージ
-              </figcaption>
-
-            </figure>
-
+        <section className="relative isolate overflow-hidden bg-zinc-950 text-white">
+          <video autoPlay loop muted playsInline preload="metadata" poster="/images/hero-logistics.png" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover">
+            <source src="/video/hero-logistics.mp4" type="video/mp4" />
+          </video>
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/70 to-black/50" />
+          <div className={`${container} relative py-16 sm:py-24 lg:py-32`}>
+            <p className="text-[11px] font-bold tracking-[0.2em] text-amber-300 sm:text-sm">SHIPPING &amp; EC FULFILLMENT</p>
+            <h1 className="mt-5 text-[clamp(1.8rem,7vw,3.8rem)] font-bold leading-[1.4] tracking-tight">
+              <span className="block text-amber-400">発送代行・EC物流</span>
+              <span className="mt-3 block text-[0.65em]">早く返す。早く動く。</span>
+            </h1>
+            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">小ロット・単発から継続出荷まで。<br />全国の企業様からご相談いただけます。</p>
+            <a href={contactHref} className={`${button} mt-5`}>無料相談・お見積り →</a>
           </div>
         </section>
 
         <MetricsBar />
+
+        <section id="speed" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
+          <div className={container}>
+            <p className="text-xs font-bold tracking-widest text-amber-400">SPEED &amp; FLEXIBILITY</p>
+            <h2 className={heading}>急なご依頼にも、すぐ動く。</h2>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[
+                ["迅速なレスポンス", "ご相談内容を速やかに確認します。"],
+                ["スピーディーなお見積り", "数量・配送条件に合わせてご提案します。"],
+                ["最短当日から作業開始", "条件が整えば、ご依頼当日から作業を開始します。"],
+              ].map(([title, text]) => (
+                <article key={title} className="rounded-xl border border-white/15 p-5">
+                  <h3 className="font-bold text-amber-400">{title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-zinc-300">{text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-3 text-xs leading-6 text-zinc-400">※開始日は入荷状況・作業内容・受入体制によります。当日発送を保証するものではありません。</p>
+            <a href="/company?inquiry=spot#contact" className={`${button} mt-5`}>お急ぎの案件を相談する →</a>
+          </div>
+        </section>
 
         {/* SERVICES */}
         <section
@@ -246,9 +242,6 @@ export default function LogisticsPage() {
                       decoding="async"
                       className="aspect-[16/9] w-full object-cover"
                     />
-                    <figcaption className="px-5 pt-2 text-[10px] text-zinc-500">
-                      サービスイメージ（生成画像）
-                    </figcaption>
                   </figure>
 
                   <div className="p-5 sm:p-6">
@@ -264,6 +257,7 @@ export default function LogisticsPage() {
                     <p className="mt-3 text-sm leading-7 text-zinc-600">
                       {item.text}
                     </p>
+                    <a href={`/company?inquiry=${item.quote}#contact`} className={`${button} mt-4 w-full`}>{item.action} →</a>
 
                   </div>
 
@@ -274,9 +268,10 @@ export default function LogisticsPage() {
 
             <p className="mt-6 text-sm leading-7 text-zinc-600">
               在庫管理・返品対応なども、必要な工程に合わせてご相談いただけます。
-              商品写真撮影などの付帯業務もご相談可能です。
+              
             </p>
 
+            <p className="mt-2 text-xs text-zinc-500">※掲載画像の一部にはサービス内容を表現した生成画像を使用しています。</p>
             <a
               href="/naishoku"
               className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4"
@@ -284,6 +279,18 @@ export default function LogisticsPage() {
               内職・検品・流通加工の詳細 →
             </a>
 
+          </div>
+        </section>
+
+        <section id="welcome" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14">
+          <div className={container}>
+            <p className={label}>WELCOME TO GAMI</p>
+            <h2 className={heading}>小さなご依頼から、歓迎します。</h2>
+            <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {["小ロット歓迎", "スポット歓迎", "作業のみ歓迎", "繁忙期の外注歓迎", "物流会社の切り替え", "相見積り歓迎"].map(item => <div key={item} className="rounded-lg border border-amber-200 bg-white p-3 text-center text-sm font-bold">{item}</div>)}
+            </div>
+            <p className="mt-4 text-sm leading-7 text-zinc-700">発送作業が追いつかない、今の委託先の対応が遅い、物流費を見直したい。物流会社様からの外注相談も歓迎します。数量や納期が未定でもお気軽にご相談ください。</p>
+            <a href={contactHref} className={`${button} mt-5`}>物流のお悩みを相談する →</a>
           </div>
         </section>
 
@@ -454,7 +461,18 @@ export default function LogisticsPage() {
             >
               その他の導入事例 →
             </a>
+            <div><a href={contactHref} className={`${button} mt-4`}>同様の案件を相談する →</a></div>
 
+          </div>
+        </section>
+
+        <section id="workflow" className="scroll-mt-24 py-10 sm:py-14">
+          <div className={container}>
+            <p className={label}>HOW TO START</p>
+            <h2 className={heading}>ご依頼までの流れ</h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-4">
+              {[["ご相談", "数量・仕様が未定でもOK"], ["内容確認", "作業内容・納期を確認"], ["無料お見積り", "相見積りも歓迎"], ["作業開始", "条件が整えば最短当日"]].map(([title, text], i) => <div key={title} className="rounded-xl border border-black/10 bg-white p-4"><p className={label}>STEP {i + 1}</p><h3 className="mt-2 font-bold">{title}</h3><p className="mt-2 text-sm leading-6 text-zinc-600">{text}</p></div>)}
+            </div>
           </div>
         </section>
 
