@@ -178,7 +178,13 @@ export default function CompanyPage() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <p className="text-xs font-bold tracking-widest text-amber-700">PHILOSOPHY</p>
             <h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-4xl">No.1ではなく、<br /><span className="text-amber-700">ONLY 1へ。</span></h2>
-            <p className="mt-5 max-w-3xl text-sm leading-8 text-zinc-700 sm:text-base">「〜上へ。前へ。〜」には、代表・淵上の名前と、上と前を示すGAMIのロゴに込めた想いがあります。現状に満足せず、常に未来進行形であり続ける。規模を競うのではなく、お客様にとってかけがえのない存在を目指します。</p>
+            <div className="mt-6 grid items-center gap-6 sm:grid-cols-[200px_minmax(0,1fr)]">
+              <div className="flex justify-center rounded-xl border border-black/10 bg-white p-5"><img src="/images/logo.png" alt="株式会社GAMI" className="h-auto w-40" loading="lazy" /></div>
+              <div className="space-y-3 text-sm leading-7 text-zinc-700 sm:text-base">
+                <p>「〜上へ。前へ。〜」には、代表・淵上の名前と、上と前を示すGAMIのロゴに込めた想いがあります。</p>
+                <p>現状に満足せず、常に未来進行形であり続ける。規模を競うのではなく、お客様にとってかけがえのない存在を目指します。</p>
+              </div>
+            </div>
             <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
                 ["1円", "利益を大切に"],
@@ -195,7 +201,7 @@ export default function CompanyPage() {
             <div className="mt-8 rounded-2xl bg-zinc-950 p-6 text-white sm:p-9">
               <h3 className="text-xl font-bold leading-relaxed text-amber-300 sm:text-3xl">ビジネスを動かす倉庫。</h3>
               <p className="mt-4 max-w-3xl text-sm leading-8 text-white/90">倉庫を埋めることが、私たちの目的ではありません。商品が動き、販売が進み、お客様の事業が成長する。その流れを検品・流通加工・発送・在庫管理で支えます。保管のみをご希望の場合は、条件に合う別の倉庫をご紹介できる場合があります。</p>
-              <p className="mt-5 text-lg font-bold leading-relaxed">規模より、機動力。設備より、成果。</p>
+              <p className="mt-5 text-lg font-bold leading-relaxed"><span className="block sm:inline-block">規模より、機動力。</span><span className="block text-amber-300 sm:ml-3 sm:inline-block">設備より、成果。</span></p>
               <p className="mt-3 text-sm leading-7 text-white/80">商品特性や物量に合わせて、人員・設備・作業工程を組み立てます。お客様の事業に必要な方法を選ぶことを大切にしています。</p>
             </div>
           </div>
@@ -242,7 +248,7 @@ export default function CompanyPage() {
         <section id="network" className="scroll-mt-24 bg-white py-10 sm:py-14">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <p className="text-xs font-bold tracking-widest text-amber-700">OUR NETWORK</p>
-            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">100坪は、私たちの限界ではない。</h2>
+            <h2 className="mt-3 text-2xl font-bold sm:text-3xl"><span className="block sm:inline-block">100坪は、</span><span className="block sm:inline-block">私たちの限界ではない。</span></h2>
             <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-600">大阪府守口市の自社倉庫を起点に、近隣や全国の提携倉庫と連携します。案件の規模・作業内容・各拠点の受入状況に合わせ、必要な物流体制をご提案します。</p>
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
               {[
@@ -277,7 +283,7 @@ export default function CompanyPage() {
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-7">
                     <p className="text-xs font-bold text-amber-700">{person.role}</p>
-                    <h3 className="mt-2 text-2xl font-bold">{person.name}</h3>
+                    <h3 className="mt-2 break-words text-[clamp(1.2rem,5vw,1.5rem)] font-bold">{person.name}</h3>
                     <p className="mt-5 text-xl font-bold leading-relaxed">{person.title}</p>
                     {person.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-sm leading-8 text-zinc-700">{paragraph}</p>)}
                     <p className="mt-5 border-l-2 border-amber-500 pl-3 text-base font-bold leading-7">{person.closing}</p>
@@ -313,10 +319,23 @@ export default function CompanyPage() {
         <section className="bg-white py-10 sm:py-14">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <p className="text-xs font-bold tracking-widest text-amber-700">GROW TOGETHER</p>
-            <h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl">1つの相談から、1つの取引へ。<br />そして、長いお付き合いへ。</h2>
+            <h2 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl"><span className="block"><span className="inline-block">1つの相談から、</span><span className="inline-block">1つの取引へ。</span></span><span className="block"><span className="inline-block">そして、</span><span className="inline-block">長いお付き合いへ。</span></span></h2>
             <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-600">内職・検品・流通加工など、1項目の単価から無料で診断します。現在の条件が適切であれば、継続をおすすめします。無理に契約を勧めることはありません。</p>
-            <p className="mt-5 text-xl font-bold text-amber-700">私たちは、比較されることを恐れません。</p>
+            <p className="mt-5 text-xl font-bold text-amber-700"><span className="inline-block">私たちは、</span><span className="inline-block">比較されることを</span><span className="inline-block">恐れません。</span></p>
             <a href="/company?inquiry=diagnosis#contact" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-sm font-bold text-zinc-950 hover:bg-amber-400">無料物流コスト・単価診断 →</a>
+          </div>
+        </section>
+
+        <section className="bg-zinc-950 py-10 text-white sm:py-14">
+          <div className="mx-auto grid max-w-5xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2">
+            <img src="/images/gami-pixel-dedicated-operation.webp" alt="専属物流チームのイラスト" width={1280} height={720} loading="lazy" className="h-auto w-full rounded-xl object-contain" />
+            <div>
+              <p className="text-xs font-bold tracking-widest text-amber-300">GAMI OSAKA BASE</p>
+              <h2 className="mt-3 text-[clamp(1.35rem,5vw,1.875rem)] font-bold leading-relaxed"><span className="block">御社の物流部門へ。</span><span className="block text-amber-300">専属の物流チームを。</span></h2>
+              <p className="mt-4 text-sm leading-7 text-white/90">倉庫を借りずに、ブランドの物流拠点を持つ。メーカーからの直接納品や、検品・梱包・発送まで、必要な体制をご提案します。</p>
+              <p className="mt-3 text-sm leading-7 text-white/90">専属窓口・専用オペレーションも有料オプションとして対応可能です。業務範囲や体制は個別にご相談ください。</p>
+              <a href="#contact" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-5 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-300">専属物流体制を相談する →</a>
+            </div>
           </div>
         </section>
 
