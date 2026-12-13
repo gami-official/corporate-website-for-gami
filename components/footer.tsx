@@ -234,7 +234,7 @@ export function Footer() {
                 width={48}
                 height={48}
                 onError={() => setLogoError(true)}
-                className="h-12 w-12 shrink-0 rounded-full border border-white/15 bg-white object-cover"
+                className="h-14 w-auto max-w-[120px] shrink-0 bg-white p-1 object-contain sm:h-16 sm:max-w-[144px]"
               />
 
               <div className="min-w-0">
