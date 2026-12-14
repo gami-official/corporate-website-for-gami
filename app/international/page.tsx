@@ -215,9 +215,14 @@ export default function InternationalPage() {
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">SPEED &amp; FLEXIBILITY</p>
             <h2 className={heading}>Quick replies.<br /><span className="text-amber-400">Prompt action.</span></h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <details className="group mt-4 rounded-xl border border-white/20 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-300 [&::-webkit-details-marker]:hidden">
+                <span>More about our response times</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><div className="mt-6 grid gap-4 sm:grid-cols-3">
               {[["Responsive communication", "Discuss your project directly with our team."], ["Prompt quotations", "We review your requirements and prepare a proposal."], ["Same-day start possible", "Urgent work may begin on the day goods arrive, subject to agreed requirements and available capacity."]].map(([title, body]) => <article key={title} className="rounded-xl border border-white/20 p-5"><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{body}</p></article>)}
-            </div>
+            </div></div>
+            </details>
             <p className="mt-5 text-sm leading-7 text-zinc-300">Small trials · One-time projects · Work-only orders · Provider transitions · Logistics partners welcome</p>
             <a href={contact} className={`${button} mt-5`}>Discuss Your Deadline →</a>
           </div>
@@ -228,10 +233,16 @@ export default function InternationalPage() {
             <h2 className={heading}>A shorter route to your customers.</h2>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-600">Instead of sending every order from overseas, consolidate inventory in Japan. Local stock may reduce repeated international freight, shorten delivery times and simplify returns.</p>
             <Image src="/images/gami-pixel-international.webp" alt="Pixel-art illustration of overseas inventory and local fulfillment in Japan" width={1280} height={720} sizes="(max-width: 768px) 100vw, 900px" className="mt-6 h-auto w-full rounded-xl object-contain" />
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <details className="group mt-4 rounded-xl border border-zinc-200 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-800 [&::-webkit-details-marker]:hidden">
+                <span>Compare international and local fulfillment</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><div className="mt-6 grid gap-3 sm:grid-cols-2">
               <article className="rounded-xl border border-zinc-200 p-5"><h3 className="font-bold">Direct international shipping</h3><p className="mt-3 text-sm leading-7 text-zinc-600">Overseas warehouse → international parcel and applicable customs processing for each order → customer in Japan.</p></article>
               <article className="rounded-xl border border-amber-300 bg-amber-50 p-5"><h3 className="font-bold">GAMI local fulfillment</h3><p className="mt-3 text-sm leading-7 text-zinc-700">Consolidated inbound shipment → Osaka inventory → domestic shipping to customers.</p></article>
             </div>
+            </div>
+            </details>
             <p className="mt-4 text-xs leading-6 text-zinc-500">Savings and delivery times depend on total import, storage, handling and shipping costs. Customs and importer responsibilities must be agreed separately.</p>
           </div>
         </section>
@@ -259,9 +270,14 @@ export default function InternationalPage() {
         <section id="why-gami" className={`${section} bg-zinc-950 text-white`}>
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">WHY GAMI</p><h2 className={heading}><span className="block">Agility over size.</span><span className="block">Results over equipment.</span></h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            <details className="group mt-4 rounded-xl border border-white/20 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-300 [&::-webkit-details-marker]:hidden">
+                <span>More about our approach</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><div className="mt-6 grid gap-5 sm:grid-cols-3">
               {[["Responsive team", "Our president and senior managing director work directly with customers and operations to support timely decisions."], ["Flexible operations", "We match people, equipment and partner capacity to your products, rather than forcing your products into a fixed process."], ["365-day dispatch", "Weekend and holiday shipping arrangements under agreed operating conditions."]].map(([title,body]) => <article key={title}><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{body}</p></article>)}
-            </div>
+            </div></div>
+            </details>
           </div>
         </section>
         <section id="creator-fulfillment" className={`${section} bg-white`}>
