@@ -135,11 +135,16 @@ export default function HomePage() {
 
         <MetricsBar />
 
-        <section id="speed" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
+        <section id="speed" className="scroll-mt-24 bg-zinc-950 py-7 text-white sm:py-10">
           <div className={container}>
             <p className={labelDark}>GAMI SPEED RESPONSE</p>
             <h2 className={heading}><span className="block sm:inline-block">規模より、機動力。</span><span className="block sm:inline-block">設備より、成果。</span></h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <p className="mt-3 text-sm leading-7 text-white/90">早く返す。早く動く。経営層が直接動く、ビジネスを動かす倉庫。</p>
+            <details className="group mt-4 rounded-xl border border-white/20 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-300 [&::-webkit-details-marker]:hidden">
+                <span>対応スピード・GAMIの強みを詳しく見る</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[
                 ["01", "迅速なレスポンス", "ご相談を受けたら、現場と速やかに共有します。"],
                 ["02", "スピーディーなお見積り", "条件を確認し、速やかにご提案します。"],
@@ -157,59 +162,13 @@ export default function HomePage() {
               <article><h3 className="text-lg font-bold text-amber-300">経営層が直接動く。</h3><p className="mt-2 text-sm leading-7 text-white/85">大手の設備・ネットワークには強みがあります。しかし規模と対応力は別の話。担当者任せにせず、代表・専務が連携して判断します。</p></article>
               <article><h3 className="text-lg font-bold text-amber-300">設備より、仕事の成果。</h3><p className="mt-2 text-sm leading-7 text-white/85">最新設備が必ず生産性や処理能力を高めるとは限りません。商品・物量・工程に合わせ、人員配置や設備を選びます。</p></article>
             </div>
+            </div>
+            </details>
             <a href="/company?inquiry=spot#contact" className={`${button} mt-5`}>お急ぎの案件を相談する →</a>
           </div>
         </section>
 
-        <section id="why-outsource" className="scroll-mt-24 bg-[#fbfaf7] py-12 sm:py-16">
-          <div className={container}>
-            <p className={label}>BREAK THE STATUS QUO</p>
-            <h2 className={heading}><span className="block">物流に追われる経営から。</span><span className="block text-amber-700">事業を伸ばす経営へ。</span></h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              <article className="rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
-                <p className={labelDark}>自社で物流を行っている企業様へ</p>
-                <h3 className="mt-3 text-2xl font-bold leading-relaxed">その仕事、<br /><span className="block">御社がやる必要が</span><span className="block">ありますか？</span></h3>
-                <p className="mt-4 text-sm leading-8 text-white/85">開梱、検品、セット組み、ギフト包装、梱包、送り状作成、運賃交渉、荷物の持ち込み、配送会社との調整。既存の社員が行えば追加の外注費はかかりません。しかし、その時間も人材も場所も無料ではありません。</p>
-                <p className="mt-4 text-lg font-bold leading-relaxed text-amber-300">社員の時間を、もっと売上を生む仕事へ。<br />オフィスを、新しい仕事が生まれる場所へ。</p>
-                <p className="mt-3 text-sm leading-7 text-white/85">注文が増えるたびに人員やスペースを増やす前に、物流はプロへ。営業・商品開発・販路拡大に集中できる体制を考えませんか。</p>
-                <a href="/company?inquiry=logistics#contact" className={`${button} mt-5 w-full`}>自社物流の外注を相談する →</a>
-              </article>
-              <article className="rounded-2xl border border-amber-200 bg-white p-5 sm:p-8">
-                <p className={label}>すでに物流を委託している企業様へ</p>
-                <h3 className="mt-3 text-2xl font-bold leading-relaxed">その物流会社、<br />本当に最適ですか？</h3>
-                <ul className="mt-4 space-y-2 text-sm leading-7 text-zinc-700">
-                  {["返信が遅いのに待っている。", "急な依頼を断られても我慢している。", "値上げされても比較していない。", "融通が利かなくても諦めている。"].map(text => <li key={text} className="flex gap-2"><span aria-hidden="true" className="font-bold text-amber-700">✓</span><span>{text}</span></li>)}
-                </ul>
-                <p className="mt-4 text-lg font-bold leading-relaxed text-amber-800">物流会社に、御社が合わせる必要はありません。</p>
-                <p className="mt-3 text-sm leading-7 text-zinc-700">お客様の事業に合わせた物流を提案するのが私たちの仕事です。今の価格・品質・対応力・スピードを、GAMIと比較してください。</p>
-                <a href="/company?inquiry=compare#contact" className={`${button} mt-5 w-full`}>今の物流会社と比較する →</a>
-              </article>
-            </div>
-            <div className="mt-6 rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
-              <p className={labelDark}>DECISION FOR THE FUTURE</p>
-              <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl"><span className="block">これまでの<span className="block sm:inline-block">お付き合いも大切に。</span></span><span className="mt-2 block text-amber-300">これからの未来は、<span className="block sm:inline-block">もっと大切に。</span></span></h3>
-              <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85 sm:text-base">長年のお付き合い、信頼関係、これまでの経緯。その大切さは私たちも経営者として十分に理解しています。しかし、社員や仲間を守り、会社を成長させることが最優先ではないでしょうか。現状維持が最善とは限りません。物流の見直しで、社員への還元や新たな事業への投資という選択肢を広げましょう。</p>
-            </div>
-            <h3 className="mt-9 text-xl font-bold sm:text-2xl">物流を任せ、経営資源を取り戻す。<span className="block text-sm mt-2 text-amber-800">5つの経営メリット</span></h3>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                ["01", "時間を取り戻す。", "梱包・発送の時間を、営業・商品開発・販路拡大へ。"],
-                ["02", "人材を取り戻す。", "社員が本来の能力を発揮できる仕事に集中しやすくする。"],
-                ["03", "スペースを取り戻す。", "在庫や段ボールに占有されたオフィスを、仕事を生む場所へ。"],
-                ["04", "利益を見直す。", "人件費・家賃・残業・運賃・資材・管理工数を含めた総コストで比較する。"],
-                ["05", "成長の機会を取り戻す。", "専門の物流会社と連携し、繁忙期の負担や作業ミスを減らし、事業拡大に備える。"],
-              ].map(([number, title, text]) => (
-                <article key={number} className="rounded-xl border border-black/10 bg-white p-5">
-                  <p className="text-2xl font-bold text-amber-700">{number}</p>
-                  <h4 className="mt-2 text-lg font-bold">{title}</h4>
-                  <p className="mt-2 text-sm leading-7 text-zinc-700">{text}</p>
-                </article>
-              ))}
-            </div>
-            <h3 className="mt-8 text-2xl font-bold">インコストという名の、見えないコスト。</h3>
-            <LogisticsCostSimulator />
-          </div>
-        </section>
+        
 
         <section id="services" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className={container}>
@@ -242,6 +201,80 @@ export default function HomePage() {
               <span id="service-05" className="block scroll-mt-24" />
               <p id="beauty-logistics" className="mt-3 scroll-mt-24 text-xs leading-6 text-zinc-500">化粧品製造業（包装・表示・保管）の許可は同一倉庫内のA-produce株式会社が保有。許可が必要な工程は作業内容に応じて確認します。</p>
             </div>
+          </div>
+        </section>
+
+        <section id="why-outsource" className="scroll-mt-24 bg-[#fbfaf7] py-8 sm:py-12">
+          <div className={container}>
+            <p className={label}>BREAK THE STATUS QUO</p>
+            <h2 className={heading}><span className="block">物流に追われる経営から。</span><span className="block text-amber-700">事業を伸ばす経営へ。</span></h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <article className="rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
+                <p className={labelDark}>自社で物流を行っている企業様へ</p>
+                <h3 className="mt-3 text-2xl font-bold leading-relaxed">その仕事、<br /><span className="block">御社がやる必要が</span><span className="block">ありますか？</span></h3>
+                <details className="group mt-4 rounded-xl border border-white/20 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-300 [&::-webkit-details-marker]:hidden">
+                <span>自社物流を見直す理由</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><p className="mt-4 text-sm leading-8 text-white/85">開梱、検品、セット組み、ギフト包装、梱包、送り状作成、運賃交渉、荷物の持ち込み、配送会社との調整。既存の社員が行えば追加の外注費はかかりません。しかし、その時間も人材も場所も無料ではありません。</p>
+                <p className="mt-4 text-lg font-bold leading-relaxed text-amber-300">社員の時間を、もっと売上を生む仕事へ。<br />オフィスを、新しい仕事が生まれる場所へ。</p>
+                <p className="mt-3 text-sm leading-7 text-white/85">注文が増えるたびに人員やスペースを増やす前に、物流はプロへ。営業・商品開発・販路拡大に集中できる体制を考えませんか。</p>
+                </div>
+            </details>
+            <a href="/company?inquiry=logistics#contact" className={`${button} mt-5 w-full`}>自社物流の外注を相談する →</a>
+              </article>
+              <article className="rounded-2xl border border-amber-200 bg-white p-5 sm:p-8">
+                <p className={label}>すでに物流を委託している企業様へ</p>
+                <h3 className="mt-3 text-2xl font-bold leading-relaxed">その物流会社、<br />本当に最適ですか？</h3>
+                <details className="group mt-4 rounded-xl border border-zinc-200 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-800 [&::-webkit-details-marker]:hidden">
+                <span>物流会社を比較する理由</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><ul className="mt-4 space-y-2 text-sm leading-7 text-zinc-700">
+                  {["返信が遅いのに待っている。", "急な依頼を断られても我慢している。", "値上げされても比較していない。", "融通が利かなくても諦めている。"].map(text => <li key={text} className="flex gap-2"><span aria-hidden="true" className="font-bold text-amber-700">✓</span><span>{text}</span></li>)}
+                </ul>
+                <p className="mt-4 text-lg font-bold leading-relaxed text-amber-800">物流会社に、御社が合わせる必要はありません。</p>
+                <p className="mt-3 text-sm leading-7 text-zinc-700">お客様の事業に合わせた物流を提案するのが私たちの仕事です。今の価格・品質・対応力・スピードを、GAMIと比較してください。</p>
+                </div>
+            </details>
+            <a href="/company?inquiry=compare#contact" className={`${button} mt-5 w-full`}>今の物流会社と比較する →</a>
+              </article>
+            </div>
+            <div className="mt-6 rounded-2xl bg-zinc-950 p-5 text-white sm:p-8">
+              <p className={labelDark}>DECISION FOR THE FUTURE</p>
+              <h3 className="mt-3 text-2xl font-bold leading-relaxed sm:text-3xl"><span className="block">これまでの<span className="block sm:inline-block">お付き合いも大切に。</span></span><span className="mt-2 block text-amber-300">これからの未来は、<span className="block sm:inline-block">もっと大切に。</span></span></h3>
+              <details className="group mt-4 rounded-xl border border-white/20 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-300 [&::-webkit-details-marker]:hidden">
+                <span>私たちの考え方を詳しく見る</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><p className="mt-4 max-w-3xl text-sm leading-8 text-white/85 sm:text-base">長年のお付き合い、信頼関係、これまでの経緯。その大切さは私たちも経営者として十分に理解しています。しかし、社員や仲間を守り、会社を成長させることが最優先ではないでしょうか。現状維持が最善とは限りません。物流の見直しで、社員への還元や新たな事業への投資という選択肢を広げましょう。</p></div>
+            </details>
+            
+            </div>
+            <h3 className="mt-9 text-xl font-bold sm:text-2xl">物流を任せ、経営資源を取り戻す。<span className="block text-sm mt-2 text-amber-800">5つの経営メリット</span></h3>
+            <details className="group mt-4 rounded-xl border border-zinc-200 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-800 [&::-webkit-details-marker]:hidden">
+                <span>時間・人材・スペース・利益・成長の詳細</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["01", "時間を取り戻す。", "梱包・発送の時間を、営業・商品開発・販路拡大へ。"],
+                ["02", "人材を取り戻す。", "社員が本来の能力を発揮できる仕事に集中しやすくする。"],
+                ["03", "スペースを取り戻す。", "在庫や段ボールに占有されたオフィスを、仕事を生む場所へ。"],
+                ["04", "利益を見直す。", "人件費・家賃・残業・運賃・資材・管理工数を含めた総コストで比較する。"],
+                ["05", "成長の機会を取り戻す。", "専門の物流会社と連携し、繁忙期の負担や作業ミスを減らし、事業拡大に備える。"],
+              ].map(([number, title, text]) => (
+                <article key={number} className="rounded-xl border border-black/10 bg-white p-5">
+                  <p className="text-2xl font-bold text-amber-700">{number}</p>
+                  <h4 className="mt-2 text-lg font-bold">{title}</h4>
+                  <p className="mt-2 text-sm leading-7 text-zinc-700">{text}</p>
+                </article>
+              ))}
+            </div>
+            </div>
+            </details>
+            <h3 className="mt-8 text-2xl font-bold">インコストという名の、見えないコスト。</h3>
+            <LogisticsCostSimulator />
           </div>
         </section>
 
@@ -318,7 +351,12 @@ export default function HomePage() {
                     <p className="text-xs font-bold text-amber-700">{person.role}</p>
                     <h3 className="mt-1 text-lg font-bold">{person.name}</h3>
                     <p className="mt-3 font-bold leading-7">{person.title}</p>
-                    <p className="mt-2 text-sm leading-7 text-zinc-600">{person.text}</p>
+                    <details className="group mt-4 rounded-xl border border-zinc-200 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-800 [&::-webkit-details-marker]:hidden">
+                <span>メッセージを読む</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><p className="mt-2 text-sm leading-7 text-zinc-600">{person.text}</p></div>
+            </details>
                   </div>
                 </article>
               ))}
