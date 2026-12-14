@@ -190,11 +190,15 @@ export default function LogisticsPage() {
 
         <MetricsBar />
 
-        <section id="speed" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
+        <section id="speed" className="scroll-mt-24 bg-zinc-950 py-7 text-white sm:py-10">
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">SPEED &amp; FLEXIBILITY</p>
             <h2 className={heading}><span className="block">急なご依頼にも、</span><span className="block">すぐ動く。</span></h2>
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <details className="group mt-4 rounded-xl border border-white/20 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-300 [&::-webkit-details-marker]:hidden">
+                <span>対応スピードの詳細を見る</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><div className="mt-6 grid gap-3 sm:grid-cols-3">
               {[
                 ["迅速なレスポンス", "ご相談内容を速やかに確認します。"],
                 ["スピーディーなお見積り", "数量・配送条件に合わせてご提案します。"],
@@ -205,7 +209,8 @@ export default function LogisticsPage() {
                   <p className="mt-2 text-sm leading-7 text-zinc-300">{text}</p>
                 </article>
               ))}
-            </div>
+            </div></div>
+            </details>
             <p className="mt-3 text-xs leading-6 text-zinc-400">※開始日は入荷状況・作業内容・受入体制によります。当日発送を保証するものではありません。</p>
             <a href="/company?inquiry=spot#contact" className={`${button} mt-5`}>お急ぎの案件を相談する →</a>
           </div>
