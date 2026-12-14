@@ -76,15 +76,20 @@ export default function NaishokuPage() {
           </div>
         </section>
         <MetricsBar />
-        <section id="speed" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
+        <section id="speed" className="scroll-mt-24 bg-zinc-950 py-7 text-white sm:py-10">
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">SPEED &amp; FLEXIBILITY</p>
             <h2 className="mt-3 text-3xl font-bold leading-relaxed sm:text-4xl">早く返す。<span className="block text-amber-400 sm:inline">早く動く。</span></h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <details className="group mt-4 rounded-xl border border-white/20 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-300 [&::-webkit-details-marker]:hidden">
+                <span>対応スピードの詳細を見る</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><div className="mt-5 grid gap-3 sm:grid-cols-3">
               {[["迅速なレスポンス", "急なご相談にも速やかに対応。"], ["スピーディーなお見積り", "作業条件を確認し、迅速にご提案。"], ["最短当日から作業開始", "条件が整えば、ご依頼当日から作業します。経営層と現場が連携し、迅速に判断します。"]].map(([title, text]) => (
                 <article key={title} className="rounded-xl border border-white/20 p-4"><h3 className="font-bold text-amber-300">{title}</h3><p className="mt-2 text-sm leading-7 text-zinc-300">{text}</p></article>
               ))}
-            </div>
+            </div></div>
+            </details>
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">{["小ロット歓迎", "スポット歓迎", "作業だけでもOK", "繁忙期の外注歓迎", "相見積り歓迎", "継続案件歓迎"].map(item => <p key={item} className="rounded-lg border border-amber-400/30 p-3 text-center text-sm text-amber-300">{item}</p>)}</div>
             <a href="/company?inquiry=spot#contact" className={`${button} mt-5 w-full sm:w-auto`}>お急ぎの案件を相談する →</a>
             <p className="mt-3 text-xs leading-6 text-zinc-400">※作業開始日は入荷状況・作業内容・受入体制によります。</p>
@@ -105,8 +110,14 @@ export default function NaishokuPage() {
         </section>
         <section id="welcome" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14">
           <div className={container}><p className={label}>YOUR CHALLENGES</p><h2 className={heading}><span className="block sm:inline">こんなお悩み、</span><span className="block sm:inline">ありませんか？</span></h2>
-            <div className="mt-5 grid gap-2 sm:grid-cols-2">{["急な検品が発生した", "人手が足りず納期に間に合わない", "少量なので他社に断られた", "繁忙期だけ外注したい", "現在の作業費を見直したい", "今の委託先の対応が遅い"].map(item => <p key={item} className="rounded-lg bg-white p-3 text-sm font-semibold">✓ {item}</p>)}</div>
+            <details className="group mt-4 rounded-xl border border-zinc-200 px-3 sm:px-4">
+              <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-800 [&::-webkit-details-marker]:hidden">
+                <span>よくあるご相談を詳しく見る</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
+              </summary>
+              <div className="pb-4"><div className="mt-5 grid gap-2 sm:grid-cols-2">{["急な検品が発生した", "人手が足りず納期に間に合わない", "少量なので他社に断られた", "繁忙期だけ外注したい", "現在の作業費を見直したい", "今の委託先の対応が遅い"].map(item => <p key={item} className="rounded-lg bg-white p-3 text-sm font-semibold">✓ {item}</p>)}</div>
             <p className="mt-4 text-sm leading-7">数量・仕様・予算が未定でも、まずはご相談ください。同業の物流会社様からの外注や委託先の切り替え相談も歓迎します。</p>
+            </div>
+            </details>
             <a href={contactHref} className={`${button} mt-5 w-full sm:w-auto`}>作業について相談する →</a>
           </div>
         </section>
