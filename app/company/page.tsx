@@ -269,28 +269,81 @@ export default function CompanyPage() {
         {/* EXECUTIVE MESSAGES */}
         <section id="team" className="scroll-mt-24 bg-[#fbfaf7] py-12 sm:py-16">
           <div id="executive-messages" className="mx-auto max-w-5xl scroll-mt-24 px-4 sm:px-6">
-            <p className="text-xs font-bold tracking-widest text-amber-700">OUR TEAM</p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">相談しやすく、<br />決断も、行動も早く。</h2>
-            <p className="mt-4 text-sm leading-8 text-zinc-600">最初のご相談から現場の対応まで。経営陣が連携し、お客様の物流課題に向き合います。</p>
+            <p className="text-xs font-bold tracking-widest text-amber-700">EXECUTIVE MESSAGE</p>
+            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">経営陣からのメッセージ</h2>
             <div className="mt-8 grid gap-6">
-              {[
-                {"name": "Kazuhiro Fuchigami", "role": "代表取締役社長", "image": "/images/seo-team-kazuhiro.webp", "height": 1024, "title": "返事は早く。行動は大胆に。", "paragraphs": ["博多の九州男児、淵上和博です。10代から掲げていた夢は、30代で必ず独立すること。大学では流通科学を学び、物流関連分野を専攻。卒業後、日本全国、知らない人はいないであろう某大手運送会社に新卒入社。16年以上勤務し、若くして営業係長へと昇進。約8年間にわたり管理職を務め、物流業界の第一線を駆け抜けてきました。", "会社の看板を外したとき、自分自身の実力はどこまで通用するのか。誰も自分を知らない場所で、ゼロから勝負してみたい。", "人生を変えたのは、一本のインターホン。大阪を訪れた際、偶然見つけた一つの倉庫。場所は大阪府守口市。当時の私は守口市の読み方すら知らず、そんな市が存在することさえ知りませんでした。知り合いは一人もいない。しかし、挑戦するには最高の環境でした。", "大家さんのインターホンを鳴らし、直接交渉。返ってきた言葉は、「ええですよ〜！」。その一言をきっかけに、16年以上勤めた大企業からの脱サラを決意。会社の看板も、肩書きも、安定した立場も手放し、縁もゆかりもない大阪の地で勝負することを選びました。これが、株式会社GAMIの原点です。", "私が会社員時代から最も大切にしてきたのは、レスポンスの速さです。お客様を待たせない。判断を先延ばしにしない。できない理由より、できる方法を考える。メールや電話だけでは伝わらないことがあるなら、直接会いに行く。必要とされるなら、全国どこへでも足を運ぶ。", "大手企業で培った経験と、小さな会社だからこそできる柔軟性を武器に、常識にとらわれず、迅速に、そして大胆に行動する。「GAMIなら、何かやってくれそうだ。」そう思っていただける企業でありたい。", "小さな商品を扱う会社ですが、志まで小さくするつもりはありません。No.1ではなく、ONLY 1へ。あの日、一本のインターホンから始まった挑戦は、今も続いています。"], "closing": "〜上へ。前へ。〜 常に、未来進行形。", "link": "訪問・物流体制の相談をする"},
-                {"name": "Mayu Kotera", "role": "専務取締役", "image": "/images/seo-team-mayu.webp", "height": 1536, "title": "まずは、一つのご相談から。", "paragraphs": ["「こんな小さな仕事でもお願いできるのかな？」「急な依頼だけど、対応してもらえるかな？」「今の物流コストは適正なのかな？」そんな疑問やお悩みがございましたら、ぜひ一度、GAMIにご相談ください。", "ご依頼内容が具体的に決まっていなくても構いません。お客様のお話を丁寧にお伺いし、商品特性や物量、ご予算に合わせて、最適な物流方法を一緒に考えてまいります。", "私たちが大切にしているのは、迅速なレスポンスと、きめ細やかな対応です。小ロットの内職・検品・流通加工から、継続的な発送代行まで、一つひとつのご依頼に誠実に向き合います。", "無理に契約をおすすめすることはありません。現在のお取引条件が適切であれば、そのまま継続されることをおすすめする場合もございます。", "お客様にとって、最も相談しやすい物流パートナーでありたいと考えております。"], "closing": "一つのご相談から、一つのお取引へ。そして、長いお付き合いへ。", "link": "無料相談・お見積り"},
-              ].map((person) => (
-                <article key={person.name} className="grid overflow-hidden rounded-2xl border border-black/10 bg-white md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
-                  <div className="flex h-64 items-center justify-center bg-[#fafaf9] sm:h-80 md:h-auto md:max-h-80">
-                    <img src={person.image} alt={`${person.role} ${person.name}のイラスト`} width={1024} height={person.height} loading="lazy" className="h-full w-full object-contain" />
+              <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
+                <div className="bg-zinc-950 p-6 text-white sm:p-10">
+                  <p className="text-xs font-bold tracking-widest text-[#d4af65]">CEO MESSAGE</p>
+                  <h3 className="mt-5 text-[clamp(2rem,6vw,3.5rem)] font-bold leading-tight">誰よりも早く。<br /><span className="text-[#d4af65]">誰よりも前へ。</span></h3>
+                  <div className="mt-6 space-y-3 text-base leading-8">
+                    <p>大きな会社より、大きな存在でありたい。</p>
+                    <p>必要とされるなら、全国どこへでも。</p>
+                    <p>小さな商品を扱う会社ですが、志まで小さくするつもりはありません。</p>
                   </div>
-                  <div className="flex flex-1 flex-col p-5 sm:p-7">
-                    <p className="text-xs font-bold text-amber-700">{person.role}</p>
-                    <h3 className="mt-2 break-words text-[clamp(1.2rem,5vw,1.5rem)] font-bold">{person.name}</h3>
-                    <p className="mt-5 text-xl font-bold leading-relaxed">{person.title}</p>
-                    {person.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-sm leading-8 text-zinc-700">{paragraph}</p>)}
-                    <p className="mt-5 border-l-2 border-amber-500 pl-3 text-base font-bold leading-7">{person.closing}</p>
-                    <div className="mt-auto pt-6"><a href="#contact" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-amber-500 px-4 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400">{person.link} →</a>{person.role === "専務取締役" && <a href="/company?inquiry=diagnosis#contact" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-amber-600 px-4 py-3 text-center text-sm font-bold text-amber-800 hover:bg-amber-50">物流コスト・単価診断 →</a>}</div>
+                  <p className="mt-6 text-xl font-bold text-[#d4af65]">No.1ではなく、ONLY 1へ。</p>
+                  <div className="mt-6 text-right"><p className="text-xs text-zinc-300">株式会社GAMI　代表取締役社長</p><p className="mt-1 text-xl font-bold">淵上 和博</p></div>
+                </div>
+                <details className="group p-5 sm:p-8">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span><span className="block text-xs font-bold tracking-widest text-amber-700">FOUNDING STORY</span><span className="mt-2 block font-bold">人生を変えた、一本のインターホン。</span><span className="mt-1 block text-sm text-zinc-600">代表メッセージ・創業ストーリーを読む</span></span><span aria-hidden="true" className="text-2xl text-amber-700 group-open:hidden">＋</span><span aria-hidden="true" className="hidden text-2xl text-amber-700 group-open:inline">−</span></summary>
+                  <div className="mt-6 space-y-4 border-t border-black/10 pt-6 text-sm leading-8 text-zinc-700 sm:text-base">
+                    <h4 className="text-xl font-bold text-zinc-950">安定より、挑戦。肩書きより、実力。</h4>
+                    <p>博多の九州男児、淵上和博です。</p>
+                    <p>10代から掲げていた夢は、30代で必ず独立すること。</p>
+                    <p>大学では流通科学を学び、物流関連分野を専攻。卒業後、日本全国、知らない人はいないであろう某大手運送会社に新卒入社。</p>
+                    <p>16年以上勤務し、若くして営業係長へと昇進。約8年間にわたり管理職を務め、物流業界の第一線を駆け抜けてきました。</p>
+                    <p>そこで培った経験、知識、そして福岡で築き上げた人とのご縁は、今も私の大切な財産です。</p>
+                    <p>しかし、私には常に一つの問いがありました。</p>
+                    <p className="font-bold">会社の看板を外したとき、自分自身の実力はどこまで通用するのか。</p>
+                    <p>誰も自分を知らない場所で、ゼロから勝負してみたい。</p>
+                    <h4 className="border-t border-black/10 pt-6 text-xl font-bold text-zinc-950">人生を変えた、一本のインターホン。</h4>
+                    <p>大阪を訪れた際、偶然見つけた一つの倉庫。場所は、大阪府守口市。</p>
+                    <p>当時の私は守口市の読み方すら知らず、そんな市が存在することさえ知りませんでした。</p>
+                    <p>知り合いは一人もいない。しかし、挑戦するには最高の環境でした。</p>
+                    <p>大家さんのインターホンを鳴らし、直接交渉。返ってきた言葉は、</p>
+                    <p className="text-2xl font-bold text-amber-700">「ええですよ〜！」</p>
+                    <p>その一言をきっかけに、16年以上勤めた大企業からの脱サラを決意。</p>
+                    <p>会社の看板も、肩書きも、安定した立場も手放し、縁もゆかりもない大阪の地で勝負することを選びました。</p>
+                    <p>これが、株式会社GAMIの原点です。</p>
+                    <h4 className="border-t border-black/10 pt-6 text-xl font-bold text-zinc-950">必要とされるなら、全国どこへでも。</h4>
+                    <p>私が会社員時代から最も大切にしてきたのは、レスポンスの速さです。</p>
+                    <p>お客様を待たせない。判断を先延ばしにしない。</p>
+                    <p>メールや電話だけでは伝わらないことがあるなら、直接会いに行く。必要とされるなら、全国どこへでも足を運ぶ。</p>
+                    <p>大手企業で培った経験と、小さな会社だからこそできる柔軟性を武器に、迅速に、そして大胆に行動する。</p>
+                    <p className="font-bold">大きな会社より、大きな存在でありたい。</p>
+                    <p>小さな商品を扱う会社ですが、志まで小さくするつもりはありません。</p>
+                    <p className="text-xl font-bold text-amber-700">No.1ではなく、ONLY 1へ。</p>
+                    <p>あの日、一本のインターホンから始まった挑戦は、今も続いています。</p>
+                    <div className="rounded-xl bg-zinc-950 p-6 text-center text-white"><p className="text-xl font-bold text-[#d4af65]">〜上へ。前へ。〜</p><p>常に、未来進行形。</p></div>
+                    <p className="text-right font-bold">株式会社GAMI　代表取締役社長　淵上 和博</p>
                   </div>
-                </article>
-              ))}
+                </details>
+              </article>
+              <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
+                <div className="p-6 sm:p-10">
+                  <p className="text-xs font-bold tracking-widest text-amber-700">DIRECTOR MESSAGE</p>
+                  <h3 className="mt-5 text-2xl font-bold leading-tight sm:text-4xl">どんな小さなご相談も、<br /><span className="text-amber-700">大切なご縁です。</span></h3>
+                  <p className="mt-5 text-base leading-8">小ロットでも、急なご依頼でも、まだ内容が決まっていなくても構いません。</p>
+                  <p className="mt-3 font-bold leading-8">お客様にとって、最も相談しやすい物流パートナーへ。</p>
+                  <div className="mt-6 text-right"><p className="text-xs text-zinc-600">株式会社GAMI　専務取締役</p><p className="mt-1 text-xl font-bold">Mayu Kotera</p></div>
+                </div>
+                <details className="group border-t border-black/10 p-5 sm:p-8">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">専務メッセージを読む<span aria-hidden="true" className="text-2xl text-amber-700 group-open:hidden">＋</span><span aria-hidden="true" className="hidden text-2xl text-amber-700 group-open:inline">−</span></summary>
+                  <div className="mt-6 space-y-4 text-sm leading-8 text-zinc-700 sm:text-base">
+                    <h4 className="text-xl font-bold text-zinc-950">まずは、一つのご相談から。</h4>
+                    <p>「こんな小さな仕事でもお願いできるのかな？」<br />「急な依頼だけど、対応してもらえるかな？」<br />「今の物流コストは適正なのかな？」</p>
+                    <p>そんな疑問やお悩みがございましたら、ぜひ一度、GAMIにご相談ください。</p>
+                    <p>ご依頼内容が具体的に決まっていなくても構いません。</p>
+                    <p>お客様のお話を丁寧にお伺いし、商品特性や物量、ご予算に合わせて、最適な物流方法を一緒に考えてまいります。</p>
+                    <p>私たちが大切にしているのは、迅速なレスポンスと、きめ細やかな対応です。</p>
+                    <p>小ロットの内職・検品・流通加工から、継続的な発送代行まで、一つひとつのご依頼に誠実に向き合います。</p>
+                    <p>無理に契約をおすすめすることはありません。現在のお取引条件が適切であれば、そのまま継続されることをおすすめする場合もございます。</p>
+                    <p className="font-bold">一つのご相談から、一つのお取引へ。そして、長いお付き合いへ。</p>
+                    <p>お客様にとって、最も相談しやすい物流パートナーでありたいと考えております。</p>
+                  </div>
+                </details>
+                <div className="grid gap-3 px-5 pb-6 sm:grid-cols-2 sm:px-8"><a href="#contact" className="rounded-full bg-amber-500 px-5 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400">無料相談・お見積り →</a><a href="/company?inquiry=diagnosis#contact" className="rounded-full border border-zinc-900 px-5 py-3 text-center text-sm font-bold">無料物流コスト・単価診断 →</a></div>
+              </article>
             </div>
           </div>
         </section>
