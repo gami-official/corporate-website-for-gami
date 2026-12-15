@@ -272,13 +272,13 @@ export default function CompanyPage() {
             <p className="text-xs font-bold tracking-widest text-amber-700">OUR TEAM</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">相談しやすく、<br />決断も、行動も早く。</h2>
             <p className="mt-4 text-sm leading-8 text-zinc-600">最初のご相談から現場の対応まで。経営陣が連携し、お客様の物流課題に向き合います。</p>
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div className="mt-8 grid gap-6">
               {[
-                { name: "Kazuhiro Fuchigami", role: "代表取締役社長", image: "/images/seo-team-kazuhiro.webp", height: 1024, title: "必要とされるなら、全国どこへでも。", paragraphs: ["お客様からご相談をいただいたら、まず動く。それが私の信条です。必要に応じて全国どこへでも直接お伺いし、お客様と顔を合わせてお打ち合わせします。国内にとどまらず、海外のお客様のもとへも足を運んでいます。", "小さな案件でも、大きな案件でも、向き合う姿勢は変わりません。コスト、納期、品質、現在の物流体制。経営者として責任を持って向き合い、迅速な判断と行動で解決を目指します。", "物流をお任せいただいたお客様には、これまで国内外で築いてきた企業や経営者とのつながりも、役に立てる場面があればご紹介します。お客様の事業が成長することが、私たちの成長にもつながると考えています。"], closing: "早く返す。早く動く。最後までやり切る。", link: "訪問・物流体制の相談をする" },
-                { name: "Mayu Kotera", role: "専務取締役", image: "/images/seo-team-mayu.webp", height: 1536, title: "どんな小さなお悩みも、まずは私に。", paragraphs: ["「こんなことまで相談してもいいのかな？」と思うようなことでも、遠慮なくお聞かせください。お客様からは物流に限らず、日々のお仕事や事業のお悩みをお聞きすることもよくあります。物流のご依頼が初めての方、数量や予算が未定の方も歓迎します。", "お客様とGAMIをつなぐ最初の窓口として、相談しやすさとレスポンスの早さを大切にしています。まずはお話を丁寧にお聞きし、代表や現場と速やかに連携します。すぐに答えが出ないことも、一緒に考え、できることから動いていきます。"], closing: "相談してよかった。頼んでよかった。", link: "小さなお悩みから相談する" },
+                {"name": "Kazuhiro Fuchigami", "role": "代表取締役社長", "image": "/images/seo-team-kazuhiro.webp", "height": 1024, "title": "返事は早く。行動は大胆に。", "paragraphs": ["博多の九州男児、淵上和博です。10代から掲げていた夢は、30代で必ず独立すること。大学では流通科学を学び、物流関連分野を専攻。卒業後、日本全国、知らない人はいないであろう某大手運送会社に新卒入社。16年以上勤務し、若くして営業係長へと昇進。約8年間にわたり管理職を務め、物流業界の第一線を駆け抜けてきました。", "会社の看板を外したとき、自分自身の実力はどこまで通用するのか。誰も自分を知らない場所で、ゼロから勝負してみたい。", "人生を変えたのは、一本のインターホン。大阪を訪れた際、偶然見つけた一つの倉庫。場所は大阪府守口市。当時の私は守口市の読み方すら知らず、そんな市が存在することさえ知りませんでした。知り合いは一人もいない。しかし、挑戦するには最高の環境でした。", "大家さんのインターホンを鳴らし、直接交渉。返ってきた言葉は、「ええですよ〜！」。その一言をきっかけに、16年以上勤めた大企業からの脱サラを決意。会社の看板も、肩書きも、安定した立場も手放し、縁もゆかりもない大阪の地で勝負することを選びました。これが、株式会社GAMIの原点です。", "私が会社員時代から最も大切にしてきたのは、レスポンスの速さです。お客様を待たせない。判断を先延ばしにしない。できない理由より、できる方法を考える。メールや電話だけでは伝わらないことがあるなら、直接会いに行く。必要とされるなら、全国どこへでも足を運ぶ。", "大手企業で培った経験と、小さな会社だからこそできる柔軟性を武器に、常識にとらわれず、迅速に、そして大胆に行動する。「GAMIなら、何かやってくれそうだ。」そう思っていただける企業でありたい。", "小さな商品を扱う会社ですが、志まで小さくするつもりはありません。No.1ではなく、ONLY 1へ。あの日、一本のインターホンから始まった挑戦は、今も続いています。"], "closing": "〜上へ。前へ。〜 常に、未来進行形。", "link": "訪問・物流体制の相談をする"},
+                {"name": "Mayu Kotera", "role": "専務取締役", "image": "/images/seo-team-mayu.webp", "height": 1536, "title": "まずは、一つのご相談から。", "paragraphs": ["「こんな小さな仕事でもお願いできるのかな？」「急な依頼だけど、対応してもらえるかな？」「今の物流コストは適正なのかな？」そんな疑問やお悩みがございましたら、ぜひ一度、GAMIにご相談ください。", "ご依頼内容が具体的に決まっていなくても構いません。お客様のお話を丁寧にお伺いし、商品特性や物量、ご予算に合わせて、最適な物流方法を一緒に考えてまいります。", "私たちが大切にしているのは、迅速なレスポンスと、きめ細やかな対応です。小ロットの内職・検品・流通加工から、継続的な発送代行まで、一つひとつのご依頼に誠実に向き合います。", "無理に契約をおすすめすることはありません。現在のお取引条件が適切であれば、そのまま継続されることをおすすめする場合もございます。", "お客様にとって、最も相談しやすい物流パートナーでありたいと考えております。"], "closing": "一つのご相談から、一つのお取引へ。そして、長いお付き合いへ。", "link": "無料相談・お見積り"},
               ].map((person) => (
-                <article key={person.name} className="flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white">
-                  <div className="flex h-64 items-center justify-center bg-[#fafaf9] sm:h-80">
+                <article key={person.name} className="grid overflow-hidden rounded-2xl border border-black/10 bg-white md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
+                  <div className="flex h-64 items-center justify-center bg-[#fafaf9] sm:h-80 md:h-auto md:max-h-80">
                     <img src={person.image} alt={`${person.role} ${person.name}のイラスト`} width={1024} height={person.height} loading="lazy" className="h-full w-full object-contain" />
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-7">
@@ -287,7 +287,7 @@ export default function CompanyPage() {
                     <p className="mt-5 text-xl font-bold leading-relaxed">{person.title}</p>
                     {person.paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-sm leading-8 text-zinc-700">{paragraph}</p>)}
                     <p className="mt-5 border-l-2 border-amber-500 pl-3 text-base font-bold leading-7">{person.closing}</p>
-                    <div className="mt-auto pt-6"><a href="#contact" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-amber-500 px-4 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400">{person.link} →</a></div>
+                    <div className="mt-auto pt-6"><a href="#contact" className="inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-amber-500 px-4 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400">{person.link} →</a>{person.role === "専務取締役" && <a href="/company?inquiry=diagnosis#contact" className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-amber-600 px-4 py-3 text-center text-sm font-bold text-amber-800 hover:bg-amber-50">物流コスト・単価診断 →</a>}</div>
                   </div>
                 </article>
               ))}
@@ -334,7 +334,7 @@ export default function CompanyPage() {
               <h2 className="mt-3 text-[clamp(1.35rem,5vw,1.875rem)] font-bold leading-relaxed"><span className="block">御社の物流部門へ。</span><span className="block text-amber-300">専属の物流チームを。</span></h2>
               <p className="mt-4 text-sm leading-7 text-white/90">倉庫を借りずに、ブランドの物流拠点を持つ。メーカーからの直接納品や、検品・梱包・発送まで、必要な体制をご提案します。</p>
               <p className="mt-3 text-sm leading-7 text-white/90">専属窓口・専用オペレーションも有料オプションとして対応可能です。業務範囲や体制は個別にご相談ください。</p>
-              <a href="/company?inquiry=dedicated#contact" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-5 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-300">専属物流体制を相談する →</a>
+              <a href="#contact" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-amber-400 px-5 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-300">専属物流体制を相談する →</a>
             </div>
           </div>
         </section>
