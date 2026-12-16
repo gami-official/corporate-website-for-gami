@@ -5,7 +5,7 @@ import { MetricsBar } from "@/components/metrics-bar"
 
 const pageTitle = "大阪の内職外注・検品代行・流通加工・セット組み｜株式会社GAMI"
 const pageDescription = "大阪府守口市の株式会社GAMI。内職外注・検品代行・袋詰め・シール貼り・セット組み・ギフト梱包に対応。作業のみ、スポット、継続、大量案件も全国からご相談いただけます。条件が整えば最短当日から作業開始。内職・検品・流通加工の単価1項目から無料診断。"
-const image = "/images/gami-pixel-naishoku.webp"
+const image = "/images/gami-photo-inspection.webp"
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
   description: pageDescription,
@@ -20,12 +20,12 @@ const button = "inline-flex min-h-[48px] items-center justify-center rounded-ful
 const diagnosisHref = "/company?inquiry=diagnosis#contact"
 const contactHref = "/company?inquiry=naishoku#contact"
 const workItems = [
-  { title: "商品検品・仕分け", en: "INSPECTION", image: "/images/gami-pixel-inspection.webp", text: "外観・傷・汚れ・数量・品番・付属品の確認、良品と不良品の仕分け。" },
-  { title: "セット組み", en: "KITTING", image: "/images/gami-pixel-kitting.webp", text: "販売用セット・限定商品・付属品の同梱、定期便のセット組み。" },
-  { title: "袋詰め・封入", en: "PACKING", image: "/images/gami-pixel-packing.webp", text: "OPP袋への袋詰め、封筒への封入・封緘、説明書や特典の同梱。" },
-  { title: "シール貼り・タグ付け", en: "LABELING", image: "/images/gami-pixel-labeling.webp", text: "バーコード・商品ラベル・値札の貼付、タグ付け。" },
-  { title: "ギフト梱包", en: "GIFT PACKING", image: "/images/gami-pixel-gift-v2.webp", text: "季節ギフト・記念品・販促品の詰め合わせ、包装、カード封入。" },
-  { title: "大量内職・短期作業", en: "BULK OPERATIONS", image: "/images/gami-pixel-bulk-operation.webp", text: "発売前や繁忙期の作業。協力会社との連携も含めて体制を検討します。" },
+  { title: "商品検品・仕分け", en: "INSPECTION", image: "/images/gami-photo-inspection.webp", text: "外観・傷・汚れ・数量・品番・付属品の確認、良品と不良品の仕分け。" },
+  { title: "セット組み", en: "KITTING", image: "/images/gami-photo-inspection.webp", text: "販売用セット・限定商品・付属品の同梱、定期便のセット組み。" },
+  { title: "袋詰め・封入", en: "PACKING", image: "/images/gami-photo-packaging.webp", text: "OPP袋への袋詰め、封筒への封入・封緘、説明書や特典の同梱。" },
+  { title: "シール貼り・タグ付け", en: "LABELING", image: "/images/gami-photo-inspection.webp", text: "バーコード・商品ラベル・値札の貼付、タグ付け。" },
+  { title: "ギフト梱包", en: "GIFT PACKING", image: "/images/gami-photo-gift.webp", text: "季節ギフト・記念品・販促品の詰め合わせ、包装、カード封入。" },
+  { title: "大量内職・短期作業", en: "BULK OPERATIONS", image: "/images/gami-photo-inspection.webp", text: "発売前や繁忙期の作業。協力会社との連携も含めて体制を検討します。" },
 ]
 const products = ["アパレル・帽子", "アクセサリー・雑貨", "化粧品・美容商材", "キャラクターグッズ", "トレーディングカード", "ノベルティ・販促品", "ギフト・限定セット", "小型EC商品", "アーティスト・推し活グッズ", "クリエイター・SNS発ブランド"]
 const faqs = [
@@ -52,7 +52,7 @@ const structuredData = {
   serviceType: ["内職作業代行", "検品代行", "流通加工", "セット組み", "袋詰め", "封入作業", "ラベル貼付", "ギフト梱包"],
 }
 function ServiceImage({ src, alt }: { src: string; alt: string }) {
-  const pixel = src.includes("gami-pixel-")
+  const pixel = src.includes("gami-pixel-") || src.includes("gami-photo-")
   return <div className="overflow-hidden rounded-lg"><img src={src} alt={alt} width={pixel ? 1280 : 1536} height={pixel ? 720 : 1024} loading="lazy" decoding="async" className={pixel ? "h-auto w-full object-contain" : "aspect-[16/10] w-full object-cover"} /></div>
 }
 export default function NaishokuPage() {
@@ -98,7 +98,7 @@ export default function NaishokuPage() {
         <section id="work-items" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className={container}>
             <p id="services" className={`${label} scroll-mt-24`}>OUR SERVICES</p><h2 className={heading}>対応作業</h2>
-            <div className="mt-5 max-w-3xl"><ServiceImage src="/images/gami-pixel-naishoku.webp" alt="内職・検品・流通加工のドット絵イラスト" /></div>
+            <div className="mt-5 max-w-3xl"><ServiceImage src="/images/gami-photo-inspection.webp" alt="内職・検品・流通加工のイメージ" /></div>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {workItems.map(item => <article key={item.en} id={({ INSPECTION: "inspection", KITTING: "kitting", PACKING: "packing", LABELING: "labeling", "GIFT PACKING": "gift", "BULK OPERATIONS": "bulk" } as Record<string, string>)[item.en]} className="min-w-0 scroll-mt-24 overflow-hidden rounded-xl border border-black/10 bg-[#fafaf9]">
                 <ServiceImage src={item.image} alt={`${item.title}のイメージ`} />
@@ -125,7 +125,7 @@ export default function NaishokuPage() {
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">FREE UNIT COST REVIEW</p>
             <h2 className={heading}><span className="block">たった1円と考えるか。</span><span className="block text-amber-400">年間120万円と考えるか。</span></h2>
-            <div className="mt-5 max-w-3xl"><ServiceImage src="/images/gami-pixel-cost-diagnosis.webp" alt="物流コスト無料診断のイラスト" /></div>
+            <div className="mt-5 max-w-3xl"><ServiceImage src="/images/gami-photo-cost.webp" alt="物流コスト無料診断のイメージ" /></div>
             <p className="mt-4 max-w-2xl text-sm leading-8 text-zinc-300">検品・袋詰め・シール貼り・セット組みなど、1つの作業単価から無料で診断します。現在の単価と作業内容、数量をお知らせください。共有可能な見積書があれば、すぐに比較に着手します。</p>
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[["1円", "1個あたりの単価差"], ["10万個", "月間作業数量"], ["120万円", "年間のコスト差"]].map(([value, text]) => <div key={value} className="rounded-xl border border-white/20 p-4"><p className="text-2xl font-bold text-amber-400 sm:text-3xl">{value}</p><p className="mt-2 text-xs text-zinc-300">{text}</p></div>)}
@@ -137,7 +137,7 @@ export default function NaishokuPage() {
         </section>
         <section id="creator" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
-            <ServiceImage src="/images/gami-pixel-creator-v3.webp" alt="クリエイター向けグッズ物流のイラスト" />
+            <ServiceImage src="/images/gami-photo-creator.webp" alt="クリエイター向けグッズ物流のイメージ" />
             <div><p className={label}>CREATOR &amp; FAN GOODS</p><h2 className={heading}><span className="block">作品づくりに、</span><span className="block">集中してください。</span></h2><p className="mt-4 text-sm leading-8 text-zinc-600">アーティスト・作家・アイドル・クリエイターの限定グッズも、1案件から。メーカー直納、検品、特典封入、セット組み、印刷段ボールの手配、発送までご相談いただけます。箱を開ける瞬間の感動まで考えます。</p><p className="mt-3 text-sm leading-7 text-zinc-600">GAMI OSAKA BASEをブランドの物流拠点として活用できます。専属窓口・専用オペレーションも有料オプションとして個別にご提案します。</p><a href="/company?inquiry=creator#contact" className={`${button} mt-5 w-full sm:w-auto`}>グッズ作業・発送を相談する →</a></div>
           </div>
         </section>
