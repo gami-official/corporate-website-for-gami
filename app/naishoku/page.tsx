@@ -30,7 +30,7 @@ const workItems = [
 const products = ["アパレル・帽子", "アクセサリー・雑貨", "化粧品・美容商材", "キャラクターグッズ", "トレーディングカード", "ノベルティ・販促品", "ギフト・限定セット", "小型EC商品", "アーティスト・推し活グッズ", "クリエイター・SNS発ブランド"]
 const faqs = [
   ["段ボール数箱の少量でも依頼できますか？", "はい。小ロットからご相談いただけます。作業内容・数量を確認してお見積りします。"],
-  ["1回限りのスポット作業でも大丈夫ですか？", "はい。単発・短期・繁忙期だけの外注も歓迎します。"],
+  ["一回きりの発送や単発作業でも依頼できますか？", "はい、もちろんです。一回きりの発送、単発の検品・内職、繁忙期だけの外注も歓迎します。長期契約は必要ありません。"],
   ["急ぎの案件はいつから作業できますか？", "商品・資材の入荷、作業仕様、受入体制などの条件が整えば最短当日から開始できます。まずはご希望の納期をお知らせください。"],
   ["作業だけでも依頼できますか？", "はい。保管や発送を伴わない検品・袋詰め・セット組みなども歓迎します。"],
   ["数量や仕様が未定でも相談できますか？", "はい。計画段階でもご相談いただけます。必要な情報を一緒に整理します。"],
@@ -72,7 +72,8 @@ export default function NaishokuPage() {
               <span className="block text-amber-400">内職・検品・流通加工</span>
               <span className="mt-3 block text-[0.65em]">作業だけでも、GAMIへ。</span>
             </h1>
-            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">小ロット・スポットから大量案件まで。</p>
+            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">段ボール数箱の検品から大量のセット組みまで。<br />一回きりの作業・発送も歓迎します。</p>
+            <a href={contactHref} className={`${button} mt-6 w-full sm:w-auto`}>まずは無料で相談する →</a>
           </div>
         </section>
         <MetricsBar />
@@ -98,13 +99,14 @@ export default function NaishokuPage() {
         <section id="work-items" className="scroll-mt-24 bg-white py-12 sm:py-16">
           <div className={container}>
             <p id="services" className={`${label} scroll-mt-24`}>OUR SERVICES</p><h2 className={heading}>対応作業</h2>
-            <div className="mt-5 max-w-3xl"><ServiceImage src="/images/gami-photo-inspection.webp" alt="内職・検品・流通加工のイメージ" /></div>
+            <p className="mt-4 text-sm leading-7 text-zinc-600">必要な工程だけお任せいただけます。検品基準・梱包仕様・希望納期など、分かる範囲でお知らせください。</p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {workItems.map(item => <article key={item.en} id={({ INSPECTION: "inspection", KITTING: "kitting", PACKING: "packing", LABELING: "labeling", "GIFT PACKING": "gift", "BULK OPERATIONS": "bulk" } as Record<string, string>)[item.en]} className="min-w-0 scroll-mt-24 overflow-hidden rounded-xl border border-black/10 bg-[#fafaf9]">
                 <ServiceImage src={item.image} alt={`${item.title}のイメージ`} />
                 <div className="p-5"><p className={label}>{item.en}</p><h3 className="mt-2 text-lg font-bold leading-7">{item.title}</h3><p className="mt-2 text-sm leading-7 text-zinc-600">{item.text}</p><a href={item.en === "GIFT PACKING" ? "/company?inquiry=gift#contact" : contactHref} className={`${button} mt-4 w-full`}>作業費・納期を相談する →</a></div>
               </article>)}
             </div>
+            <p className="mt-3 text-xs text-zinc-500">掲載画像はAI生成による作業イメージです。</p>
             <p id="spot" className="mt-6 scroll-mt-24 text-sm leading-7 text-zinc-700">単発・短期から毎月の継続案件まで。物流会社・倉庫会社様からの作業外注も歓迎します。</p>
           </div>
         </section>
@@ -121,26 +123,8 @@ export default function NaishokuPage() {
             <a href={contactHref} className={`${button} mt-5 w-full sm:w-auto`}>作業について相談する →</a>
           </div>
         </section>
-        <section id="unit-diagnosis" className="scroll-mt-24 bg-zinc-950 py-12 text-white sm:py-16">
-          <div className={container}>
-            <p className="text-xs font-bold tracking-widest text-amber-400">FREE UNIT COST REVIEW</p>
-            <h2 className={heading}><span className="block">たった1円と考えるか。</span><span className="block text-amber-400">年間120万円と考えるか。</span></h2>
-            <div className="mt-5 max-w-3xl"><ServiceImage src="/images/gami-photo-cost.webp" alt="物流コスト無料診断のイメージ" /></div>
-            <p className="mt-4 max-w-2xl text-sm leading-8 text-zinc-300">検品・袋詰め・シール貼り・セット組みなど、1つの作業単価から無料で診断します。現在の単価と作業内容、数量をお知らせください。共有可能な見積書があれば、すぐに比較に着手します。</p>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {[["1円", "1個あたりの単価差"], ["10万個", "月間作業数量"], ["120万円", "年間のコスト差"]].map(([value, text]) => <div key={value} className="rounded-xl border border-white/20 p-4"><p className="text-2xl font-bold text-amber-400 sm:text-3xl">{value}</p><p className="mt-2 text-xs text-zinc-300">{text}</p></div>)}
-            </div>
-            <p className="mt-3 text-xs leading-6 text-zinc-400">※月10万個×1円×12ヶ月の試算。実際の削減額を保証するものではありません。</p>
-            <p className="mt-5 text-sm leading-8 text-zinc-300">現在の条件が適切なら継続をおすすめします。価格だけでなく品質・納期・作業条件も確認します。契約や委託先の変更は不要です。</p>
-            <a href={diagnosisHref} className={`${button} mt-5 w-full sm:w-auto`}>無料単価診断を依頼する →</a>
-          </div>
-        </section>
-        <section id="creator" className="scroll-mt-24 bg-white py-12 sm:py-16">
-          <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
-            <ServiceImage src="/images/gami-photo-studio.webp" alt="クリエイター向けグッズ物流のイメージ" />
-            <div><p className={label}>CREATOR &amp; FAN GOODS</p><h2 className={heading}><span className="block">作品づくりに、</span><span className="block">集中してください。</span></h2><p className="mt-4 text-sm leading-8 text-zinc-600">アーティスト・作家・アイドル・クリエイターの限定グッズも、1案件から。メーカー直納、検品、特典封入、セット組み、印刷段ボールの手配、発送までご相談いただけます。箱を開ける瞬間の感動まで考えます。</p><p className="mt-3 text-sm leading-7 text-zinc-600">GAMI OSAKA BASEをブランドの物流拠点として活用できます。専属窓口・専用オペレーションも有料オプションとして個別にご提案します。</p><a href="/company?inquiry=creator#contact" className={`${button} mt-5 w-full sm:w-auto`}>グッズ作業・発送を相談する →</a></div>
-          </div>
-        </section>
+        <section id="unit-diagnosis" className="scroll-mt-24 bg-white py-6"><div className={container}><div className="rounded-xl border border-zinc-200 p-5"><h2 className="text-xl font-bold">今の作業単価も、無料でご相談いただけます。</h2><p className="mt-3 text-sm leading-7">検品・袋詰め・セット組みなど、1項目から比較できます。契約は不要です。</p><a href={diagnosisHref} className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline">無料単価診断を相談する →</a></div></div></section>
+        <section id="creator" className="scroll-mt-24 bg-white py-6"><div className={container}><div className="rounded-xl border border-zinc-200 p-5"><h2 className="text-xl font-bold">限定グッズの加工・発送もご相談ください。</h2><a href="/creator" className="mt-3 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline">グッズ物流の詳細 →</a></div></div></section>
         <section id="products" className="scroll-mt-24 py-12 sm:py-16">
           <div className={container}>
             <p className={label}>PRODUCTS</p><h2 className={heading}>主な取扱商品</h2>
@@ -170,7 +154,7 @@ export default function NaishokuPage() {
           <div className={container}><p className={label}>FAQ</p><h2 className={heading}>よくある質問</h2><div className="mt-5 space-y-2">{faqs.map(([q,a]) => <details key={q} className="group rounded-xl border border-black/10 bg-white p-4"><summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold leading-7 text-zinc-950 [&::-webkit-details-marker]:hidden"><span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{q}</span><span aria-hidden="true" className="shrink-0 text-xl text-amber-700 group-open:rotate-45">+</span></summary><p className="mt-2 border-t border-black/10 pt-3 text-sm leading-7 text-zinc-600">{a}</p></details>)}</div></div>
         </section>
         <section className="bg-zinc-950 py-12 text-white sm:py-16">
-          <div className={`${container} text-center`}><p className="text-xs font-bold tracking-widest text-amber-400">COST &amp; SPEED</p><h2 className={heading}><span className="block">作業費も、納期も。</span><span className="block text-amber-400">まずはご相談ください。</span></h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-zinc-300">他社様のお見積りをお持ちでしたら、作業条件を確認し、比較できるお見積りをご提案します。数量や仕様が未定でもお気軽にご相談ください。</p><a href={contactHref} className={`${button} mt-6 w-full sm:w-auto`}>無料相談・お見積り →</a></div>
+          <div className={`${container} text-center`}><p className="text-xs font-bold tracking-widest text-amber-400">COST &amp; SPEED</p><h2 className={heading}><span className="block">一度だけでも。</span><span className="block text-amber-400">小さなご依頼でも。</span></h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-zinc-300">数量・予算・仕様が未定でも大丈夫です。作業だけ、発送だけ、見積りだけでも歓迎します。まずはお困りのことをお聞かせください。</p><a href={contactHref} className={`${button} mt-6 w-full sm:w-auto`}>無料相談・お見積り →</a></div>
         </section>
       </main>
       <Footer />
