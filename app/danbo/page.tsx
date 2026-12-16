@@ -5,7 +5,7 @@ import { MetricsBar } from "@/components/metrics-bar"
 
 const title = "大阪の段ボール・梱包資材のお見積り｜株式会社GAMI"
 const description = "大阪府守口市の株式会社GAMI。法人向け段ボール・梱包資材のお見積り。小ロット、スポット、継続購入、現在の購入価格との比較、サイズのご相談も歓迎。"
-const image = "/images/gami-pixel-cardboard.webp"
+const image = "/images/gami-photo-packaging.webp"
 const quote = "/company?inquiry=cardboard#contact"
 export const metadata: Metadata = {
   title: { absolute: title }, description,
@@ -62,7 +62,7 @@ export default function DanboPage() {
         </section>
         <section id="materials" className="scroll-mt-24 bg-white py-10 sm:py-14">
           <div className={`${container} grid gap-6 sm:grid-cols-2 sm:items-center`}>
-            <img src={image} alt="段ボール・梱包資材を紹介するドット絵" width={1280} height={720} loading="lazy" decoding="async" className="aspect-video h-auto w-full rounded-xl object-contain" />
+            <img src={image} alt="段ボール・梱包資材のイメージ" width={1280} height={720} loading="lazy" decoding="async" className="aspect-video h-auto w-full rounded-xl object-contain" />
             <div><p className={label}>PACKAGING SUPPLY</p><h2 className={heading}>今の資材費、<span className="block">見直してみませんか？</span></h2><p className="mt-3 text-sm leading-7 text-zinc-700">発送用段ボールや梱包資材について、用途・サイズ・数量に合わせてご相談いただけます。他社様のお見積りをお持ちの場合も歓迎します。</p>
               <div className="mt-4 grid grid-cols-2 gap-2">{["小ロット相談歓迎", "スポット購入歓迎", "相見積り歓迎", "継続購入歓迎"].map(item => <span key={item} className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-center text-sm font-bold text-amber-900">{item}</span>)}</div>
               <a href={quote} className={`${button} mt-5 w-full sm:w-auto`}>現在の購入価格と比較する →</a>
@@ -71,7 +71,7 @@ export default function DanboPage() {
         </section>
         <section className="bg-zinc-950 py-10 text-white sm:py-14">
           <div className={`${container} grid gap-6 sm:grid-cols-2 sm:items-center`}>
-            <img src="/images/gami-pixel-creator-v3.webp" alt="オリジナル梱包とグッズ物流のドット絵" width={1280} height={720} loading="lazy" decoding="async" className="aspect-video h-auto w-full rounded-xl object-contain" />
+            <img src="/images/gami-photo-creator.webp" alt="オリジナル梱包とグッズ物流のイメージ" width={1280} height={720} loading="lazy" decoding="async" className="aspect-video h-auto w-full rounded-xl object-contain" />
             <div>
               <p className="text-xs font-bold tracking-widest text-amber-400">ORIGINAL PACKAGING</p>
               <h2 className={heading}><span className="block">箱を開ける瞬間まで、</span><span className="block text-amber-400">ブランドの演出に。</span></h2>
