@@ -96,6 +96,8 @@ const products = [
 ]
 
 const faqs = [
+  { question: "一回きりの発送でも依頼できますか？", answer: "はい。継続契約は不要です。イベントやキャンペーン、臨時の発送など、一回きりの発送も歓迎します。" },
+  { question: "見積りだけでも大丈夫ですか？", answer: "はい。ご相談・お見積りは無料です。数量や予算が未定でも、相見積りでもお気軽にご相談ください。" },
   { question: "メーカーから直接納品できますか？", answer: "はい。入荷日・数量・発送先データ等を事前に確認し、メーカーからGAMIに直納できます。長期保管契約は不要です。" },
   { question: "期間限定のグッズ販売でも依頼できますか？", answer: "はい。案件ごとの短期物流オペレーションをご提案します。専用体制の構築はオプションです。" },
   { question: "自宅住所を購入者に知られずに発送できますか？", answer: "発送元・返品先としてGAMIの倉庫を利用するオプションをご相談いただけます。法定表示や配送会社の規定に従うため、完全な匿名性を保証するものではありません。" },
@@ -183,7 +185,7 @@ export default function LogisticsPage() {
               <span className="block text-amber-400">発送代行・EC物流</span>
               <span className="mt-3 block text-[0.65em]">早く返す。早く動く。</span>
             </h1>
-            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">小ロット・単発から継続出荷まで。<br />全国の企業・個人事業主・<br className="sm:hidden" />クリエイターの皆様に対応します。</p>
+            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">一回きりの発送から、毎日のEC出荷まで。<br />全国の企業・個人事業主・<br className="sm:hidden" />クリエイターの皆様に対応します。</p>
             <a href={contactHref} className={`${button} mt-5`}>無料相談・お見積り →</a>
           </div>
         </section>
@@ -294,41 +296,18 @@ export default function LogisticsPage() {
             <p className={label}>WELCOME TO GAMI</p>
             <h2 className={heading}><span className="block">小さなご依頼から、</span><span className="block">歓迎します。</span></h2>
             <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {["小ロット歓迎", "スポット歓迎", "作業のみ歓迎", "繁忙期の外注歓迎", "物流会社の切り替え", "相見積り歓迎"].map(item => <div key={item} className="rounded-lg border border-amber-200 bg-white p-3 text-center text-sm font-bold">{item}</div>)}
+              {["小ロット歓迎", "一回きりの発送歓迎", "作業のみ歓迎", "繁忙期の外注歓迎", "物流会社の切り替え", "相見積り歓迎"].map(item => <div key={item} className="rounded-lg border border-amber-200 bg-white p-3 text-center text-sm font-bold">{item}</div>)}
             </div>
             <p className="mt-4 text-sm leading-7 text-zinc-700">発送作業が追いつかない、今の委託先の対応が遅い、物流費を見直したい。物流会社様からの外注相談も歓迎します。数量や納期が未定でもお気軽にご相談ください。</p>
             <a href={contactHref} className={`${button} mt-5`}>物流のお悩みを相談する →</a>
           </div>
         </section>
 
-        <section id="creator" className="scroll-mt-24 bg-[#101010] py-12 text-white sm:py-16">
-          <div className={container}>
-            <p className="text-xs font-bold tracking-widest text-amber-400">CREATOR &amp; FAN BUSINESS LOGISTICS</p>
-            <h2 className={heading}><span className="block">商品だけ、</span><span className="block">送ってください。</span><span className="block text-amber-400">あとはGAMIが動きます。</span></h2>
-            <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85">アーティスト・アイドル・作家・VTuber・インフルエンサー・SNS発のブランドへ。人気が出て発送に追われる前に、物流をお任せください。メーカーから直接納品し、長期保管を前提とせず、検品からファンへの発送まで対応します。</p>
-            <img src="/images/gami-photo-studio.webp" alt="クリエイター向けグッズ物流の参考イメージ" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              {[["01","メーカー直納","自宅や事務所を経由せず、商品をGAMIへ。"],["02","案件別の物流体制","期間限定・イベント・クラウドファンディングも。専用オペレーションはオプション。"],["03","感動まで届ける","印刷段ボールの迅速な手配、ギフト包装、特典・メッセージ封入。箱を開ける瞬間まで考えます。"]].map(([n,t,d]) => <article key={n} className="rounded-xl border border-white/20 p-5"><p className="text-2xl font-bold text-amber-400">{n}</p><h3 className="mt-2 font-bold">{t}</h3><p className="mt-2 text-sm leading-7 text-white/80">{d}</p></article>)}
-            </div>
-            <div className="mt-5 rounded-xl border border-amber-400/40 p-5"><h3 className="font-bold text-amber-300">個人住所の公開を抑えたい方へ</h3><p className="mt-2 text-sm leading-7 text-white/85">発送元・返品先として当社倉庫を利用するオプションもご相談ください。法定表示や配送会社の規定、契約条件に沿って対応します。完全な匿名性を保証するものではありません。</p></div>
-            <p className="mt-5 text-xl font-bold"><span className="block">あなたは、作品をつくる。</span><span className="block text-amber-400">私たちは、感動を届ける。</span></p>
-            <p className="mt-2 text-xs leading-6 text-white/70">資材製造納期・作業開始日・発送条件は仕様、数量、入荷状況に応じて確認します。</p>
-            <a href="/company?inquiry=creator#contact" className={`${button} mt-5`}>グッズ発送・短期物流を相談する →</a>
-          </div>
-        </section>
+        <section id="creator" className="scroll-mt-24 bg-amber-50 py-8 sm:py-10"><div className={container}><h2 className={heading}>グッズ・限定販売の発送</h2><p className="mt-3 text-sm leading-7 text-zinc-700">クリエイター向けの特典封入や限定商品の発送もご相談いただけます。</p><a href="/creator" className={`${button} mt-4`}>グッズ物流の詳細 →</a></div></section>
 
-        <section id="dedicated-operation" className="scroll-mt-24 bg-zinc-950 py-10 text-white sm:py-14">
-          <div className={container}>
-            <p className="text-xs font-bold tracking-widest text-amber-400">GAMI OSAKA BASE / OPTION</p>
-            <h2 className={heading}><span className="block">あなたのブランドに、</span><span className="block text-amber-400">専属の物流チームを。</span></h2>
-            <img src="/images/gami-photo-base.webp" alt="専属窓口と物流オペレーションの参考イメージ" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
-            <p className="mt-5 text-sm leading-7 text-zinc-200">自社で倉庫を借りたり、物流スタッフを採用したりすることなく、GAMI OSAKA BASEをブランドの物流拠点としてご活用いただけます。</p>
-            <p className="mt-3 text-sm leading-7 text-zinc-200">専属窓口・専用オペレーションの構築にも対応します。ご希望の業務範囲に合わせて個別にご提案する有料オプションです。</p>
-            <a href="/company?inquiry=dedicated#contact" className={`${button} mt-5 w-full sm:w-auto`}>専用物流体制を相談する →</a>
-          </div>
-        </section>
+        <section id="dedicated-operation" className="scroll-mt-24 bg-amber-50 py-8 sm:py-10"><div className={container}><h2 className={heading}>物流移管・専用出荷体制</h2><p className="mt-3 text-sm leading-7 text-zinc-700">現在の出荷量や在庫、配送条件を確認し、移管方法や専属窓口の有料オプションをご提案します。</p><a href="/company?inquiry=dedicated#contact" className={`${button} mt-4`}>物流体制を相談する →</a></div></section>
 
-        <section id="cost-review" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14"><div className={container}><p className={label}>FREE COST REVIEW</p><h2 className={heading}><span className="block">1つの単価から、</span><span className="block">無料診断。</span></h2><img src="/images/gami-photo-cost.webp" alt="物流費の無料診断の参考イメージ" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" /><p className="mt-3 text-sm leading-7 text-zinc-700">現在の運賃・検品費・内職費・梱包費など、気になる1項目だけでも結構です。共有可能な見積書や単価と作業条件をもとに迅速に比較します。契約義務はありません。</p><a href="/company?inquiry=diagnosis#contact" className={`${button} mt-5`}>無料単価診断 →</a></div></section>
+        <section id="cost-review" className="scroll-mt-24 bg-amber-50 py-8 sm:py-10"><div className={container}><h2 className={heading}>発送費を無料で比較</h2><p className="mt-3 text-sm leading-7 text-zinc-700">現在の運賃や梱包費を1項目から比較します。契約は不要です。</p><a href="/company?inquiry=diagnosis#contact" className={`${button} mt-4`}>無料単価診断 →</a></div></section>
 
         {/* SHIPPING SIZE */}
         <section
@@ -565,16 +544,14 @@ export default function LogisticsPage() {
             </p>
 
             <h2 className={heading}>
-              <span className="block">コストも、スピードも。</span>
+              <span className="block">一度だけでも。</span>
               <span className="block text-amber-400">
-                まずはご相談ください。
+                小さな発送でも。
               </span>
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-zinc-300 sm:text-base">
-              今の物流費を見直したい。
-              もう少し早く商品を届けたい。
-              そんなお悩みもお気軽にお聞かせください。
+              一回きりの発送、少量の出荷、物流の切り替えも歓迎します。数量・予算・納期が未定でも、まずはお気軽にご相談ください。
             </p>
 
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-8 text-zinc-300">
