@@ -273,7 +273,11 @@ export default function CompanyPage() {
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">経営陣からのメッセージ</h2>
             <div className="mt-8 grid gap-6">
               <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
-                <div className="bg-zinc-950 p-6 text-white sm:p-10">
+                <div className="grid items-center gap-5 bg-zinc-950 text-white p-5 sm:p-8 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
+                  <div className="mx-auto flex w-full max-w-[240px] items-center justify-center overflow-hidden rounded-xl bg-[#fafaf9]">
+                    <img src="/images/seo-team-kazuhiro.webp" alt="淵上 和博のドット絵イラスト" width={1024} height={1024} loading="lazy" decoding="async" className="h-auto max-h-[300px] w-full object-contain" />
+                  </div>
+                  <div className="min-w-0">
                   <p className="text-xs font-bold tracking-widest text-[#d4af65]">CEO MESSAGE</p>
                   <h3 className="mt-5 text-[clamp(2rem,6vw,3.5rem)] font-bold leading-tight">誰よりも早く。<br /><span className="text-[#d4af65]">誰よりも前へ。</span></h3>
                   <div className="mt-6 space-y-3 text-base leading-8">
@@ -283,15 +287,15 @@ export default function CompanyPage() {
                   </div>
                   <p className="mt-6 text-xl font-bold text-[#d4af65]">No.1ではなく、ONLY 1へ。</p>
                   <div className="mt-6 text-right"><p className="text-xs text-zinc-300">株式会社GAMI　代表取締役社長</p><p className="mt-1 text-xl font-bold">淵上 和博</p></div>
+                  </div>
                 </div>
                 <details className="group p-5 sm:p-8">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden"><span><span className="block text-xs font-bold tracking-widest text-amber-700">FOUNDING STORY</span><span className="mt-2 block font-bold">人生を変えた、一本のインターホン。</span><span className="mt-1 block text-sm text-zinc-600">代表メッセージ・創業ストーリーを読む</span></span><span aria-hidden="true" className="text-2xl text-amber-700 group-open:hidden">＋</span><span aria-hidden="true" className="hidden text-2xl text-amber-700 group-open:inline">−</span></summary>
                   <div className="mt-6 space-y-4 border-t border-black/10 pt-6 text-sm leading-8 text-zinc-700 sm:text-base">
                     <h4 className="text-xl font-bold text-zinc-950">安定より、挑戦。肩書きより、実力。</h4>
-                    <p>博多の九州男児、淵上和博です。</p>
-                    <p>10代から掲げていた夢は、30代で必ず独立すること。</p>
+                    <p>10代の頃から、30代で独立するという目標を持ち続けてきました。</p>
                     <p>大学では流通科学を学び、物流関連分野を専攻。卒業後、日本全国、知らない人はいないであろう某大手運送会社に新卒入社。</p>
-                    <p>16年以上勤務し、若くして営業係長へと昇進。約8年間にわたり管理職を務め、物流業界の第一線を駆け抜けてきました。</p>
+                    <p>16年以上勤務し、そのうち約8年間は営業管理職として、物流業界の第一線で経験を積んできました。</p>
                     <p>そこで培った経験、知識、そして福岡で築き上げた人とのご縁は、今も私の大切な財産です。</p>
                     <p>しかし、私には常に一つの問いがありました。</p>
                     <p className="font-bold">会社の看板を外したとき、自分自身の実力はどこまで通用するのか。</p>
@@ -320,15 +324,20 @@ export default function CompanyPage() {
                 </details>
               </article>
               <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
-                <div className="p-6 sm:p-10">
+                <div className="grid items-center gap-5 bg-white p-5 sm:p-8 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
+                  <div className="mx-auto flex w-full max-w-[240px] items-center justify-center overflow-hidden rounded-xl bg-[#fafaf9]">
+                    <img src="/images/seo-team-mayu.webp" alt="小寺専務のドット絵イラスト" width={1024} height={1536} loading="lazy" decoding="async" className="h-auto max-h-[300px] w-full object-contain" />
+                  </div>
+                  <div className="min-w-0">
                   <p className="text-xs font-bold tracking-widest text-amber-700">DIRECTOR MESSAGE</p>
                   <h3 className="mt-5 text-2xl font-bold leading-tight sm:text-4xl">どんな小さなご相談も、<br /><span className="text-amber-700">大切なご縁です。</span></h3>
                   <p className="mt-5 text-base leading-8">小ロットでも、急なご依頼でも、まだ内容が決まっていなくても構いません。</p>
                   <p className="mt-3 font-bold leading-8">お客様にとって、最も相談しやすい物流パートナーへ。</p>
-                  <div className="mt-6 text-right"><p className="text-xs text-zinc-600">株式会社GAMI　専務取締役</p><p className="mt-1 text-xl font-bold">Mayu Kotera</p></div>
+                  <div className="mt-6 text-right"><p className="text-xs text-zinc-600">株式会社GAMI　専務取締役</p><p className="mt-1 text-xl font-bold">小寺（Mayu Kotera）</p></div>
+                  </div>
                 </div>
                 <details className="group border-t border-black/10 p-5 sm:p-8">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">専務メッセージを読む<span aria-hidden="true" className="text-2xl text-amber-700 group-open:hidden">＋</span><span aria-hidden="true" className="hidden text-2xl text-amber-700 group-open:inline">−</span></summary>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">小寺専務のメッセージを読む<span aria-hidden="true" className="text-2xl text-amber-700 group-open:hidden">＋</span><span aria-hidden="true" className="hidden text-2xl text-amber-700 group-open:inline">−</span></summary>
                   <div className="mt-6 space-y-4 text-sm leading-8 text-zinc-700 sm:text-base">
                     <h4 className="text-xl font-bold text-zinc-950">まずは、一つのご相談から。</h4>
                     <p>「こんな小さな仕事でもお願いできるのかな？」<br />「急な依頼だけど、対応してもらえるかな？」<br />「今の物流コストは適正なのかな？」</p>
@@ -381,7 +390,7 @@ export default function CompanyPage() {
 
         <section className="bg-zinc-950 py-10 text-white sm:py-14">
           <div className="mx-auto grid max-w-5xl items-center gap-6 px-4 sm:px-6 lg:grid-cols-2">
-            <img src="/images/gami-pixel-dedicated-operation.webp" alt="専属物流チームのイラスト" width={1280} height={720} loading="lazy" className="h-auto w-full rounded-xl object-contain" />
+            <img src="/images/gami-photo-base.webp" alt="物流保管の参考イメージ（生成画像）" width={1280} height={720} loading="lazy" className="h-auto w-full rounded-xl object-contain" />
             <div>
               <p className="text-xs font-bold tracking-widest text-amber-300">GAMI OSAKA BASE</p>
               <h2 className="mt-3 text-[clamp(1.35rem,5vw,1.875rem)] font-bold leading-relaxed"><span className="block">御社の物流部門へ。</span><span className="block text-amber-300">専属の物流チームを。</span></h2>
