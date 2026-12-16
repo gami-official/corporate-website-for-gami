@@ -13,27 +13,27 @@ type Language = "ja" | "en"
 type ContactFormProps = { language?: Language }
 
 const inquiryTypes = [
-  { value: "専属窓口・専用物流オペレーションの相談", ja: "専属窓口・専用物流オペレーション（有料オプション）", en: "Dedicated logistics contact and tailored operations (paid option)" },
-  { value: "クリエイター・グッズ発送の相談", ja: "クリエイター・推し活グッズ・期間限定物流", en: "Creator merchandise and project-based fulfillment" },
+  { value: "スポット出荷・急ぎ案件の相談", ja: "一回きりの発送・単発作業・急ぎ案件", en: "One-time or urgent shipments" },
+  { value: "小ロットの物流相談", ja: "小ロット・少量案件", en: "Small-volume projects" },
   { value: "物流・発送代行の相談", ja: "発送代行・EC物流", en: "Logistics and fulfillment" },
   { value: "シール貼り・セット組み・内職作業の相談", ja: "内職・流通加工・セット組み", en: "Labeling, kitting and assembly" },
   { value: "検品・品質チェックの相談", ja: "商品検品・仕分け", en: "Inspection and quality checks" },
+  { value: "依頼内容がまだ決まっていない", ja: "まだ何も決まっていない・まずは相談したい", en: "Requirements not yet finalized" },
+  { value: "専属窓口・専用物流オペレーションの相談", ja: "専属窓口・専用物流オペレーション（有料オプション）", en: "Dedicated logistics contact and tailored operations (paid option)" },
+  { value: "クリエイター・グッズ発送の相談", ja: "クリエイター・推し活グッズ・期間限定物流", en: "Creator merchandise and project-based fulfillment" },
   { value: "ギフト梱包・発送の相談", ja: "ギフト梱包・発送", en: "Gift packing and fulfillment" },
   { value: "大量発送・封入・梱包の相談", ja: "大量発送・封入", en: "High-volume mailing, inserting and packing" },
-  { value: "スポット出荷・急ぎ案件の相談", ja: "スポット・急ぎ案件", en: "One-time or urgent shipments" },
   { value: "無料物流コスト・単価診断", ja: "無料物流コスト・単価診断（1項目から）", en: "Free logistics cost and unit-price review" },
   { value: "物流費・作業費の比較見積り", ja: "コスト・スピード・比較見積り", en: "Logistics cost comparison" },
-  { value: "倉庫保管・流通加工の相談", ja: "物流作業に伴う保管・在庫管理", en: "Warehousing and value-added services" },
+  { value: "倉庫保管・流通加工の相談", ja: "倉庫保管・在庫管理（保管のみも相談可）", en: "Warehousing and value-added services" },
   { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材", en: "Cosmetics and beauty product inspection / kitting" },
   { value: "物流会社の切り替え相談", ja: "物流会社の切り替え", en: "Switching logistics providers" },
-  { value: "小ロットの物流相談", ja: "小ロット・少量案件", en: "Small-volume projects" },
   { value: "物流会社からの作業外注の相談", ja: "物流会社からの作業外注", en: "Outsourcing for logistics providers" },
-  { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "国際物流・輸出入", en: "International logistics / import, export and Japan inventory base" },
+  { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "日本国内物流・海外企業からのご相談", en: "Japan domestic fulfillment and inventory storage" },
   { value: "365日対応・土日祝・年末年始の出荷相談", ja: "365日発送", en: "365-day fulfillment / weekend and New Year dispatch" },
   { value: "全国チャーター・輸送費のお見積り", ja: "輸送・チャーター便", en: "Nationwide charter transport / freight quote" },
   { value: "ダンボール単体のお見積り", ja: "段ボールのお見積り", en: "Cardboard boxes only — request a quote" },
   { value: "商品写真撮影の相談", ja: "商品写真撮影（付帯業務）", en: "Product photography (add-on service)" },
-  { value: "依頼内容がまだ決まっていない", ja: "依頼内容が未定", en: "Requirements not yet finalized" },
   { value: "その他の物流相談", ja: "その他の物流相談", en: "Other logistics inquiries" },
 ]
 
@@ -193,7 +193,7 @@ const copy = {
     name: "お名前（必須）",
     namePlaceholder: "山田 太郎",
     company: "会社名・屋号・活動名（必須）",
-    companyPlaceholder: "株式会社〇〇／屋号／活動名",
+    companyPlaceholder: "株式会社〇〇／屋号／活動名／個人の方は「個人」",
     email: "メールアドレス（必須）",
     phone: "電話番号（任意）",
     type: "相談の種類（必須）",
@@ -218,7 +218,7 @@ const copy = {
     name: "Your name (required)",
     namePlaceholder: "Your full name",
     company: "Company or business name (required)",
-    companyPlaceholder: "Company or business name",
+    companyPlaceholder: "Company, business name or Individual",
     email: "Email address (required)",
     phone: "Phone number (optional)",
     type: "Inquiry type (required)",
@@ -430,7 +430,7 @@ export function ContactForm({
         className="min-w-0 rounded-3xl border border-black/10 bg-white p-4 sm:p-8"
       >
         <p className="mb-5 text-sm leading-7 text-zinc-600">
-          {language === "ja" ? "小ロット・スポット歓迎。無料単価診断は1項目から、契約不要。数量・納期・予算が未定でもご相談いただけます。" : "Small orders, one-time projects and comparison quotes are welcome. Submit a free inquiry using only the required fields."}
+          {language === "ja" ? "一回きりの発送・単発作業・少量のご依頼も大歓迎です。数量・納期・予算が未定でも、必須項目だけで無料相談できます。個人の方は会社名欄に「個人」とご入力ください。見積りだけでも歓迎します。" : "One-time shipments, small orders and individual inquiries are welcome. If you have no business name, enter Individual. No commitment is required for a free quote. Submit using only the required fields."}
         </p>
 
         <fieldset
@@ -677,7 +677,7 @@ export function ContactForm({
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
             <label className="flex items-start gap-3 text-sm leading-6">
               <input type="checkbox" name="logistics_confirmation" value="yes" required className="mt-1 h-5 w-5 shrink-0 accent-amber-600" />
-              <span>{language === "ja" ? "物流業務の依頼・相談であり、営業・勧誘ではありません。（必須）" : "I confirm this is a logistics service inquiry, not a sales solicitation. (Required)"}</span>
+              <span>{language === "ja" ? "物流・梱包資材などのご相談であり、営業・勧誘ではありません。（必須）" : "I confirm this is a service or packaging inquiry, not a sales solicitation. (Required)"}</span>
             </label>
           </div>
 
