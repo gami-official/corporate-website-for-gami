@@ -143,10 +143,10 @@ const logisticsServiceStructuredData = {
 
 const services = [
   { id: "ec-fulfillment", title: "Ecommerce Fulfillment", image: "gami-photo-shipping.webp", body: "Picking, packing, shipping and order management for small products across Japan." },
-  { id: "storage", title: "Inventory & Warehousing", image: "gami-photo-base.webp", body: "Storage from approximately 3.3 m² as part of active fulfillment and logistics operations. Local returns and replacement shipping can be arranged." },
+  { id: "storage", title: "Inventory & Warehousing", image: "gami-photo-storage.webp", body: "Storage from approximately 3.3 m² as part of active fulfillment and logistics operations. Local returns and replacement shipping can be arranged." },
   { id: "inspection", title: "Inspection & Labeling", image: "gami-photo-inspection.webp", body: "Appearance and quantity checks, sorting, labeling, tagging and repacking. Work-only projects welcome." },
   { id: "gift", title: "Gift Packing & Kitting", image: "gami-photo-gift.webp", body: "Gift sets, PR kits, promotional inserts, subscription boxes and recipient-specific packing." },
-  { id: "bulk", title: "Bulk & One-Time Shipping", image: "gami-photo-shipping.webp", body: "Product launches, trading cards, collectibles and campaign mailings. Large volumes are reviewed against capacity and deadlines." },
+  { id: "bulk", title: "Bulk & One-Time Shipping", image: "gami-photo-bulk-shipping.webp", body: "Product launches, trading cards, collectibles and campaign mailings. Large volumes are reviewed against capacity and deadlines." },
 ]
 const faq = [
   { q: "Can I request a free review of just one unit price?", a: "Yes. Share the current price, scope and approximate volume. We can review individual inspection, kitting, packing or shipping charges without requiring a new contract." },
@@ -283,7 +283,7 @@ export default function InternationalPage() {
         <section id="creator-fulfillment" className={`${section} bg-white`}>
           <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
             <div><p className={label}>CREATOR &amp; FAN BUSINESS</p><h2 className={heading}>You create. We deliver the experience.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Artists, authors, idols, VTubers, influencers and emerging brands: send your products to GAMI, including direct deliveries from your manufacturer. We can handle inspection, kitting, packing and domestic dispatch without requiring a long-term storage contract.</p><p className="mt-3 text-sm leading-7 text-zinc-600">We can arrange custom-printed cartons, gift wrapping and message inserts, and propose packaging with the unboxing experience in mind. Lead times depend on specifications and quantities.</p><p className="mt-3 text-sm leading-7 text-zinc-600">Project-specific operations and use of our warehouse as a shipping or returns address are optional services, subject to agreement, carrier rules and mandatory seller disclosures. Complete anonymity is not guaranteed.</p><a href={`${contact}?inquiry=creator`} className={`${button} mt-5`}>Discuss Your Merchandise Project →</a></div>
-            <Image src="/images/gami-photo-creator.webp" alt="Illustrative image of creator merchandise fulfillment" width={1280} height={720} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[16/9] w-full rounded-xl object-contain bg-zinc-100" />
+            <Image src="/images/gami-photo-studio.webp" alt="Illustrative image of creator merchandise fulfillment" width={1280} height={720} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[16/9] w-full rounded-xl object-contain bg-zinc-100" />
           </div>
         </section>
         <section id="dedicated-operation" className={`${section} bg-zinc-950 text-white`}>
