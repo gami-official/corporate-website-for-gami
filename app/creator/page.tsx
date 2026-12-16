@@ -32,12 +32,13 @@ const services = [
 ]
 const faq = [
   ["個人のクリエイターでも依頼できますか？", "はい。個人事業主や個人で活動されるクリエイターの事業用グッズ発送もご相談いただけます。"],
-  ["一度だけの発送でも大丈夫ですか？", "はい。限定販売、イベント、クラウドファンディング返礼品など、単発案件も歓迎します。"],
+  ["一回きりの発送でも依頼できますか？", "はい。一回きりの発送も喜んで承ります。限定販売、イベント、クラウドファンディング返礼品など、単発案件も歓迎します。長期契約は不要です。"],
   ["メーカーから直接納品できますか？", "はい。事前に数量や納品条件を確認したうえで、メーカーや工場からGAMIへ直接納品いただけます。"],
   ["自宅住所を発送元にしたくないのですが？", "GAMIの拠点を発送元・返品先として利用する有料オプションをご相談いただけます。契約条件・配送会社の規定・法定表示に従うため、完全な匿名性を保証するものではありません。"],
   ["長期の倉庫契約は必要ですか？", "長期契約を前提としません。発送や加工に伴う保管期間を個別に調整します。作業だけのご依頼も歓迎します。"],
   ["急ぎの発送や大量発送も相談できますか？", "はい。商品の入荷状況・作業内容・空き状況に応じ、最短当日から作業開始できます。発送日や納期は個別に確認します。"],
   ["専属の窓口を設けられますか？", "はい。有料オプションとして、専属窓口・専用オペレーションを業務範囲や期間に合わせてご提案します。"],
+  ["少量のグッズや見積りだけでも相談できますか？", "はい。小ロットや相見積りも歓迎します。数量・予算・仕様が未定でもお気軽にご相談ください。"],
   ["料金が決まっていなくても相談できますか？", "はい。数量・サイズ・作業内容・希望納期など、分かる範囲でお知らせください。ご相談とお見積りは無料です。"],
 ]
 
@@ -61,7 +62,7 @@ export default function CreatorPage() {
               <span className="block">クリエイター・</span><span className="block">グッズ発送代行</span>
             </h1>
             <p className="mt-4 text-[clamp(1.15rem,4vw,2rem)] font-bold leading-relaxed"><span className="block">あなたは、作品をつくる。</span><span className="block">私たちは、感動を届ける。</span></p>
-            <p className="mt-5 text-sm leading-7 text-white/90 sm:text-base">小ロット・単発から継続発送まで。<br />全国のクリエイターの皆様に対応します。</p>
+            <p className="mt-5 text-sm leading-7 text-white/90 sm:text-base">一回きりの発送・小ロットから継続発送まで。<br />全国のクリエイターの皆様に対応します。</p>
             <a href={contact} className={`${button} mt-6`}>無料相談・お見積り →</a>
           </div>
         </section>
@@ -109,7 +110,7 @@ export default function CreatorPage() {
               <p className="text-xs font-bold tracking-widest text-amber-300">GAMI OSAKA BASE</p>
               <h2 className={heading}><span className="block">倉庫を借りずに、</span><span className="block">物流拠点を持つ。</span></h2>
               <p className="mt-4 text-sm leading-8 text-zinc-200">GAMIの物流拠点を、あなたのブランドの物流拠点としてご活用ください。長期の倉庫契約を前提とせず、販売期間や企画に合わせて体制を組み立てます。</p>
-              <h3 className="mt-6 text-lg font-bold text-amber-300">専属物流チームという選択肢。</h3>
+              <h3 className="mt-6 text-lg font-bold text-amber-300">自宅を発送拠点にしないという選択肢。</h3>
               <p className="mt-3 text-sm leading-8 text-zinc-200">専属窓口・専用オペレーション、発送元・返品先としての拠点利用などを有料オプションでご提案します。業務範囲・期間・料金は個別にご相談ください。</p>
               <p className="mt-3 text-xs leading-6 text-zinc-300">住所利用は契約条件・配送会社の規定・法定表示に従います。完全な匿名性や専用倉庫の所有を意味するものではありません。</p>
               <a href={dedicated} className={`${button} mt-6`}>専属物流体制を相談する →</a>
@@ -117,12 +118,7 @@ export default function CreatorPage() {
             <Picture src="/images/gami-photo-storage.webp" alt="専属窓口と物流オペレーションの作業イメージ" />
           </div>
         </section>
-        <section className="bg-amber-50 py-12 sm:py-16">
-          <div className={`${container} grid items-center gap-7 lg:grid-cols-2`}>
-            <Picture src="/images/gami-photo-cost.webp" alt="物流コストの無料診断イメージ" />
-            <div><p className={eyebrow}>FREE COST CHECK</p><h2 className={heading}><span className="block">今の発送費、</span><span className="block">1項目から無料診断。</span></h2><p className="mt-4 text-sm leading-8 text-zinc-700">運賃・梱包費・資材費など、現在の単価と作業条件をお知らせください。比較できる条件で見直しをご提案します。契約は不要です。</p><a href={diagnosis} className={`${button} mt-5`}>無料単価診断を相談する →</a></div>
-          </div>
-        </section>
+        <section className="bg-purple-50 py-10 sm:py-14"><div className={container}><h2 className={heading}>販売前のご相談も歓迎します。</h2><p className="mt-4 text-sm leading-8">予約販売・イベント限定品・ファンクラブ特典など、販売方法や発送時期が未定でもご相談ください。商品撮影や資材の手配についても個別にご相談いただけます。</p><a href={diagnosis} className="mt-4 inline-block text-sm font-bold text-amber-800 underline">現在の発送費を無料診断する →</a></div></section>
         <section id="faq" className="scroll-mt-24 bg-white py-12 text-zinc-950 sm:py-16">
           <div className={`${container} max-w-4xl`}>
             <p className={eyebrow}>FAQ</p><h2 className={heading}>よくあるご質問</h2>
@@ -130,7 +126,7 @@ export default function CreatorPage() {
           </div>
         </section>
         <section className="bg-[#0b0b0b] py-14 text-center text-white sm:py-20">
-          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-300">LET'S GROW TOGETHER</p><h2 className={heading}><span className="block">あなたはファンを増やす。</span><span className="mt-2 block text-amber-300">私たちは想いを届ける。</span></h2><p className="mt-5 text-sm leading-7 text-zinc-200">数量・予算・納期が未定でもご相談ください。</p><a href={contact} className={`${button} mt-6 w-full sm:w-auto`}>無料相談・お見積り →</a><p className="mt-5 text-sm text-amber-300">〜上へ。前へ。〜</p></div>
+          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-300">LET'S GROW TOGETHER</p><h2 className={heading}><span className="block">一度だけでも。</span><span className="mt-2 block text-amber-300">小さなグッズ発送でも。</span></h2><p className="mt-5 text-sm leading-7 text-zinc-200">初めてのグッズ販売も、発送だけのご依頼も歓迎します。数量・予算・納期が未定でも、まずはお気軽にご相談ください。</p><a href={contact} className={`${button} mt-6 w-full sm:w-auto`}>無料相談・お見積り →</a><p className="mt-5 text-sm text-amber-300">〜上へ。前へ。〜</p></div>
         </section>
         <p className="px-4 py-3 text-center text-xs text-zinc-500">掲載の作業イメージはAI生成画像です。</p>
       </main>
