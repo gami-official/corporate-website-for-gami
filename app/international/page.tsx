@@ -7,7 +7,7 @@ import { MetricsBar } from "@/components/metrics-bar"
 export const metadata: Metadata = {
   title: { absolute: "Japan Fulfillment & 3PL | Local Inventory, Kitting & Shipping | GAMI" },
   description:
-    "Store inventory in Japan and ship locally with GAMI in Osaka. Small-product fulfillment, inspection, gift packing, kitting, bulk shipping and import/export coordination. One-time and ongoing projects welcome.",
+    "Store inventory in Japan and ship locally with GAMI in Osaka. Small-product fulfillment, inspection, gift packing, kitting, and one-time domestic shipping. One-time and ongoing projects welcome.",
   keywords: [
     "Japan fulfillment", "Japan 3PL", "Japan warehousing", "Japan shipping partner",
     "fulfillment services Japan", "Japan pick and pack", "Japan domestic shipping",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     siteName: "GAMI",
     title: "Japan Fulfillment & 3PL Services | GAMI",
     description:
-      "Import in bulk, store in Osaka and ship locally in Japan. Inspection, kitting, gift packing and small-product fulfillment.",
+      "Store inventory in Osaka and ship locally in Japan. Inspection, kitting, gift packing and small-product fulfillment.",
     images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "GAMI Japan Fulfillment & 3PL" }],
   },
   twitter: {
@@ -149,10 +149,13 @@ const services = [
   { id: "bulk", title: "Bulk & One-Time Shipping", image: "gami-photo-bulk-shipping.webp", body: "Product launches, trading cards, collectibles and campaign mailings. Large volumes are reviewed against capacity and deadlines." },
 ]
 const faq = [
+  { q: "Can I request shipping just once?", a: "Absolutely. We welcome one-time domestic shipping in Japan, including small batches, gifts, campaigns and trial launches. No ongoing fulfillment or long-term storage contract is required for one-time projects." },
+  { q: "Can I contact you before deciding on quantities, budget or timing?", a: "Yes. Please share whatever you know, even if your plans are preliminary. English-language inquiries and quotations are welcome, with no obligation to order." },
   { q: "Can I request a free review of just one unit price?", a: "Yes. Share the current price, scope and approximate volume. We can review individual inspection, kitting, packing or shipping charges without requiring a new contract." },
   { q: "Can my manufacturer deliver merchandise directly to GAMI?", a: "Yes, subject to agreed inbound arrangements and applicable import requirements. One-time projects do not require long-term storage." },
   { q: "Can you arrange custom packaging and protect my home address?", a: "Custom cartons and project-specific shipping or returns address arrangements can be discussed as options. Availability, seller disclosure obligations and carrier rules apply." },
   { q: "Can you support a project larger than your Osaka warehouse?", a: "We review larger projects with our nationwide partner network, subject to capacity, requirements and deadlines." },
+  { q: "Can I arrange dedicated support in Japan?", a: "A dedicated contact and project-specific operations can be discussed as paid options. Scope, capacity and fees are agreed individually." },
   { q: "Can I rent storage space without fulfillment?", a: "Our focus is active logistics rather than storage alone. We can discuss referring you to a suitable storage provider." },
   { q: "Can we start with a small trial shipment?", a: "Yes. Small batches, trial launches and one-time projects are welcome. Tell us your estimated volume, even if it is not final." },
   { q: "How quickly can work begin?", a: "Same-day work may be possible once goods are received, requirements are agreed and capacity is available. Please tell us your deadline." },
@@ -203,9 +206,9 @@ export default function InternationalPage() {
             <p className="text-[11px] font-bold tracking-[0.2em] text-amber-300 sm:text-sm">JAPAN FULFILLMENT &amp; 3PL</p>
             <h1 className="mt-5 text-[clamp(1.8rem,7vw,3.8rem)] font-bold leading-[1.4] tracking-tight">
               <span className="block text-amber-400">Store in Japan.<br />Ship Locally.</span>
-              <span className="mt-3 block text-[0.65em]">Quick replies. Prompt action.</span>
+              <span className="mt-3 block text-[0.65em]">One-time shipments. Ongoing fulfillment.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">A warehouse that moves your business. Small trials, one-time projects and ongoing fulfillment welcome.</p>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">Your local logistics partner in Osaka. Small trials, one-time shipments and ongoing fulfillment welcome. No long-term commitment is required for one-time projects.</p>
             <a href={contact} className={`${button} mt-6`}>Request a Free Quote →</a>
           </div>
         </section>
@@ -261,7 +264,7 @@ export default function InternationalPage() {
         <section id="international-projects" className={`${section} bg-white`}>
           <div className={container}>
             <p className={label}>PROJECT FULFILLMENT</p><h2 className={heading}>Small products.<br />Large projects welcome.</h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-600">One-time campaigns, PR kits, product launches and ongoing ecommerce operations. No long-term storage commitment is required for work-only projects.</p>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-600">One-time shipments, campaigns, PR kits, product launches and ongoing ecommerce operations. No long-term storage commitment is required for work-only projects.</p>
             <div id="shipping-size" className="mt-5 flex scroll-mt-24 flex-wrap gap-2">{["Nekopos", "Yu-Packet", "60 size", "80 size", "100 size"].map(item => <span key={item} className="rounded-full border border-amber-200 bg-amber-50 px-4 py-2 text-sm font-semibold">{item}</span>)}</div>
             <p className="mt-3 text-xs leading-6 text-zinc-500">60–100 size refers to the total of three packed dimensions in centimeters. Carrier limits, weight, contents and destination conditions apply.</p>
             <p className="mt-5 text-sm leading-7 text-zinc-600">Apparel, accessories, cosmetics, small consumer goods, trading cards, collectibles and promotional merchandise.</p>
@@ -279,21 +282,6 @@ export default function InternationalPage() {
             </div></div>
             </details>
           </div>
-        </section>
-        <section id="creator-fulfillment" className={`${section} bg-white`}>
-          <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
-            <div><p className={label}>CREATOR &amp; FAN BUSINESS</p><h2 className={heading}>You create. We deliver the experience.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Artists, authors, idols, VTubers, influencers and emerging brands: send your products to GAMI, including direct deliveries from your manufacturer. We can handle inspection, kitting, packing and domestic dispatch without requiring a long-term storage contract.</p><p className="mt-3 text-sm leading-7 text-zinc-600">We can arrange custom-printed cartons, gift wrapping and message inserts, and propose packaging with the unboxing experience in mind. Lead times depend on specifications and quantities.</p><p className="mt-3 text-sm leading-7 text-zinc-600">Project-specific operations and use of our warehouse as a shipping or returns address are optional services, subject to agreement, carrier rules and mandatory seller disclosures. Complete anonymity is not guaranteed.</p><a href={`${contact}?inquiry=creator`} className={`${button} mt-5`}>Discuss Your Merchandise Project →</a></div>
-            <Image src="/images/gami-photo-studio.webp" alt="Illustrative image of creator merchandise fulfillment" width={1280} height={720} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[16/9] w-full rounded-xl object-contain bg-zinc-100" />
-          </div>
-        </section>
-        <section id="dedicated-operation" className={`${section} bg-zinc-950 text-white`}>
-          <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
-            <Image src="/images/gami-photo-base.webp" alt="Illustrative image of a logistics facility" width={1280} height={720} sizes="(max-width: 1024px) 100vw, 50vw" className="h-auto w-full rounded-xl object-contain" />
-            <div><p className="text-xs font-bold tracking-widest text-amber-400">OPTIONAL DEDICATED SUPPORT</p><h2 className={heading}><span className="block">Your own logistics team.</span><span className="block text-amber-400">Without renting a warehouse.</span></h2><p className="mt-4 text-sm leading-7 text-zinc-300">Use GAMI OSAKA BASE as your brand’s logistics base in Japan. A dedicated point of contact and tailored operational workflows are available as paid options. Scope, staffing, availability and fees are agreed individually.</p><a href="/international/contact?inquiry=dedicated" className={`${button} mt-5`}>Discuss Dedicated Support →</a></div>
-          </div>
-        </section>
-        <section id="cost-review" className={`${section} bg-zinc-950 text-white`}>
-          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-400">FREE LOGISTICS COST REVIEW</p><h2 className={heading}>One unit price is enough to start.</h2><p className="mt-4 max-w-3xl text-sm leading-7 text-zinc-300">Share an authorized quote, invoice or current unit price and the associated work requirements. We will promptly review comparable costs for inspection, kitting, packing, shipping or other logistics activities. No commitment to switch providers is required.</p><div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">{[["¥1", "Difference per item"], ["100,000", "Items per month"], ["¥1,200,000", "Annual cost difference"]].map(([value, label]) => <div key={label} className="rounded-xl border border-white/20 p-3"><p className="break-words text-xl font-bold text-amber-400 sm:text-3xl">{value}</p><p className="mt-2 text-xs text-zinc-300">{label}</p></div>)}</div><p className="mt-3 text-xs leading-6 text-zinc-400">Illustrative calculation: ¥1 × 100,000 items × 12 months. Not a guarantee of savings. Share only information you are authorized to disclose.</p><Image src="/images/gami-photo-cost.webp" alt="Illustrative image of logistics cost review" width={1280} height={720} sizes="(max-width: 768px) 100vw, 768px" className="mt-6 h-auto w-full max-w-3xl rounded-xl object-contain" /><p className="mt-5 text-xl font-bold">We are not afraid to be compared.</p><a href={`${contact}?inquiry=diagnosis`} className={`${button} mt-5`}>Request a Free Cost Review →</a></div>
         </section>
         <section id="case-studies" className={section}>
           <div className={container}>
@@ -396,7 +384,7 @@ export default function InternationalPage() {
         </section>
         <section id="warehouse" className={`${section} bg-white`}>
           <div className={`${container} grid gap-6 lg:grid-cols-2 lg:items-center`}>
-            <div><p className={label}>GAMI OSAKA BASE</p><h2 className={heading}>Your local base in Osaka.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Our own approximately 330 m² warehouse in Moriguchi, Osaka, is supported by nearby and nationwide partner facilities. Larger projects are assessed against available capacity, product requirements and deadlines.</p><address className="mt-4 text-sm not-italic leading-7">1-8-18 Dainichicho, Moriguchi<br />Osaka 570-0003, Japan</address><p className="mt-4 text-sm font-bold">Fukuoka Branch</p><address className="mt-1 text-sm not-italic leading-7">3-6-5 Nanotsu, Chuo-ku, Fukuoka<br />Fukuoka 810-0071, Japan</address><p className="mt-4 text-xs leading-6 text-zinc-500">GAMI holds Type I Freight Forwarding Business registration. Import and export coordination is available through appropriate partners.</p></div>
+            <div><p className={label}>GAMI OSAKA BASE</p><h2 className={heading}>Your local base in Osaka.</h2><p className="mt-4 text-sm leading-7 text-zinc-600">Our own approximately 330 m² warehouse in Moriguchi, Osaka, is supported by nearby and nationwide partner facilities. Larger projects are assessed against available capacity, product requirements and deadlines.</p><address className="mt-4 text-sm not-italic leading-7">1-8-18 Dainichicho, Moriguchi<br />Osaka 570-0003, Japan</address><p className="mt-4 text-sm font-bold">Fukuoka Branch</p><address className="mt-1 text-sm not-italic leading-7">3-6-5 Nanotsu, Chuo-ku, Fukuoka<br />Fukuoka 810-0071, Japan</address><p className="mt-4 text-xs leading-6 text-zinc-500">GAMI holds Type I Freight Forwarding Business registration. For inbound international shipments, customs and importer responsibilities must be agreed separately.</p></div>
             <figure><Image src="/images/seo-warehouse-moriguchi.webp" alt="GAMI Osaka warehouse exterior" width={1536} height={1024} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[16/9] w-full rounded-xl object-contain bg-zinc-100" /></figure>
           </div>
         </section>
@@ -413,7 +401,7 @@ export default function InternationalPage() {
           <div className={container}><p className={label}>FAQ</p><h2 className={heading}>Frequently asked questions.</h2><div className="mt-5 space-y-2">{faq.map(item => <details key={item.q} className="rounded-xl border border-zinc-200 bg-white p-4"><summary className="cursor-pointer text-sm font-bold leading-7 text-zinc-950">{item.q}</summary><p className="mt-3 text-sm leading-7 text-zinc-600">{item.a}</p></details>)}</div><a href={contact} className={`${button} mt-6`}>Ask Us / Request a Free Quote →</a></div>
         </section>
         <section className={`${section} bg-zinc-950 text-center text-white`}>
-          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-400">COST &amp; SPEED</p><h2 className={heading}>Let&apos;s discuss your Japan project.</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-300">Looking to improve costs or delivery speed? Share your requirements and any existing quote, if available. We can prepare a comparable proposal based on your logistics needs.</p><a href={contact} className={`${button} mt-6`}>Request a Logistics Quote →</a></div>
+          <div className={container}><p className="text-xs font-bold tracking-widest text-amber-400">FREE CONSULTATION</p><h2 className={heading}>One shipment. One small project. Let&apos;s talk.</h2><p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-300">Even a single shipment is welcome. Quantities, budget and launch dates do not need to be finalized. Ask us in English about storage, packing or domestic shipping in Japan. Free quotations, with no obligation to order.</p><a href={contact} className={`${button} mt-6`}>Ask Us / Request a Free Quote →</a></div>
         </section>
       </main>
       <Footer />
