@@ -71,7 +71,7 @@ const services = [
     english: "BULK SHIPPING",
     title: "スポット・大量発送",
     text: "キャンペーン商品・トレーディングカード・グッズなどの一斉発送。大量案件もご相談ください。",
-    image: "/images/gami-photo-shipping.webp",
+    image: "/images/gami-photo-bulk-shipping.webp",
   },
   {
     id: "kitting",
@@ -306,7 +306,7 @@ export default function LogisticsPage() {
             <p className="text-xs font-bold tracking-widest text-amber-400">CREATOR &amp; FAN BUSINESS LOGISTICS</p>
             <h2 className={heading}><span className="block">商品だけ、</span><span className="block">送ってください。</span><span className="block text-amber-400">あとはGAMIが動きます。</span></h2>
             <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85">アーティスト・アイドル・作家・VTuber・インフルエンサー・SNS発のブランドへ。人気が出て発送に追われる前に、物流をお任せください。メーカーから直接納品し、長期保管を前提とせず、検品からファンへの発送まで対応します。</p>
-            <img src="/images/gami-photo-creator.webp" alt="クリエイター向けグッズ物流の参考イメージ" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
+            <img src="/images/gami-photo-studio.webp" alt="クリエイター向けグッズ物流の参考イメージ" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {[["01","メーカー直納","自宅や事務所を経由せず、商品をGAMIへ。"],["02","案件別の物流体制","期間限定・イベント・クラウドファンディングも。専用オペレーションはオプション。"],["03","感動まで届ける","印刷段ボールの迅速な手配、ギフト包装、特典・メッセージ封入。箱を開ける瞬間まで考えます。"]].map(([n,t,d]) => <article key={n} className="rounded-xl border border-white/20 p-5"><p className="text-2xl font-bold text-amber-400">{n}</p><h3 className="mt-2 font-bold">{t}</h3><p className="mt-2 text-sm leading-7 text-white/80">{d}</p></article>)}
             </div>
