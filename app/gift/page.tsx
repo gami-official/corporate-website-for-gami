@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: "https://www.gamigami.net/gift" },
-  openGraph: { title, description, type: "website", url: "https://www.gamigami.net/gift", images: ["/images/gami-pixel-gift-v2.webp"] },
+  openGraph: { title, description, type: "website", url: "https://www.gamigami.net/gift", images: ["/images/gami-photo-gift-wrap.webp"] },
 }
 const container = "mx-auto max-w-6xl px-4 sm:px-6"
 const label = "text-[11px] font-bold tracking-[0.18em] text-amber-700"
@@ -19,9 +19,9 @@ const contact = "/company?inquiry=gift#contact"
 const diagnosis = "/company?inquiry=diagnosis#contact"
 const creator = "/company?inquiry=creator#contact"
 const services = [
-  { title: "セット組み・詰め合わせ", text: "複数の商品を仕様に合わせて組み合わせ、数量や内容を確認します。", image: "/images/gami-pixel-kitting.webp" },
-  { title: "ギフト包装・梱包", text: "ギフト箱への梱包、カードや案内状の封入、ラベル貼りなどをご相談いただけます。", image: "/images/gami-pixel-gift-v2.webp" },
-  { title: "個別発送・一括発送", text: "お届け先ごとの梱包・送り状作成・発送まで。ご指定の納品先への一括納品もご相談ください。", image: "/images/gami-pixel-bulk-shipping.webp" },
+  { title: "セット組み・詰め合わせ", text: "複数の商品を仕様に合わせて組み合わせ、数量や内容を確認します。", image: "/images/gami-photo-kitting.webp" },
+  { title: "ギフト包装・梱包", text: "ギフト箱への梱包、カードや案内状の封入、ラベル貼りなどをご相談いただけます。", image: "/images/gami-photo-gift-wrap.webp" },
+  { title: "個別発送・一括発送", text: "お届け先ごとの梱包・送り状作成・発送まで。ご指定の納品先への一括納品もご相談ください。", image: "/images/gami-photo-bulk-shipping.webp" },
 ]
 const faq = [
   ["少量でも依頼できますか？", "はい。小ロットからご相談いただけます。数量や仕様に合わせてお見積りします。"],
@@ -88,7 +88,7 @@ export default function GiftPage() {
               <a href={contact} className={`${button} mt-6`}>オリジナル梱包を相談する →</a>
               <p className="mt-3 text-xs leading-6 text-white/65">印刷資材の製造納期は仕様・数量によります。</p>
             </div>
-            <img src="/images/gami-pixel-cardboard.webp" alt="オリジナル梱包資材のイラスト" loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl object-contain" />
+            <img src="/images/gami-photo-packing-materials.webp" alt="オリジナル梱包資材の作業イメージ" loading="lazy" width={1280} height={720} className="aspect-video w-full rounded-xl object-contain" />
           </div>
         </section>
         <section id="creator" className="scroll-mt-24 py-12 sm:py-16">
@@ -96,7 +96,7 @@ export default function GiftPage() {
             <p className={label}>CREATOR &amp; FAN BUSINESS</p>
             <h2 className={heading}><span className="block">商品だけ、送ってください。</span><span className="block">あとはGAMIが動きます。</span></h2>
             <p className="mt-4 max-w-3xl text-sm leading-8 text-zinc-700">アーティスト・アイドル・作家・VTuber・インフルエンサー・SNS発ブランドの皆様へ。人気が出たときに発送が足かせにならないよう、メーカー直納から検品、加工、梱包、発送まで一括で対応します。</p>
-            <img src="/images/gami-pixel-creator-v3.webp" alt="クリエイターグッズ発送のイラスト" width={1280} height={720} loading="lazy" className="mt-6 aspect-video w-full max-w-3xl rounded-xl object-contain" />
+            <img src="/images/gami-photo-studio.webp" alt="クリエイターグッズ発送の作業イメージ" width={1280} height={720} loading="lazy" className="mt-6 aspect-video w-full max-w-3xl rounded-xl object-contain" />
             <ol className="mt-6 grid gap-3 sm:grid-cols-3">
               {[["01", "メーカー・工場", "GAMIへ直接納品。自宅や事務所を経由する必要はありません。"], ["02", "GAMI", "検品・セット組み・資材手配・梱包・発送。長期保管契約は不要です。"], ["03", "ファン・購入者", "商品とともに、ブランドの想いを届けます。"]].map(([n,t,d]) => <li key={n} className="rounded-xl border border-zinc-200 bg-white p-5"><p className={label}>{n}</p><h3 className="mt-2 font-bold">{t}</h3><p className="mt-2 text-sm leading-7 text-zinc-600">{d}</p></li>)}
             </ol>
@@ -110,7 +110,7 @@ export default function GiftPage() {
         </section>
         <section id="dedicated" className="scroll-mt-24 bg-zinc-950 py-12 text-white sm:py-16">
           <div className={`${container} grid items-center gap-8 lg:grid-cols-2`}>
-            <img src="/images/gami-pixel-dedicated-operation.webp" alt="専属窓口と物流チームのイラスト" width={1280} height={720} loading="lazy" className="aspect-video w-full rounded-xl object-contain" />
+            <img src="/images/gami-photo-bulk-work.webp" alt="専属窓口と物流チームの作業イメージ" width={1280} height={720} loading="lazy" className="aspect-video w-full rounded-xl object-contain" />
             <div>
               <p className="text-xs font-bold tracking-widest text-amber-300">YOUR OWN LOGISTICS TEAM</p>
               <h2 className={heading}><span className="block">倉庫を借りない。</span><span className="block">社員を雇わない。</span><span className="mt-2 block text-amber-300">それでも、専属の物流チームを。</span></h2>
@@ -124,7 +124,7 @@ export default function GiftPage() {
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-300">FREE UNIT COST REVIEW</p>
             <h2 className={heading}>たった1円と考えるか。<br /><span className="text-amber-300">年間120万円と考えるか。</span></h2>
-            <img src="/images/gami-pixel-cost-diagnosis.webp" alt="物流コスト診断のイラスト" width={1280} height={720} loading="lazy" className="mt-6 aspect-video w-full max-w-2xl rounded-xl object-contain" />
+            <img src="/images/gami-photo-cost.webp" alt="物流コスト診断の作業イメージ" width={1280} height={720} loading="lazy" className="mt-6 aspect-video w-full max-w-2xl rounded-xl object-contain" />
             <p className="mt-4 text-sm leading-7 text-zinc-200">セット組み・ギフト包装・封入・梱包など、1つの単価から無料で診断します。現在の見積書や単価、作業内容を共有いただければ、すぐに比較に着手します。</p>
             <p className="mt-3 text-xs leading-6 text-white/65">月間10万個 × 単価差1円 × 12ヶ月の換算例。実際の削減額を保証するものではありません。</p>
             <p className="mt-4 text-sm leading-7">今の契約を変える必要はありません。条件が適切なら継続をおすすめします。</p>
@@ -134,6 +134,7 @@ export default function GiftPage() {
         <section className="py-12 sm:py-16"><div className={container}><p className={label}>HOW IT WORKS</p><h2 className={heading}>ご依頼までの流れ</h2><ol className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">{["お問い合わせ","仕様・数量の確認","無料お見積り","作業・発送開始"].map((item,i)=><li key={item} className="rounded-lg border border-zinc-200 bg-white p-4"><p className={label}>STEP {i+1}</p><p className="mt-2 font-bold text-sm">{item}</p></li>)}</ol></div></section>
         <section id="faq" className="scroll-mt-24 bg-white py-12 text-zinc-950 sm:py-16"><div className={container}><p className={label}>FAQ</p><h2 className={heading}>よくあるご質問</h2><div className="mt-6 divide-y divide-zinc-200 border-y border-zinc-200">{faq.map(([q,a])=><details key={q} className="group py-4"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-bold text-sm text-zinc-950 sm:text-base"><span>{q}</span><span aria-hidden="true" className="shrink-0 text-amber-700 group-open:rotate-45">＋</span></summary><p className="mt-3 text-sm leading-7 text-zinc-600">{a}</p></details>)}</div></div></section>
         <section className="bg-zinc-950 py-12 text-white"><div className={`${container} text-center`}><h2 className={heading}>まずは、小さなご相談から。</h2><p className="mt-4 text-sm leading-7 text-zinc-200">1案件から歓迎。経営層が直接関与し、全国のご相談に対応します。</p><a href={contact} className={`${button} mt-6`}>無料相談・お見積り →</a></div></section>
+        <p className="px-4 py-3 text-center text-xs text-zinc-500">掲載の作業イメージはAI生成画像です。</p>
       </main>
       <Footer />
     </div>
