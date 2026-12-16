@@ -78,7 +78,7 @@ const homeFaq = [
   {q: "単価1項目だけでも無料診断できますか？", a: "はい。内職・検品・流通加工・運賃など、現在の単価と作業内容をお知らせください。契約義務はありません。"},
   {q: "保管だけの依頼はできますか？", a: "当社は作業・発送に伴う保管を中心としています。保管のみの場合は、条件に合う他の倉庫をご紹介できる場合があります。"},
   {q: "少量の商品でも依頼できますか？", a: "はい。段ボール数箱からでもご相談ください。物流作業・発送に伴う保管は1坪からご相談いただけます。"},
-  {q: "1回限りのスポット依頼でも大丈夫ですか？", a: "はい。単発・短期・繁忙期だけのご依頼も歓迎します。"},
+  {q: "1回限りのスポット依頼でも大丈夫ですか？", a: "はい。一回きりの発送や内職・検品だけのご依頼も歓迎します。継続契約は必要ありません。"},
   {q: "内職や検品だけでも依頼できますか？", a: "はい。保管や発送を伴わない作業だけのご依頼も歓迎します。"},
   {q: "急ぎの案件はいつから作業できますか？", a: "商品の入荷状況や作業内容、空き状況に応じて、最短当日から作業開始できます。"},
   {q: "他社の見積りと比較できますか？", a: "はい。共有可能な見積書・請求書・単価表、または現在の単価をお知らせください。数量・作業範囲・運賃等の条件を確認し、速やかに比較・ご提案します。機密情報や個人情報は伏せていただいて構いません。"},
@@ -123,13 +123,18 @@ export default function HomePage() {
           <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/70 to-black/50" />
 
           <div className={`${container} relative py-16 sm:py-24 lg:py-32`}>
-            <p className="text-[11px] font-bold tracking-[0.2em] text-amber-300 sm:text-sm">〜上へ。前へ。〜</p>
+            <p className="text-[11px] font-bold tracking-[0.2em] text-amber-300 sm:text-sm">OSAKA / LOGISTICS / FULFILLMENT</p>
             <h1 className="mt-5 text-[clamp(1.8rem,7vw,3.8rem)] font-bold leading-[1.4] tracking-tight">
-              <span className="block text-amber-400">早く返す。早く動く。</span>
-              <span className="mt-3 block text-[0.65em]">ビジネスを動かす倉庫。</span>
+              <span className="block">小さな商品に、</span>
+              <span className="block text-amber-400">大きな物流力を。</span>
             </h1>
-            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">発送代行・EC物流・内職・検品・流通加工<br />全国どこからでもご相談ください。</p>
-            <a href="/company#contact" className={`${button} mt-5`}>無料相談・お見積り →</a>
+            <p className="mt-5 text-sm leading-7 text-white/90 sm:text-lg">内職・検品・流通加工・保管・発送代行。<br />一度きりのご依頼から、日々の物流まで。</p>
+            <div className="mt-6 max-w-xl rounded-xl border border-white/20 bg-black/35 p-4 sm:p-5">
+              <p className="flex items-center gap-2 text-sm font-bold text-emerald-300"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />新規案件受付中</p>
+              <p className="mt-2 text-sm leading-7 text-white/90">少量・単発・短期から、小型商品の大量案件まで。<br />内職だけでも、検品だけでも、発送だけでも歓迎します。</p>
+            </div>
+            <a href="/company#contact" className={`${button} mt-5 w-full sm:w-auto sm:px-10`}>まずは無料で相談する →</a>
+            <p className="mt-3 text-xs leading-6 text-white/85 sm:text-sm">見積りだけでも大歓迎。契約不要。<br />数量・納期・予算が未定でもご相談ください。</p>
           </div>
         </section>
 
@@ -139,7 +144,7 @@ export default function HomePage() {
           <div className={container}>
             <p className={labelDark}>GAMI SPEED RESPONSE</p>
             <h2 className={heading}><span className="block sm:inline-block">規模より、機動力。</span><span className="block sm:inline-block">設備より、成果。</span></h2>
-            <p className="mt-3 text-sm leading-7 text-white/90">早く返す。早く動く。経営層が直接動く、ビジネスを動かす倉庫。</p>
+            <p className="mt-3 text-sm leading-7 text-white/90">ご相談から作業開始まで、経営層と現場が連携し、必要な物流を速やかにご提案します。</p>
             <details className="group mt-4 rounded-xl border border-white/20 px-3 sm:px-4">
               <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-bold text-amber-300 [&::-webkit-details-marker]:hidden">
                 <span>対応スピード・GAMIの強みを詳しく見る</span><span aria-hidden="true" className="shrink-0 text-xl leading-none group-open:hidden">＋</span><span aria-hidden="true" className="hidden shrink-0 text-xl leading-none group-open:inline">−</span>
@@ -158,7 +163,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="mt-6 grid gap-5 border-t border-white/20 pt-6 md:grid-cols-3">
-              <article><h3 className="text-lg font-bold text-amber-300">ビジネスを動かす倉庫。</h3><p className="mt-2 text-sm leading-7 text-white/85">倉庫を埋めることが目的ではありません。保管だけなら、より適した倉庫をご紹介します。商品が動き、売上が生まれる。その成長を支えるのがGAMIです。</p></article>
+              <article><h3 className="text-lg font-bold text-amber-300">必要な作業を、必要な分だけ。</h3><p className="mt-2 text-sm leading-7 text-white/85">倉庫を埋めることが目的ではありません。保管だけなら、より適した倉庫をご紹介します。商品が動き、売上が生まれる。その成長を支えるのがGAMIです。</p></article>
               <article><h3 className="text-lg font-bold text-amber-300">経営層が直接動く。</h3><p className="mt-2 text-sm leading-7 text-white/85">大手の設備・ネットワークには強みがあります。しかし規模と対応力は別の話。担当者任せにせず、代表・専務が連携して判断します。</p></article>
               <article><h3 className="text-lg font-bold text-amber-300">設備より、仕事の成果。</h3><p className="mt-2 text-sm leading-7 text-white/85">最新設備が必ず生産性や処理能力を高めるとは限りません。商品・物量・工程に合わせ、人員配置や設備を選びます。</p></article>
             </div>
