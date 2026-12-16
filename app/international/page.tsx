@@ -47,7 +47,7 @@ const caseStudies = [
   {
     "id": "apparel",
     "industry": "Apparel Business",
-    "image": "/images/gami-pixel-case-apparel.webp",
+    "image": "/images/gami-photo-case-apparel.webp",
     "alt": "Illustration of caps and apparel being packed",
     "title": "From two days to next-day delivery.",
     "summary": "Moving sorting and dispatch to Osaka, alongside same-day dispatch, shortened delivery times for eligible destinations.",
@@ -59,7 +59,7 @@ const caseStudies = [
   {
     "id": "distribution",
     "industry": "Kyushu-Based Business",
-    "image": "/images/gami-pixel-case-distribution.webp",
+    "image": "/images/gami-photo-case-distribution.webp",
     "alt": "Conceptual image of regional distribution from Osaka",
     "title": "A business in Kyushu. A logistics base in Osaka.",
     "summary": "A dispatch location closer to key destinations helped resolve delivery lead-time challenges.",
@@ -71,7 +71,7 @@ const caseStudies = [
   {
     "id": "rice",
     "industry": "Food Business Handling Regional Donation Gifts",
-    "image": "/images/gami-pixel-case-rice.webp",
+    "image": "/images/gami-photo-case-rice.webp",
     "alt": "Illustration of rice and shipping cartons",
     "title": "Delivering rice gifts sooner, with less uncertainty.",
     "summary": "Processing and dispatch in Osaka helped gifts reach recipients sooner and reduced the need for delivery-status inquiries.",
@@ -83,7 +83,7 @@ const caseStudies = [
   {
     "id": "beauty",
     "industry": "Beauty Products Business",
-    "image": "/images/gami-pixel-case-beauty.webp",
+    "image": "/images/gami-photo-case-beauty.webp",
     "alt": "Illustration of beauty products being carefully packed",
     "title": "More than 365-day availability.",
     "summary": "Responsive communication and practical suggestions support greater operational flexibility.",
@@ -95,7 +95,7 @@ const caseStudies = [
   {
     "id": "inspection",
     "industry": "Cosmetics Manufacturer",
-    "image": "/images/gami-pixel-case-inspection.webp",
+    "image": "/images/gami-photo-case-inspection.webp",
     "alt": "Illustration of cosmetic container inspection",
     "title": "An urgent inspection. A deadline met.",
     "summary": "Urgent container inspection was completed in time; inspection work now continues in Osaka and Kyushu.",
@@ -305,7 +305,7 @@ export default function InternationalPage() {
                 <div className="p-5"><p className="text-xs font-bold text-amber-700">{item.industry}</p><h3 className="mt-2 text-lg font-bold">{item.title}</h3><p className="mt-2 text-sm leading-7 text-zinc-600">{item.summary}</p><details className="mt-3"><summary className="cursor-pointer text-sm font-bold text-amber-800">Read the story</summary>{item.paragraphs.map(p => <p key={p} className="mt-3 text-sm leading-7 text-zinc-600">{p}</p>)}</details></div>
               </article>)}
             </div>
-            <p className="mt-2 text-xs text-zinc-500">Anonymized cases with illustrative artwork. Results and delivery times depend on individual conditions.</p>
+            <p className="mt-2 text-xs text-zinc-500">Anonymized cases with AI-generated illustrative images, not actual project photographs. Results and delivery times depend on individual conditions.</p>
           </div>
         </section>
         {/* OUR TEAM */}
