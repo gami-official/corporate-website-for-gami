@@ -34,7 +34,7 @@ const caseStudies = [
   {
     "id": "apparel",
     "industry": "アパレル販売事業者様",
-    "image": "",
+    "image": "/images/gami-photo-case-apparel.webp",
     "alt": "帽子・衣類の梱包を表現したイメージ",
     "title": "届くまでの2日を、1日へ。",
     "summary": "大阪での仕分けと即日出荷を組み合わせ、お届けまでの時間を短縮しました。"
@@ -42,7 +42,7 @@ const caseStudies = [
   {
     "id": "distribution",
     "industry": "九州地方の事業者様",
-    "image": "",
+    "image": "/images/gami-photo-case-distribution.webp",
     "alt": "大阪を拠点に各地へ届ける物流のイメージ",
     "title": "会社は九州地方に。物流拠点は大阪へ。",
     "summary": "主要な届け先に合わせて出荷拠点を見直し、配送リードタイムの課題を解消しました。"
@@ -50,7 +50,7 @@ const caseStudies = [
   {
     "id": "rice",
     "industry": "ふるさと納税返礼品を扱う食品事業者様",
-    "image": "",
+    "image": "/images/gami-photo-case-rice.webp",
     "alt": "お米の返礼品と発送用ダンボールのイメージ",
     "title": "返礼品を、もっと早く。待つ間の不安を減らす。",
     "summary": "大阪で作業・発送する体制に変え、寄附者様の安心と配送確認の負担軽減につなげています。"
@@ -58,7 +58,7 @@ const caseStudies = [
   {
     "id": "beauty",
     "industry": "美容関連事業者様",
-    "image": "",
+    "image": "/images/gami-photo-case-beauty.webp",
     "alt": "美容商材を丁寧に梱包するイメージ",
     "title": "365日対応の、その先へ。相談と現場が近い物流。",
     "summary": "出荷できる日を増やし、素早いレスポンスと細かな提案で日々の運営を支えています。"
@@ -66,7 +66,7 @@ const caseStudies = [
   {
     "id": "inspection",
     "industry": "化粧品メーカー様",
-    "image": "",
+    "image": "/images/gami-photo-case-inspection.webp",
     "alt": "手袋を着けて化粧品容器を検品するイメージ",
     "title": "急な検品にも、すぐ動く。品質と納期に向き合う。",
     "summary": "急ぎの容器検品を納期までに対応。現在も大阪と九州地方で検品を行っています。"
@@ -380,7 +380,7 @@ export default function HomePage() {
                 </article>
               ))}
             </div>
-            <p className="mt-2 text-xs leading-6 text-zinc-500">配送日数・対応条件は各事例における内容です。</p>
+            <p className="mt-2 text-xs leading-6 text-zinc-500">配送日数・対応条件は各事例における内容です。 掲載画像は実際の施設を参考にした作業イメージ（生成画像）です。</p>
             <a href="/company#contact" className={`${button} mt-4`}>同様の案件を相談する →</a>
           </div>
         </section>
