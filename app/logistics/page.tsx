@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     siteName: "株式会社GAMI",
     title: pageTitle,
     description: pageDescription,
-    images: ["/images/gami-pixel-ec-shipping.webp"],
+    images: ["/images/gami-photo-shipping.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: pageTitle,
     description: pageDescription,
-    images: ["/images/gami-pixel-ec-shipping.webp"],
+    images: ["/images/gami-photo-shipping.webp"],
   },
 }
 
@@ -53,7 +53,7 @@ const services = [
     english: "EC FULFILLMENT",
     title: "EC物流・発送代行",
     text: "注文に応じたピッキング・梱包・送り状作成・発送。日々のEC出荷をお任せいただけます。",
-    image: "/images/gami-pixel-ec-shipping.webp",
+    image: "/images/gami-photo-shipping.webp",
   },
   {
     id: "gift",
@@ -62,7 +62,7 @@ const services = [
     english: "GIFT FULFILLMENT",
     title: "ギフト梱包・発送",
     text: "季節ギフト・記念品・ノベルティの詰め合わせ、包装、カード封入、個別発送。",
-    image: "/images/gami-pixel-gift-v2.webp",
+    image: "/images/gami-photo-gift.webp",
   },
   {
     id: "spot",
@@ -71,7 +71,7 @@ const services = [
     english: "BULK SHIPPING",
     title: "スポット・大量発送",
     text: "キャンペーン商品・トレーディングカード・グッズなどの一斉発送。大量案件もご相談ください。",
-    image: "/images/gami-pixel-bulk-shipping.webp",
+    image: "/images/gami-photo-shipping.webp",
   },
   {
     id: "kitting",
@@ -80,7 +80,7 @@ const services = [
     english: "VALUE-ADDED SERVICES",
     title: "検品・セット組み",
     text: "袋詰め・シール貼り・特典封入・セット組みなど、発送前の作業にも対応します。",
-    image: "/images/gami-pixel-naishoku.webp",
+    image: "/images/gami-photo-inspection.webp",
   },
 ]
 
@@ -241,7 +241,7 @@ export default function LogisticsPage() {
                   {item.image && <figure>
                     <img
                       src={item.image}
-                      alt={`${item.title}のイメージ`}
+                      alt={`${item.title}の参考イメージ`}
                       width={1280}
                       height={720}
                       loading="lazy"
@@ -306,7 +306,7 @@ export default function LogisticsPage() {
             <p className="text-xs font-bold tracking-widest text-amber-400">CREATOR &amp; FAN BUSINESS LOGISTICS</p>
             <h2 className={heading}><span className="block">商品だけ、</span><span className="block">送ってください。</span><span className="block text-amber-400">あとはGAMIが動きます。</span></h2>
             <p className="mt-4 max-w-3xl text-sm leading-8 text-white/85">アーティスト・アイドル・作家・VTuber・インフルエンサー・SNS発のブランドへ。人気が出て発送に追われる前に、物流をお任せください。メーカーから直接納品し、長期保管を前提とせず、検品からファンへの発送まで対応します。</p>
-            <img src="/images/gami-pixel-creator-v3.webp" alt="クリエイター向けグッズ物流のイラスト" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
+            <img src="/images/gami-photo-creator.webp" alt="クリエイター向けグッズ物流の参考イメージ" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {[["01","メーカー直納","自宅や事務所を経由せず、商品をGAMIへ。"],["02","案件別の物流体制","期間限定・イベント・クラウドファンディングも。専用オペレーションはオプション。"],["03","感動まで届ける","印刷段ボールの迅速な手配、ギフト包装、特典・メッセージ封入。箱を開ける瞬間まで考えます。"]].map(([n,t,d]) => <article key={n} className="rounded-xl border border-white/20 p-5"><p className="text-2xl font-bold text-amber-400">{n}</p><h3 className="mt-2 font-bold">{t}</h3><p className="mt-2 text-sm leading-7 text-white/80">{d}</p></article>)}
             </div>
@@ -321,14 +321,14 @@ export default function LogisticsPage() {
           <div className={container}>
             <p className="text-xs font-bold tracking-widest text-amber-400">GAMI OSAKA BASE / OPTION</p>
             <h2 className={heading}><span className="block">あなたのブランドに、</span><span className="block text-amber-400">専属の物流チームを。</span></h2>
-            <img src="/images/gami-pixel-dedicated-operation.webp" alt="専属窓口と物流オペレーションのイラスト" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
+            <img src="/images/gami-photo-base.webp" alt="専属窓口と物流オペレーションの参考イメージ" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" />
             <p className="mt-5 text-sm leading-7 text-zinc-200">自社で倉庫を借りたり、物流スタッフを採用したりすることなく、GAMI OSAKA BASEをブランドの物流拠点としてご活用いただけます。</p>
             <p className="mt-3 text-sm leading-7 text-zinc-200">専属窓口・専用オペレーションの構築にも対応します。ご希望の業務範囲に合わせて個別にご提案する有料オプションです。</p>
             <a href="/company?inquiry=dedicated#contact" className={`${button} mt-5 w-full sm:w-auto`}>専用物流体制を相談する →</a>
           </div>
         </section>
 
-        <section id="cost-review" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14"><div className={container}><p className={label}>FREE COST REVIEW</p><h2 className={heading}><span className="block">1つの単価から、</span><span className="block">無料診断。</span></h2><img src="/images/gami-pixel-cost-diagnosis.webp" alt="物流費の無料診断のイラスト" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" /><p className="mt-3 text-sm leading-7 text-zinc-700">現在の運賃・検品費・内職費・梱包費など、気になる1項目だけでも結構です。共有可能な見積書や単価と作業条件をもとに迅速に比較します。契約義務はありません。</p><a href="/company?inquiry=diagnosis#contact" className={`${button} mt-5`}>無料単価診断 →</a></div></section>
+        <section id="cost-review" className="scroll-mt-24 bg-amber-50 py-10 sm:py-14"><div className={container}><p className={label}>FREE COST REVIEW</p><h2 className={heading}><span className="block">1つの単価から、</span><span className="block">無料診断。</span></h2><img src="/images/gami-photo-cost.webp" alt="物流費の無料診断の参考イメージ" width={1280} height={720} loading="lazy" decoding="async" className="mt-6 h-auto w-full rounded-xl object-contain" /><p className="mt-3 text-sm leading-7 text-zinc-700">現在の運賃・検品費・内職費・梱包費など、気になる1項目だけでも結構です。共有可能な見積書や単価と作業条件をもとに迅速に比較します。契約義務はありません。</p><a href="/company?inquiry=diagnosis#contact" className={`${button} mt-5`}>無料単価診断 →</a></div></section>
 
         {/* SHIPPING SIZE */}
         <section
