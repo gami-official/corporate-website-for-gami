@@ -345,7 +345,7 @@ export default function HomePage() {
                 { name: "Mayu Kotera", role: "専務取締役", image: "/images/seo-team-mayu.webp", height: 1536, title: "どんな小さなお悩みも、まずは私に。", text: "物流に限らず、日々のお仕事や事業のお悩みもお気軽に。GAMIの最初の相談窓口として、丁寧にお話を聞き、代表・現場と速やかに連携します。" },
               ].map((person) => (
                 <article key={person.name} className="flex flex-col rounded-2xl border border-black/10 bg-white p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
-                  {person.name === "Mayu Kotera" && <img src={person.image} alt={person.name} width={1024} height={person.height} loading="lazy" className="mx-auto h-40 w-40 shrink-0 object-contain sm:mx-0" />}
+                  <img src={person.image} alt={person.name} width={1024} height={person.height} loading="lazy" className="mx-auto h-40 w-40 shrink-0 object-contain sm:mx-0" />
                   <div className="mt-3 sm:mt-0">
                     <p className="text-xs font-bold text-amber-700">{person.role}</p>
                     <h3 className="mt-1 text-lg font-bold">{person.name}</h3>
