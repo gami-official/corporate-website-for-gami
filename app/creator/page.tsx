@@ -6,7 +6,7 @@ import { MetricsBar } from "@/components/metrics-bar"
 const title = "クリエイター・推し活グッズ発送代行｜大阪・株式会社GAMI"
 const description = "アーティスト、VTuber、作家、アイドル、インフルエンサーのグッズ発送代行。メーカー直納、検品、セット組み、梱包、個別発送まで。小ロット・スポット歓迎。専属窓口や発送元住所の利用も個別相談。"
 const url = "https://www.gamigami.net/creator"
-const heroImage = "/images/gami-pixel-creator-v3.webp"
+const heroImage = "/images/gami-photo-studio.webp"
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
@@ -23,12 +23,12 @@ const contact = "/company?inquiry=creator#contact"
 const dedicated = "/company?inquiry=dedicated#contact"
 const diagnosis = "/company?inquiry=diagnosis#contact"
 const services = [
-  { title: "グッズの検品・仕分け", text: "アクリルスタンド、缶バッジ、カード、衣類など。仕様に沿って数量や外観を確認します。", image: "/images/gami-pixel-inspection.webp" },
-  { title: "袋詰め・特典封入", text: "OPP袋への封入、メッセージカードや購入特典の同梱などに対応します。", image: "/images/gami-pixel-packing.webp" },
-  { title: "セット組み・限定商品", text: "複数グッズの組み合わせや限定セットを、企画に合わせて準備します。", image: "/images/gami-pixel-kitting.webp" },
-  { title: "ギフト梱包", text: "ファンに喜んでもらえる開封体験を意識した包装や梱包をご提案します。", image: "/images/gami-pixel-gift-v2.webp" },
-  { title: "個別発送・大量発送", text: "少量の注文からイベント後の一斉発送まで、物量と納期に合わせて対応します。", image: "/images/gami-pixel-bulk-shipping.webp" },
-  { title: "オリジナル梱包資材", text: "印刷段ボールや商品に合う資材を手配します。製造納期は仕様・数量によります。", image: "/images/gami-pixel-cardboard.webp" },
+  { title: "グッズの検品・仕分け", text: "アクリルスタンド、缶バッジ、カード、衣類など。仕様に沿って数量や外観を確認します。", image: "/images/gami-photo-inspection-work.webp" },
+  { title: "袋詰め・特典封入", text: "OPP袋への封入、メッセージカードや購入特典の同梱などに対応します。", image: "/images/gami-photo-bagging.webp" },
+  { title: "セット組み・限定商品", text: "複数グッズの組み合わせや限定セットを、企画に合わせて準備します。", image: "/images/gami-photo-kitting.webp" },
+  { title: "ギフト梱包", text: "ファンに喜んでもらえる開封体験を意識した包装や梱包をご提案します。", image: "/images/gami-photo-gift-wrap.webp" },
+  { title: "個別発送・大量発送", text: "少量の注文からイベント後の一斉発送まで、物量と納期に合わせて対応します。", image: "/images/gami-photo-bulk-shipping.webp" },
+  { title: "オリジナル梱包資材", text: "印刷段ボールや商品に合う資材を手配します。製造納期は仕様・数量によります。", image: "/images/gami-photo-packing-materials.webp" },
 ]
 const faq = [
   ["個人のクリエイターでも依頼できますか？", "はい。個人事業主や個人で活動されるクリエイターの事業用グッズ発送もご相談いただけます。"],
@@ -74,7 +74,7 @@ export default function CreatorPage() {
               <p className="mt-4 text-lg font-bold text-amber-300">物流は、GAMIが支えます。</p>
               <p className="mt-4 text-sm leading-8 text-zinc-200">注文が増えるほど、梱包や発送に時間を取られていませんか。制作や配信、ファンとの交流に集中できるよう、商品の受入れから発送までお任せいただけます。</p>
             </div>
-            <Picture src={heroImage} alt="クリエイターのグッズ発送を支えるGAMIのイラスト" />
+            <Picture src={heroImage} alt="クリエイターのグッズ発送を支えるGAMIの作業イメージ" />
           </div>
         </section>
         <section className="py-12 sm:py-16">
@@ -90,7 +90,7 @@ export default function CreatorPage() {
           <div className={container}>
             <p className={eyebrow}>OUR SERVICES</p><h2 className={heading}>必要な作業だけでも。</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(item => <article key={item.title} className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white"><Picture src={item.image} alt={`${item.title}のイラスト`} className="!rounded-none" /><div className="flex flex-1 flex-col p-5"><h3 className="text-lg font-bold">{item.title}</h3><p className="mt-3 flex-1 text-sm leading-7 text-zinc-700">{item.text}</p><a href={contact} className="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">作業費・納期を相談する →</a></div></article>)}
+              {services.map(item => <article key={item.title} className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white"><Picture src={item.image} alt={`${item.title}の作業イメージ`} className="!rounded-none" /><div className="flex flex-1 flex-col p-5"><h3 className="text-lg font-bold">{item.title}</h3><p className="mt-3 flex-1 text-sm leading-7 text-zinc-700">{item.text}</p><a href={contact} className="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">作業費・納期を相談する →</a></div></article>)}
             </div>
           </div>
         </section>
@@ -114,12 +114,12 @@ export default function CreatorPage() {
               <p className="mt-3 text-xs leading-6 text-zinc-300">住所利用は契約条件・配送会社の規定・法定表示に従います。完全な匿名性や専用倉庫の所有を意味するものではありません。</p>
               <a href={dedicated} className={`${button} mt-6`}>専属物流体制を相談する →</a>
             </div>
-            <Picture src="/images/gami-pixel-dedicated-operation.webp" alt="専属窓口と物流オペレーションのイラスト" />
+            <Picture src="/images/gami-photo-storage.webp" alt="専属窓口と物流オペレーションの作業イメージ" />
           </div>
         </section>
         <section className="bg-amber-50 py-12 sm:py-16">
           <div className={`${container} grid items-center gap-7 lg:grid-cols-2`}>
-            <Picture src="/images/gami-pixel-cost-diagnosis.webp" alt="物流コストの無料診断イラスト" />
+            <Picture src="/images/gami-photo-cost.webp" alt="物流コストの無料診断イメージ" />
             <div><p className={eyebrow}>FREE COST CHECK</p><h2 className={heading}><span className="block">今の発送費、</span><span className="block">1項目から無料診断。</span></h2><p className="mt-4 text-sm leading-8 text-zinc-700">運賃・梱包費・資材費など、現在の単価と作業条件をお知らせください。比較できる条件で見直しをご提案します。契約は不要です。</p><a href={diagnosis} className={`${button} mt-5`}>無料単価診断を相談する →</a></div>
           </div>
         </section>
@@ -132,6 +132,7 @@ export default function CreatorPage() {
         <section className="bg-[#0b0b0b] py-14 text-center text-white sm:py-20">
           <div className={container}><p className="text-xs font-bold tracking-widest text-amber-300">LET'S GROW TOGETHER</p><h2 className={heading}><span className="block">あなたはファンを増やす。</span><span className="mt-2 block text-amber-300">私たちは想いを届ける。</span></h2><p className="mt-5 text-sm leading-7 text-zinc-200">数量・予算・納期が未定でもご相談ください。</p><a href={contact} className={`${button} mt-6 w-full sm:w-auto`}>無料相談・お見積り →</a><p className="mt-5 text-sm text-amber-300">〜上へ。前へ。〜</p></div>
         </section>
+        <p className="px-4 py-3 text-center text-xs text-zinc-500">掲載の作業イメージはAI生成画像です。</p>
       </main>
       <Footer />
     </div>
