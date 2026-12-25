@@ -50,6 +50,10 @@ const companyInfo = [
     value: "〒570-0003 大阪府守口市大日町1-8-18",
   },
   {
+    label: "大阪本社アクセス",
+    value: "大日駅から徒歩約5分。お車でのご来社も歓迎します。倉庫の目の前に駐車いただけます。",
+  },
+  {
     label: "福岡支社",
     value: "〒810-0071 福岡県福岡市中央区那の津3丁目6-5",
   },
@@ -433,7 +437,11 @@ export default function CompanyPage() {
               </div>
               <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-[50px] w-full items-center justify-center rounded-full bg-amber-500 px-5 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">空いている日時を選んで予約する ↗</a>
               <p className="mt-2 text-xs leading-6 text-zinc-600">Google カレンダーの予約ページからご希望の日時を選択し、ご予約ください。</p>
-              <a href="#contact-form" className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">メールでお問い合わせの方はこちら ↓</a>
+              <div className="mt-4 border-t border-zinc-200 pt-4">
+                <p className="font-bold text-zinc-950">ご来社・倉庫見学も歓迎します。</p>
+                <p className="mt-1 text-sm leading-7 text-zinc-700">大日駅から徒歩約5分。お車でお越しの際は、倉庫の目の前に駐車いただけます。</p>
+                <a href="#contact-form" className="mt-1 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">ご来社・メールでのご相談はこちら ↓</a>
+              </div>
             </div>
             <div id="contact-form" className="mt-8 min-w-0 scroll-mt-24 border-t border-zinc-200 pt-6">
               <h3 className="text-xl font-bold text-zinc-950">お問い合わせフォーム</h3>
