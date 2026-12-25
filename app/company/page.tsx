@@ -56,6 +56,7 @@ const companyInfo = [
 ]
 
 const siteUrl = "https://www.gamigami.net"
+const bookingUrl = "https://calendar.app.google/BVm74Xj9za6xe46VA"
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -410,7 +411,34 @@ export default function CompanyPage() {
               <span className="block">物流のご相談・お見積り</span>
             </h2>
             <p className="mt-4 text-sm leading-7 text-zinc-600">全国の企業様から、小ロット・スポット・作業のみのご相談も歓迎します。数量・予算・納期が未定でも、無料単価診断・相見積りだけでもお気軽にお問い合わせください。</p>
-            <div className="mt-6 min-w-0"><ContactForm /></div>
+            <div id="online-consultation" className="mt-6 scroll-mt-24 rounded-2xl border border-amber-200 bg-white p-5 shadow-sm sm:p-7">
+              <div className="grid items-center gap-5 sm:grid-cols-[144px_minmax(0,1fr)]">
+                <div className="flex items-center gap-4 sm:flex-col sm:text-center">
+                  <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当の小寺" width={1024} height={1536} loading="lazy" decoding="async" className="h-28 w-28 shrink-0 rounded-xl bg-[#fafaf9] object-contain sm:h-36 sm:w-36" />
+                  <div>
+                    <p className="text-xs font-bold text-amber-800">オンライン相談担当</p>
+                    <p className="mt-1 text-xl font-bold text-zinc-950">小寺</p>
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold tracking-widest text-amber-700">ONLINE CONSULTATION</p>
+                  <h3 className="mt-2 text-[clamp(1.35rem,5vw,1.875rem)] font-bold leading-relaxed text-zinc-950">まずは、<span className="block text-amber-700">直接お話ししませんか？</span></h3>
+                  <p className="mt-3 text-sm leading-7 text-zinc-700">内職・検品・流通加工・発送代行など、どんな小さな案件も歓迎します。資料のご準備や正式なご依頼は必要ありません。</p>
+                  <ul className="mt-3 flex flex-wrap gap-2 text-xs font-bold text-zinc-800">
+                    {["相談無料", "約30分", "Google Meet", "契約不要"].map((item) => (
+                      <li key={item} className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-2">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-[50px] w-full items-center justify-center rounded-full bg-amber-500 px-5 py-3 text-center text-sm font-bold text-zinc-950 transition hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">空いている日時を選んで予約する ↗</a>
+              <p className="mt-2 text-xs leading-6 text-zinc-600">Google カレンダーの予約ページからご希望の日時を選択し、ご予約ください。</p>
+              <a href="#contact-form" className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">メールでお問い合わせの方はこちら ↓</a>
+            </div>
+            <div id="contact-form" className="mt-8 min-w-0 scroll-mt-24 border-t border-zinc-200 pt-6">
+              <h3 className="text-xl font-bold text-zinc-950">お問い合わせフォーム</h3>
+              <div className="mt-4"><ContactForm /></div>
+            </div>
           </div>
         </section>
       </main>
