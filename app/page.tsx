@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription, images: ["/ogp.jpg"] },
 }
 
+const bookingUrl = "https://calendar.app.google/BVm74Xj9za6xe46VA"
+
 const container = "mx-auto max-w-6xl px-4 sm:px-6"
 
 const label =
@@ -80,6 +82,7 @@ const homeFaq = [
   {q: "少量の商品でも依頼できますか？", a: "はい。段ボール数箱からでもご相談ください。物流作業・発送に伴う保管は1坪からご相談いただけます。"},
   {q: "1回限りのスポット依頼でも大丈夫ですか？", a: "はい。一回きりの発送や内職・検品だけのご依頼も歓迎します。継続契約は必要ありません。"},
   {q: "内職や検品だけでも依頼できますか？", a: "はい。保管や発送を伴わない作業だけのご依頼も歓迎します。"},
+  {q: "オンラインで相談できますか？", a: "はい。無料のオンライン相談をご予約いただけます。予約ページからご都合のよい日時を選び、Google Meetで小寺にご相談ください。"},
   {q: "急ぎの案件はいつから作業できますか？", a: "商品の入荷状況や作業内容、空き状況に応じて、最短当日から作業開始できます。"},
   {q: "他社の見積りと比較できますか？", a: "はい。共有可能な見積書・請求書・単価表、または現在の単価をお知らせください。数量・作業範囲・運賃等の条件を確認し、速やかに比較・ご提案します。機密情報や個人情報は伏せていただいて構いません。"},
   {q: "比較見積りだけでも大丈夫ですか？", a: "もちろんです。契約や委託先の変更を前提とする必要はありません。見積書がなくても現在の単価が分かればご相談いただけます。資料はフォーム送信後にメールでお送りいただけます。"},
@@ -133,12 +136,44 @@ export default function HomePage() {
               <p className="flex items-center gap-2 text-sm font-bold text-emerald-300"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />新規案件受付中</p>
               <p className="mt-2 text-sm leading-7 text-white/90">少量・単発・短期から、小型商品の大量案件まで。<br />内職だけでも、検品だけでも、発送だけでも歓迎します。</p>
             </div>
-            <a href="/company#contact" className={`${button} mt-5 w-full sm:w-auto sm:px-10`}>まずは無料で相談する →</a>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="/company#contact" className={`${button} w-full sm:w-auto sm:px-8`}>無料相談・お見積り →</a>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[50px] w-full items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 py-3 text-center text-sm font-bold text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto">オンライン相談を予約する ↗</a>
+            </div>
             <p className="mt-3 text-xs leading-6 text-white/85 sm:text-sm">見積りだけでも大歓迎。契約不要。<br />数量・納期・予算が未定でもご相談ください。</p>
           </div>
         </section>
 
         <MetricsBar />
+
+        <section id="online-consultation" aria-labelledby="online-consultation-heading" className="scroll-mt-24 bg-[#fbfaf7] py-8 sm:py-12">
+          <div className={container}>
+            <div className="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm">
+              <div className="grid gap-6 p-5 sm:p-8 md:grid-cols-[220px_minmax(0,1fr)] md:items-center md:gap-10">
+                <div className="flex items-center gap-4 md:flex-col md:text-center">
+                  <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当の小寺" width={1024} height={1536} decoding="async" className="h-28 w-28 shrink-0 rounded-2xl bg-[#fbfaf7] object-contain sm:h-36 sm:w-36 md:h-48 md:w-48" />
+                  <div>
+                    <p className="text-xs font-bold text-amber-800">オンライン相談担当</p>
+                    <p className="mt-1 text-2xl font-bold text-zinc-950">小寺</p>
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <p className={label}>ONLINE CONSULTATION</p>
+                  <h2 id="online-consultation-heading" className={heading}>メールを待たずに、<span className="block text-amber-700">その場で相談予約。</span></h2>
+                  <p className="mt-3 text-sm leading-7 text-zinc-700 sm:text-base">内職・検品・流通加工・発送代行など、どんな小さなご相談も歓迎します。数量や納期が決まっていなくても大丈夫です。まずは小寺にお聞かせください。</p>
+                  <ul className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-zinc-800 sm:text-sm">
+                    {["相談無料", "約30分", "Google Meet", "契約不要"].map((item) => (
+                      <li key={item} className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-2">{item}</li>
+                    ))}
+                  </ul>
+                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${button} mt-5 w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:w-auto sm:px-8`}>空いている日時を選ぶ ↗</a>
+                  <p className="mt-2 text-xs leading-6 text-zinc-600">Google カレンダーの予約ページが開きます。ご希望の日時を選択し、予約を確定してください。</p>
+                  <a href="/company#contact" className="mt-2 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">メールで相談したい方はこちら</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section id="speed" className="scroll-mt-24 bg-zinc-950 py-7 text-white sm:py-10">
           <div className={container}>
