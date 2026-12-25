@@ -2,6 +2,8 @@
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, X, ArrowUpRight } from "lucide-react"
+const bookingUrl = "https://calendar.app.google/BVm74Xj9za6xe46VA"
+
 const japaneseNavLinks = [
   { href: "/", label: "トップ" },
   { href: "/logistics", label: "発送・EC物流" },
@@ -88,7 +90,7 @@ export function Header() {
             width={44}
             height={44}
             onError={() => setLogoError(true)}
-            className="h-10 w-auto max-w-[60px] shrink-0 object-contain sm:h-12 sm:max-w-[100px]"
+            className="h-10 w-auto max-w-[44px] shrink-0 object-contain min-[380px]:max-w-[60px] sm:h-12 sm:max-w-[100px]"
           />
           <div className="min-w-0">
             <span className="block text-base font-black leading-tight tracking-[0.12em] text-zinc-950 sm:text-xl">
@@ -97,7 +99,7 @@ export function Header() {
             <span className="mt-1 hidden whitespace-nowrap text-[9px] font-bold tracking-[0.08em] text-zinc-500 sm:block">
               {logoSubtitle}
             </span>
-            <span className="mt-1 block whitespace-nowrap text-[8px] font-bold tracking-wide text-zinc-500 sm:hidden">
+            <span className="mt-1 hidden whitespace-nowrap text-[8px] font-bold tracking-wide text-zinc-500 min-[380px]:block sm:hidden">
               {isInternational
                 ? "JAPAN FULFILLMENT"
                 : "LOGISTICS"}
@@ -111,7 +113,7 @@ export function Header() {
               ? "Main navigation"
               : "メインナビゲーション"
           }
-          className="hidden items-center gap-2 xl:flex 2xl:gap-4"
+          className="hidden items-center gap-2 xl:flex 2xl:gap-3"
         >
           {navLinks.map((link) => {
             const active = isActive(link.href)
@@ -141,6 +143,17 @@ export function Header() {
           >
             {isInternational ? "日本語" : "EN"}
           </a>
+          {!isInternational && (
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-zinc-900 bg-zinc-900 px-3 py-2 text-xs font-bold text-white transition hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+            >
+              オンライン相談予約
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          )}
           <a
             href={contactHref}
             className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-amber-500 px-5 py-3 text-xs font-bold text-zinc-950 transition hover:bg-amber-400"
@@ -153,7 +166,20 @@ export function Header() {
           </a>
         </nav>
         {/* MOBILE HEADER ACTIONS */}
-        <div className="flex shrink-0 items-center gap-2 xl:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 xl:hidden">
+          {!isInternational && (
+            <a
+              href={bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              aria-label="無料オンライン相談を予約する（別のタブで開きます）"
+              className="inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-full bg-zinc-900 px-2.5 py-2 text-[11px] font-bold text-white transition hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 sm:px-4 sm:text-sm"
+            >
+              <span className="sm:hidden">相談予約</span>
+              <span className="hidden sm:inline">オンライン相談予約</span>
+            </a>
+          )}
           <a
             href={contactHref}
             onClick={closeMenu}
@@ -265,6 +291,19 @@ export function Header() {
                 </div>
               </div>
             </div>
+            {/* MOBILE ONLINE CONSULTATION */}
+            {!isInternational && (
+              <a
+                href={bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+                className="mt-4 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-zinc-900 px-5 py-4 text-sm font-bold text-white transition hover:bg-zinc-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+              >
+                小寺にオンライン相談を予約する
+                <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            )}
             {/* MOBILE CONTACT */}
             <a
               href={contactHref}
