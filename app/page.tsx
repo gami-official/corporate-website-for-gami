@@ -160,7 +160,7 @@ export default function HomePage() {
                 <div className="min-w-0">
                   <p className={label}>ONLINE CONSULTATION</p>
                   <h2 id="online-consultation-heading" className={heading}>メールを待たずに、<span className="block text-amber-700">その場で相談予約。</span></h2>
-                  <p className="mt-3 text-sm leading-7 text-zinc-700 sm:text-base">内職・検品・流通加工・発送代行など、どんな小さなご相談も歓迎します。数量や納期が決まっていなくても大丈夫です。まずは小寺にお聞かせください。</p>
+                  <p className="mt-3 text-sm leading-7 text-zinc-700 sm:text-base">内職・検品・流通加工・発送代行など、どんな小さなご相談も歓迎します。数量や納期が決まっていなくても大丈夫です。まずはお気軽にご相談ください。</p>
                   <ul className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-zinc-800 sm:text-sm">
                     {["相談無料", "約30分", "Google Meet", "契約不要"].map((item) => (
                       <li key={item} className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-2">{item}</li>
