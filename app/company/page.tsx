@@ -418,10 +418,10 @@ export default function CompanyPage() {
             <div id="online-consultation" className="mt-6 scroll-mt-24 rounded-2xl border border-amber-200 bg-white p-5 shadow-sm sm:p-7">
               <div className="grid items-center gap-5 sm:grid-cols-[144px_minmax(0,1fr)]">
                 <div className="flex items-center gap-4 sm:flex-col sm:text-center">
-                  <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当の小寺" width={1024} height={1536} loading="lazy" decoding="async" className="h-28 w-28 shrink-0 rounded-xl bg-[#fafaf9] object-contain sm:h-36 sm:w-36" />
+                  <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当のMayu Kotera" width={1024} height={1536} loading="lazy" decoding="async" className="h-28 w-28 shrink-0 rounded-xl bg-[#fafaf9] object-contain sm:h-36 sm:w-36" />
                   <div>
                     <p className="text-xs font-bold text-amber-800">オンライン相談担当</p>
-                    <p className="mt-1 text-xl font-bold text-zinc-950">小寺</p>
+                    <p className="mt-1 text-xl font-bold text-zinc-950">Mayu Kotera</p>
                   </div>
                 </div>
                 <div className="min-w-0">
