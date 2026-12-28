@@ -9,40 +9,43 @@ import Link from "next/link"
 const inputClass =
   "w-full min-w-0 rounded-xl border border-zinc-300 bg-white px-4 py-3.5 text-base text-zinc-950 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
 
-const services = [
-  "Dedicated Logistics Contact & Tailored Operations (Paid Option)",
-  "E-commerce Fulfillment & Domestic Shipping",
-  "Inspection, Labeling & Kitting",
-  "Inventory Storage with Fulfillment",
-  "One-Time / Bulk Shipping Project",
-  "PR Kits & Media Distribution",
-  "Japan Market Entry Logistics",
-  "Consolidated Imports & Local Inventory in Japan",
-  "Import / Export Logistics Coordination",
-  "Gift Packing & Set Assembly",
-  "Product Photography",
-  "Returns & Replacement Shipments",
-  "365-Day Fulfillment / Weekend Dispatch",
-  "Cosmetics & Beauty Product Inspection",
-  "Domestic Charter Transport",
-  "Packaging Materials / Cardboard Boxes",
-  "Logistics Cost Comparison",
-  "Free Logistics Cost / Unit Price Review",
-  "Creator & Merchandise Fulfillment",
-  "Switching Logistics Providers",
-  "Other / Not Sure Yet",
+const serviceGroups = [
+  { title: 'Inspection & Value-Added Services', services: [
+    'Inspection, Labeling & Kitting',
+    'Cosmetics & Beauty Product Inspection',
+  ] },
+  { title: 'One-Time Projects & Fulfillment', services: [
+    'One-Time / Bulk Shipping Project',
+    'E-commerce Fulfillment & Domestic Shipping',
+    'Inventory Storage with Fulfillment',
+    'Gift Packing & Set Assembly',
+    'PR Kits & Media Distribution',
+    'Creator & Merchandise Fulfillment',
+    'Returns & Replacement Shipments',
+    '365-Day Fulfillment / Weekend Dispatch',
+  ] },
+  { title: 'Packaging, Transport & Additional Services', services: [
+    'Packaging Materials / Cardboard Boxes',
+    'Domestic Charter Transport',
+    'Product Photography',
+  ] },
+  { title: 'Cost Review & Dedicated Support', services: [
+    'Free Logistics Cost / Unit Price Review',
+    'Logistics Cost Comparison',
+    'Switching Logistics Providers',
+    'Dedicated Logistics Contact & Tailored Operations (Paid Option)',
+  ] },
+  { title: 'Japan Market Entry & International Coordination', services: [
+    'Japan Market Entry Logistics',
+    'Consolidated Imports & Local Inventory in Japan',
+    'Import / Export Logistics Coordination',
+  ] },
+  { title: 'Other / Initial Consultation', services: [
+    'Other / Not Sure Yet',
+  ] },
 ]
 
-const additionalServices = [
-  "Import / Export Logistics Coordination",
-  "Product Photography",
-  "Returns & Replacement Shipments",
-  "365-Day Fulfillment / Weekend Dispatch",
-  "Cosmetics & Beauty Product Inspection",
-  "Domestic Charter Transport",
-  "Packaging Materials / Cardboard Boxes",
-  "Logistics Cost Comparison",
-]
+const services = serviceGroups.flatMap(group => group.services)
 
 const inquirySelections: Record<string, string> = {
   "operations-365": "365-Day Fulfillment / Weekend Dispatch",
@@ -132,7 +135,6 @@ export default function InternationalContactPage() {
     }
   }
 
-  const primaryServices = services.filter(service => !additionalServices.includes(service))
 
   function renderService(service: string) {
     return (
@@ -187,11 +189,14 @@ export default function InternationalContactPage() {
               <fieldset className="min-w-0">
                 <legend className="mb-2 text-sm font-bold">Services Needed *</legend>
                 <p className="mb-3 text-xs leading-5 text-zinc-500">Select one or more.</p>
-                <div className="grid gap-2 sm:grid-cols-2">{primaryServices.map(renderService)}</div>
-                <details open={additionalServices.some(service => selectedServices.includes(service)) ? true : undefined} className="mt-3 rounded-xl border border-zinc-200 p-3">
-                  <summary className="cursor-pointer text-sm font-bold">More services</summary>
-                  <div className="mt-3 grid gap-2 sm:grid-cols-2">{additionalServices.map(renderService)}</div>
-                </details>
+                <div className="space-y-4">
+                  {serviceGroups.map(group => (
+                    <fieldset key={group.title} className="min-w-0 rounded-xl border border-zinc-200 p-3">
+                      <legend className="px-1 text-sm font-bold text-amber-800">{group.title}</legend>
+                      <div className="grid gap-2 sm:grid-cols-2">{group.services.map(renderService)}</div>
+                    </fieldset>
+                  ))}
+                </div>
               </fieldset>
 
               <label className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4 text-sm leading-6">
