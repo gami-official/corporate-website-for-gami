@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const companyInfo = [
   { label: "会社名", value: "株式会社GAMI" },
-  { label: "代表", value: "代表取締役社長 淵上和博" },
+  { label: "代表", value: "代表取締役社長 Kazuhiro Fuchigami" },
   { label: "設立", value: "2025年6月17日" },
   {
     label: "主要事業",
@@ -186,7 +186,7 @@ export default function CompanyPage() {
             <div className="mt-6 grid items-center gap-6 sm:grid-cols-[200px_minmax(0,1fr)]">
               <div className="flex justify-center rounded-xl border border-black/10 bg-white p-5"><img src="/images/logo.png" alt="株式会社GAMI" className="h-auto w-40" loading="lazy" /></div>
               <div className="space-y-3 text-sm leading-7 text-zinc-700 sm:text-base">
-                <p>「〜上へ。前へ。〜」には、代表・淵上の名前と、上と前を示すGAMIのロゴに込めた想いがあります。</p>
+                <p>「〜上へ。前へ。〜」には、代表の名前と、上と前を示すGAMIのロゴに込めた想いがあります。</p>
                 <p>現状に満足せず、常に未来進行形であり続ける。規模を競うのではなく、お客様にとってかけがえのない存在を目指します。</p>
               </div>
             </div>
@@ -280,7 +280,7 @@ export default function CompanyPage() {
               <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
                 <div className="grid items-center gap-5 bg-zinc-950 text-white p-5 sm:p-8 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
                   <div className="mx-auto flex w-full max-w-[240px] items-center justify-center overflow-hidden rounded-xl bg-[#fafaf9]">
-                    <img src="/images/seo-team-kazuhiro.webp" alt="淵上 和博のドット絵イラスト" width={1024} height={1024} loading="lazy" decoding="async" className="h-auto max-h-[300px] w-full object-contain" />
+                    <img src="/images/seo-team-kazuhiro.webp" alt="Kazuhiro Fuchigamiのドット絵イラスト" width={1024} height={1024} loading="lazy" decoding="async" className="h-auto max-h-[300px] w-full object-contain" />
                   </div>
                   <div className="min-w-0">
                   <p className="text-xs font-bold tracking-widest text-[#d4af65]">CEO MESSAGE</p>
@@ -291,7 +291,7 @@ export default function CompanyPage() {
                     <p>小さな商品を扱う会社ですが、志まで小さくするつもりはありません。</p>
                   </div>
                   <p className="mt-6 text-xl font-bold text-[#d4af65]">No.1ではなく、ONLY 1へ。</p>
-                  <div className="mt-6 text-right"><p className="text-xs text-zinc-300">株式会社GAMI　代表取締役社長</p><p className="mt-1 text-xl font-bold">淵上 和博</p></div>
+                  <div className="mt-6 text-right"><p className="text-xs text-zinc-300">株式会社GAMI　代表取締役社長</p><p className="mt-1 text-xl font-bold">Kazuhiro Fuchigami</p></div>
                   </div>
                 </div>
                 <details className="group p-5 sm:p-8">
@@ -324,7 +324,7 @@ export default function CompanyPage() {
                     <p className="text-xl font-bold text-amber-700">No.1ではなく、ONLY 1へ。</p>
                     <p>あの日、一本のインターホンから始まった挑戦は、今も続いています。</p>
                     <div className="rounded-xl bg-zinc-950 p-6 text-center text-white"><p className="text-xl font-bold text-[#d4af65]">〜上へ。前へ。〜</p><p>常に、未来進行形。</p></div>
-                    <p className="text-right font-bold">株式会社GAMI　代表取締役社長　淵上 和博</p>
+                    <p className="text-right font-bold">株式会社GAMI　代表取締役社長　Kazuhiro Fuchigami</p>
                   </div>
                 </details>
               </article>
