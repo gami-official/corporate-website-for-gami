@@ -331,18 +331,18 @@ export default function CompanyPage() {
               <article className="overflow-hidden rounded-2xl border border-black/10 bg-white">
                 <div className="grid items-center gap-5 bg-white p-5 sm:p-8 md:grid-cols-[minmax(0,240px)_minmax(0,1fr)]">
                   <div className="mx-auto flex w-full max-w-[240px] items-center justify-center overflow-hidden rounded-xl bg-[#fafaf9]">
-                    <img src="/images/seo-team-mayu.webp" alt="小寺専務のドット絵イラスト" width={1024} height={1536} loading="lazy" decoding="async" className="h-auto max-h-[300px] w-full object-contain" />
+                    <img src="/images/seo-team-mayu.webp" alt="Mayu Koteraのドット絵イラスト" width={1024} height={1536} loading="lazy" decoding="async" className="h-auto max-h-[300px] w-full object-contain" />
                   </div>
                   <div className="min-w-0">
                   <p className="text-xs font-bold tracking-widest text-amber-700">DIRECTOR MESSAGE</p>
                   <h3 className="mt-5 text-2xl font-bold leading-tight sm:text-4xl">どんな小さなご相談も、<br /><span className="text-amber-700">大切なご縁です。</span></h3>
                   <p className="mt-5 text-base leading-8">小ロットでも、急なご依頼でも、まだ内容が決まっていなくても構いません。</p>
                   <p className="mt-3 font-bold leading-8">お客様にとって、最も相談しやすい物流パートナーへ。</p>
-                  <div className="mt-6 text-right"><p className="text-xs text-zinc-600">株式会社GAMI　専務取締役</p><p className="mt-1 text-xl font-bold">小寺（Mayu Kotera）</p></div>
+                  <div className="mt-6 text-right"><p className="text-xs text-zinc-600">株式会社GAMI　専務取締役</p><p className="mt-1 text-xl font-bold">Mayu Kotera</p></div>
                   </div>
                 </div>
                 <details className="group border-t border-black/10 p-5 sm:p-8">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">小寺専務のメッセージを読む<span aria-hidden="true" className="text-2xl text-amber-700 group-open:hidden">＋</span><span aria-hidden="true" className="hidden text-2xl text-amber-700 group-open:inline">−</span></summary>
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold [&::-webkit-details-marker]:hidden">Mayu Koteraのメッセージを読む<span aria-hidden="true" className="text-2xl text-amber-700 group-open:hidden">＋</span><span aria-hidden="true" className="hidden text-2xl text-amber-700 group-open:inline">−</span></summary>
                   <div className="mt-6 space-y-4 text-sm leading-8 text-zinc-700 sm:text-base">
                     <h4 className="text-xl font-bold text-zinc-950">まずは、一つのご相談から。</h4>
                     <p>「こんな小さな仕事でもお願いできるのかな？」<br />「急な依頼だけど、対応してもらえるかな？」<br />「今の物流コストは適正なのかな？」</p>
