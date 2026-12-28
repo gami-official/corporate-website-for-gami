@@ -82,7 +82,7 @@ const homeFaq = [
   {q: "少量の商品でも依頼できますか？", a: "はい。段ボール数箱からでもご相談ください。物流作業・発送に伴う保管は1坪からご相談いただけます。"},
   {q: "1回限りのスポット依頼でも大丈夫ですか？", a: "はい。一回きりの発送や内職・検品だけのご依頼も歓迎します。継続契約は必要ありません。"},
   {q: "内職や検品だけでも依頼できますか？", a: "はい。保管や発送を伴わない作業だけのご依頼も歓迎します。"},
-  {q: "オンラインで相談できますか？", a: "はい。無料のオンライン相談をご予約いただけます。予約ページからご都合のよい日時を選び、Google Meetでお気軽にご相談ください。"},
+  {q: "オンラインで相談できますか？", a: "はい。無料のオンライン相談をご予約いただけます。予約ページからご都合のよい日時を選び、Google MeetでMayu Koteraにご相談ください。"},
   {q: "急ぎの案件はいつから作業できますか？", a: "商品の入荷状況や作業内容、空き状況に応じて、最短当日から作業開始できます。"},
   {q: "他社の見積りと比較できますか？", a: "はい。共有可能な見積書・請求書・単価表、または現在の単価をお知らせください。数量・作業範囲・運賃等の条件を確認し、速やかに比較・ご提案します。機密情報や個人情報は伏せていただいて構いません。"},
   {q: "比較見積りだけでも大丈夫ですか？", a: "もちろんです。契約や委託先の変更を前提とする必要はありません。見積書がなくても現在の単価が分かればご相談いただけます。資料はフォーム送信後にメールでお送りいただけます。"},
@@ -145,39 +145,6 @@ export default function HomePage() {
         </section>
 
         <MetricsBar />
-
-        <section id="online-consultation" aria-labelledby="online-consultation-heading" className="scroll-mt-24 bg-[#fbfaf7] py-8 sm:py-12">
-          <div className={container}>
-            <div className="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm">
-              <div className="grid gap-6 p-5 sm:p-8 md:grid-cols-[220px_minmax(0,1fr)] md:items-center md:gap-10">
-                <div className="flex items-center gap-4 md:flex-col md:text-center">
-                  <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当のMayu Kotera" width={1024} height={1536} decoding="async" className="h-28 w-28 shrink-0 rounded-2xl bg-[#fbfaf7] object-contain sm:h-36 sm:w-36 md:h-48 md:w-48" />
-                  <div>
-                    <p className="text-xs font-bold text-amber-800">オンライン相談担当</p>
-                    <p className="mt-1 text-2xl font-bold text-zinc-950">Mayu Kotera</p>
-                  </div>
-                </div>
-                <div className="min-w-0">
-                  <p className={label}>ONLINE CONSULTATION</p>
-                  <h2 id="online-consultation-heading" className={heading}>メールを待たずに、<span className="block text-amber-700">その場で相談予約。</span></h2>
-                  <p className="mt-3 text-sm leading-7 text-zinc-700 sm:text-base">内職・検品・流通加工・発送代行など、どんな小さなご相談も歓迎します。数量や納期が決まっていなくても大丈夫です。まずはお気軽にご相談ください。</p>
-                  <ul className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-zinc-800 sm:text-sm">
-                    {["相談無料", "約30分", "Google Meet", "契約不要"].map((item) => (
-                      <li key={item} className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-2">{item}</li>
-                    ))}
-                  </ul>
-                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${button} mt-5 w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:w-auto sm:px-8`}>空いている日時を選ぶ ↗</a>
-                  <p className="mt-2 text-xs leading-6 text-zinc-600">Google カレンダーの予約ページが開きます。ご希望の日時を選択し、予約を確定してください。</p>
-                  <div className="mt-4 border-t border-zinc-200 pt-4">
-                    <p className="font-bold text-zinc-950">ご来社・倉庫見学も歓迎します。</p>
-                    <p className="mt-1 text-sm leading-7 text-zinc-700">大日駅から徒歩約5分。お車でお越しの際は、倉庫の目の前に駐車いただけます。</p>
-                    <a href="/company#contact-form" className="mt-1 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">ご来社・メールでのご相談はこちら →</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <section id="speed" className="scroll-mt-24 bg-zinc-950 py-7 text-white sm:py-10">
           <div className={container}>
@@ -503,6 +470,39 @@ export default function HomePage() {
             <p className="mt-5 font-bold">まずは、小さなご相談から。</p>
             <a href="/company#contact" className={`${button} mt-3 w-full sm:w-auto`}>無料相談・お見積り →</a>
             <p className="mt-3 text-xs leading-6 text-zinc-600">詳細が未定でもご相談いただけます。営業・勧誘目的のご連絡はご遠慮ください。</p>
+          </div>
+        </section>
+
+        <section id="online-consultation" aria-labelledby="online-consultation-heading" className="scroll-mt-24 bg-[#fbfaf7] py-8 sm:py-12">
+          <div className={container}>
+            <div className="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm">
+              <div className="grid gap-6 p-5 sm:p-8 md:grid-cols-[220px_minmax(0,1fr)] md:items-center md:gap-10">
+                <div className="flex items-center gap-4 md:flex-col md:text-center">
+                  <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当のMayu Kotera" width={1024} height={1536} decoding="async" className="h-28 w-28 shrink-0 rounded-2xl bg-[#fbfaf7] object-contain sm:h-36 sm:w-36 md:h-48 md:w-48" />
+                  <div>
+                    <p className="text-xs font-bold text-amber-800">オンライン相談担当</p>
+                    <p className="mt-1 text-2xl font-bold text-zinc-950">Mayu Kotera</p>
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <p className={label}>ONLINE CONSULTATION</p>
+                  <h2 id="online-consultation-heading" className={heading}>メールを待たずに、<span className="block text-amber-700">その場で相談予約。</span></h2>
+                  <p className="mt-3 text-sm leading-7 text-zinc-700 sm:text-base">内職・検品・流通加工・発送代行など、どんな小さなご相談も歓迎します。数量や納期が決まっていなくても大丈夫です。まずはお気軽にお聞かせください。</p>
+                  <ul className="mt-4 flex flex-wrap gap-2 text-xs font-bold text-zinc-800 sm:text-sm">
+                    {["相談無料", "約30分", "Google Meet", "契約不要"].map((item) => (
+                      <li key={item} className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-2">{item}</li>
+                    ))}
+                  </ul>
+                  <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className={`${button} mt-5 w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:w-auto sm:px-8`}>空いている日時を選ぶ ↗</a>
+                  <p className="mt-2 text-xs leading-6 text-zinc-600">Google カレンダーの予約ページが開きます。ご希望の日時を選択し、予約を確定してください。</p>
+                  <div className="mt-4 border-t border-zinc-200 pt-4">
+                    <p className="font-bold text-zinc-950">ご来社・倉庫見学も歓迎します。</p>
+                    <p className="mt-1 text-sm leading-7 text-zinc-700">大日駅から徒歩約5分。お車でお越しの際は、倉庫の目の前に駐車いただけます。</p>
+                    <a href="/company#contact-form" className="mt-1 inline-flex min-h-[44px] items-center text-sm font-bold text-amber-800 underline underline-offset-4">ご来社・メールでのご相談はこちら →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
