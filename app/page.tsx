@@ -151,7 +151,7 @@ export default function HomePage() {
             <div className="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm">
               <div className="grid gap-6 p-5 sm:p-8 md:grid-cols-[220px_minmax(0,1fr)] md:items-center md:gap-10">
                 <div className="flex items-center gap-4 md:flex-col md:text-center">
-                  <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当の小寺" width={1024} height={1536} decoding="async" className="h-28 w-28 shrink-0 rounded-2xl bg-[#fbfaf7] object-contain sm:h-36 sm:w-36 md:h-48 md:w-48" />
+                  <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当のMayu Kotera" width={1024} height={1536} decoding="async" className="h-28 w-28 shrink-0 rounded-2xl bg-[#fbfaf7] object-contain sm:h-36 sm:w-36 md:h-48 md:w-48" />
                   <div>
                     <p className="text-xs font-bold text-amber-800">オンライン相談担当</p>
                     <p className="mt-1 text-2xl font-bold text-zinc-950">小寺</p>
