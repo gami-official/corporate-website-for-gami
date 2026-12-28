@@ -154,7 +154,7 @@ export default function HomePage() {
                   <img src="/images/seo-team-mayu.webp" alt="オンライン相談担当のMayu Kotera" width={1024} height={1536} decoding="async" className="h-28 w-28 shrink-0 rounded-2xl bg-[#fbfaf7] object-contain sm:h-36 sm:w-36 md:h-48 md:w-48" />
                   <div>
                     <p className="text-xs font-bold text-amber-800">オンライン相談担当</p>
-                    <p className="mt-1 text-2xl font-bold text-zinc-950">小寺</p>
+                    <p className="mt-1 text-2xl font-bold text-zinc-950">Mayu Kotera</p>
                   </div>
                 </div>
                 <div className="min-w-0">
