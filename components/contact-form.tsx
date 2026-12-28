@@ -13,28 +13,37 @@ type Language = "ja" | "en"
 type ContactFormProps = { language?: Language }
 
 const inquiryTypes = [
+  { value: "シール貼り・セット組み・内職作業の相談", ja: "内職・流通加工・セット組み", en: "Labeling, kitting and assembly" },
+  { value: "検品・品質チェックの相談", ja: "商品検品・仕分け", en: "Inspection and quality checks" },
+  { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材", en: "Cosmetics and beauty product inspection / kitting" },
   { value: "スポット出荷・急ぎ案件の相談", ja: "一回きりの発送・単発作業・急ぎ案件", en: "One-time or urgent shipments" },
   { value: "小ロットの物流相談", ja: "小ロット・少量案件", en: "Small-volume projects" },
   { value: "物流・発送代行の相談", ja: "発送代行・EC物流", en: "Logistics and fulfillment" },
-  { value: "シール貼り・セット組み・内職作業の相談", ja: "内職・流通加工・セット組み", en: "Labeling, kitting and assembly" },
-  { value: "検品・品質チェックの相談", ja: "商品検品・仕分け", en: "Inspection and quality checks" },
-  { value: "依頼内容がまだ決まっていない", ja: "まだ何も決まっていない・まずは相談したい", en: "Requirements not yet finalized" },
-  { value: "専属窓口・専用物流オペレーションの相談", ja: "専属窓口・専用物流オペレーション（有料オプション）", en: "Dedicated logistics contact and tailored operations (paid option)" },
-  { value: "クリエイター・グッズ発送の相談", ja: "クリエイター・推し活グッズ・期間限定物流", en: "Creator merchandise and project-based fulfillment" },
+  { value: "倉庫保管・流通加工の相談", ja: "倉庫保管・在庫管理（保管のみも相談可）", en: "Warehousing and value-added services" },
   { value: "ギフト梱包・発送の相談", ja: "ギフト梱包・発送", en: "Gift packing and fulfillment" },
+  { value: "クリエイター・グッズ発送の相談", ja: "クリエイター・推し活グッズ・期間限定物流", en: "Creator merchandise and project-based fulfillment" },
   { value: "大量発送・封入・梱包の相談", ja: "大量発送・封入", en: "High-volume mailing, inserting and packing" },
+  { value: "365日対応・土日祝・年末年始の出荷相談", ja: "365日発送", en: "365-day fulfillment / weekend and New Year dispatch" },
+  { value: "ダンボール単体のお見積り", ja: "段ボールのお見積り", en: "Cardboard boxes only — request a quote" },
+  { value: "全国チャーター・輸送費のお見積り", ja: "輸送・チャーター便", en: "Nationwide charter transport / freight quote" },
+  { value: "商品写真撮影の相談", ja: "商品写真撮影（付帯業務）", en: "Product photography (add-on service)" },
   { value: "無料物流コスト・単価診断", ja: "無料物流コスト・単価診断（1項目から）", en: "Free logistics cost and unit-price review" },
   { value: "物流費・作業費の比較見積り", ja: "コスト・スピード・比較見積り", en: "Logistics cost comparison" },
-  { value: "倉庫保管・流通加工の相談", ja: "倉庫保管・在庫管理（保管のみも相談可）", en: "Warehousing and value-added services" },
-  { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材", en: "Cosmetics and beauty product inspection / kitting" },
   { value: "物流会社の切り替え相談", ja: "物流会社の切り替え", en: "Switching logistics providers" },
   { value: "物流会社からの作業外注の相談", ja: "物流会社からの作業外注", en: "Outsourcing for logistics providers" },
+  { value: "専属窓口・専用物流オペレーションの相談", ja: "専属窓口・専用物流オペレーション（有料オプション）", en: "Dedicated logistics contact and tailored operations (paid option)" },
   { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "日本国内物流・海外企業からのご相談", en: "Japan domestic fulfillment and inventory storage" },
-  { value: "365日対応・土日祝・年末年始の出荷相談", ja: "365日発送", en: "365-day fulfillment / weekend and New Year dispatch" },
-  { value: "全国チャーター・輸送費のお見積り", ja: "輸送・チャーター便", en: "Nationwide charter transport / freight quote" },
-  { value: "ダンボール単体のお見積り", ja: "段ボールのお見積り", en: "Cardboard boxes only — request a quote" },
-  { value: "商品写真撮影の相談", ja: "商品写真撮影（付帯業務）", en: "Product photography (add-on service)" },
+  { value: "依頼内容がまだ決まっていない", ja: "まだ何も決まっていない・まずは相談したい", en: "Requirements not yet finalized" },
   { value: "その他の物流相談", ja: "その他の物流相談", en: "Other logistics inquiries" },
+]
+
+const inquiryGroups = [
+  { ja: "内職・検品・流通加工", en: "Inspection and value-added services", items: inquiryTypes.slice(0, 3) },
+  { ja: "単発・小ロット案件", en: "One-time and small-volume projects", items: inquiryTypes.slice(3, 5) },
+  { ja: "発送・保管・物流サービス", en: "Fulfillment and warehousing", items: inquiryTypes.slice(5, 11) },
+  { ja: "梱包資材・輸送・付帯業務", en: "Packaging, transport and add-on services", items: inquiryTypes.slice(11, 14) },
+  { ja: "コスト削減・法人物流", en: "Cost review and business logistics", items: inquiryTypes.slice(14, 20) },
+  { ja: "その他・まずは相談", en: "Other and initial inquiries", items: inquiryTypes.slice(20, 22) },
 ]
 
 const cardboardFields = [
@@ -546,13 +555,14 @@ export function ContactForm({
                 {t.choose}
               </option>
 
-              {inquiryTypes.map((item) => (
-                <option
-                  key={item.value}
-                  value={item.value}
-                >
-                  {item[language]}
-                </option>
+              {inquiryGroups.map((group) => (
+                <optgroup key={group.ja} label={group[language]}>
+                  {group.items.map((item) => (
+                    <option key={item.value} value={item.value}>
+                      {item[language]}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>
