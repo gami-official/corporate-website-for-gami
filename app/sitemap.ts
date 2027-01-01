@@ -34,6 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
 
+    // リバースロジスティクス・返品・回収物流
+    {
+      url: `${baseUrl}/reverse-logistics`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+
     // ギフト発送・セット組み
     {
       url: `${baseUrl}/gift`,
