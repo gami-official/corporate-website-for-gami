@@ -16,6 +16,9 @@ const inquiryTypes = [
   { value: "シール貼り・セット組み・内職作業の相談", ja: "内職・流通加工・セット組み", en: "Labeling, kitting and assembly" },
   { value: "検品・品質チェックの相談", ja: "商品検品・仕分け", en: "Inspection and quality checks" },
   { value: "化粧品・美容商材の検品・セット組み", ja: "化粧品・美容商材", en: "Cosmetics and beauty product inspection / kitting" },
+  { value: "大量スポット検品・流通加工の相談", ja: "大量スポット検品・流通加工", en: "High-volume inspection and value-added projects" },
+  { value: "返品・回収物流の相談", ja: "返品・回収物流（リバースロジスティクス）", en: "Returns and reverse logistics" },
+  { value: "着払い運賃削減の相談", ja: "着払い物流・運賃削減（大阪倉庫宛て）", en: "Collect shipping cost review (Osaka warehouse)" },
   { value: "スポット出荷・急ぎ案件の相談", ja: "一回きりの発送・単発作業・急ぎ案件", en: "One-time or urgent shipments" },
   { value: "小ロットの物流相談", ja: "小ロット・少量案件", en: "Small-volume projects" },
   { value: "物流・発送代行の相談", ja: "発送代行・EC物流", en: "Logistics and fulfillment" },
@@ -33,17 +36,19 @@ const inquiryTypes = [
   { value: "物流会社からの作業外注の相談", ja: "物流会社からの作業外注", en: "Outsourcing for logistics providers" },
   { value: "専属窓口・専用物流オペレーションの相談", ja: "専属窓口・専用物流オペレーション（有料オプション）", en: "Dedicated logistics contact and tailored operations (paid option)" },
   { value: "国際物流・輸出入・日本国内物流拠点の相談", ja: "日本国内物流・海外企業からのご相談", en: "Japan domestic fulfillment and inventory storage" },
+  { value: "その他作業の相談", ja: "その他作業の相談", en: "Other work inquiries" },
   { value: "依頼内容がまだ決まっていない", ja: "まだ何も決まっていない・まずは相談したい", en: "Requirements not yet finalized" },
   { value: "その他の物流相談", ja: "その他の物流相談", en: "Other logistics inquiries" },
 ]
 
 const inquiryGroups = [
-  { ja: "内職・検品・流通加工", en: "Inspection and value-added services", items: inquiryTypes.slice(0, 3) },
-  { ja: "単発・小ロット案件", en: "One-time and small-volume projects", items: inquiryTypes.slice(3, 5) },
-  { ja: "発送・保管・物流サービス", en: "Fulfillment and warehousing", items: inquiryTypes.slice(5, 11) },
-  { ja: "梱包資材・輸送・付帯業務", en: "Packaging, transport and add-on services", items: inquiryTypes.slice(11, 14) },
-  { ja: "コスト削減・法人物流", en: "Cost review and business logistics", items: inquiryTypes.slice(14, 20) },
-  { ja: "その他・まずは相談", en: "Other and initial inquiries", items: inquiryTypes.slice(20, 22) },
+  { ja: "内職・検品・流通加工", en: "Inspection and value-added services", items: inquiryTypes.slice(0, 4) },
+  { ja: "返品・回収・着払い物流", en: "Reverse and collect shipping logistics", items: inquiryTypes.slice(4, 6) },
+  { ja: "単発・小ロット案件", en: "One-time and small-volume projects", items: inquiryTypes.slice(6, 8) },
+  { ja: "発送・保管・物流サービス", en: "Fulfillment and warehousing", items: inquiryTypes.slice(8, 14) },
+  { ja: "梱包資材・輸送・付帯業務", en: "Packaging, transport and add-on services", items: inquiryTypes.slice(14, 17) },
+  { ja: "コスト削減・法人物流", en: "Cost review and business logistics", items: inquiryTypes.slice(17, 23) },
+  { ja: "その他・まずは相談", en: "Other and initial inquiries", items: inquiryTypes.slice(23, 26) },
 ]
 
 const cardboardFields = [
@@ -280,6 +285,12 @@ export function ContactForm({
       creator: "クリエイター・グッズ発送の相談",
       dedicated: "専属窓口・専用物流オペレーションの相談",
       inspection: "検品・品質チェックの相談",
+      "bulk-inspection": "大量スポット検品・流通加工の相談",
+      "reverse-logistics": "返品・回収物流の相談",
+      reverse: "返品・回収物流の相談",
+      "collect-logistics": "着払い運賃削減の相談",
+      collect: "着払い運賃削減の相談",
+      "other-work": "その他作業の相談",
       cost: "物流費・作業費の比較見積り",
       compare: "物流費・作業費の比較見積り",
       diagnosis: "無料物流コスト・単価診断",
@@ -442,6 +453,14 @@ export function ContactForm({
           {language === "ja" ? "一回きりの発送・単発作業・少量のご依頼も大歓迎です。数量・納期・予算が未定でも、必須項目だけで無料相談できます。個人の方は会社名欄に「個人」とご入力ください。見積りだけでも歓迎します。" : "One-time shipments, small orders and individual inquiries are welcome. If you have no business name, enter Individual. No commitment is required for a free quote. Submit using only the required fields."}
         </p>
 
+        {language === "ja" && (
+          <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-zinc-800">
+            <p className="font-bold">Mayu Koteraへの無料オンライン相談</p>
+            <p className="mt-1">まずはお気軽にお聞かせください。その他、どんな作業でもご相談ください。</p>
+            <a href="https://calendar.app.google/BVm74Xj9za6xe46VA" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-[44px] items-center rounded-full bg-amber-500 px-5 py-2 font-bold text-zinc-950 hover:bg-amber-400">30分のオンライン相談を予約する →</a>
+          </div>
+        )}
+
         <fieldset
           disabled={isSending}
           className="min-w-0 space-y-4"
@@ -567,6 +586,9 @@ export function ContactForm({
             </select>
           </div>
 
+          {language === "ja" && inquiryType === "着払い運賃削減の相談" && (
+            <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-7 text-zinc-800">運賃優遇はGAMI大阪自社倉庫宛て限定です。事前相談・指定配送条件があり、運賃は個別にお見積りします。</p>
+          )}
           {inquiryType === "専属窓口・専用物流オペレーションの相談" && (
             <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-7 text-zinc-800">{language === "ja" ? "専属窓口・専用オペレーションは有料オプションです。ご希望の業務範囲や体制、期間に合わせて個別にご提案します。ご相談・お見積りは無料です。" : "Dedicated support and tailored operations are paid options. Scope, staffing, duration and fees are agreed individually. Initial consultation and quotes are free."}</p>
           )}
