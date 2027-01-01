@@ -17,7 +17,7 @@ const section = "py-10 sm:py-16"
 const label = "text-xs font-bold tracking-widest text-amber-700"
 const heading = "mt-3 text-[clamp(1.4rem,5.5vw,2.4rem)] font-bold leading-[1.4] tracking-tight"
 const button = "inline-flex min-h-[48px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400"
-const contact = "/company#contact"
+const contact = "/company?inquiry=reverse-logistics#contact-form"
 const booking = "https://calendar.app.google/BVm74Xj9za6xe46VA"
 const services = [
   { title: "返品受付・受入管理", en: "RETURNS", body: "返品された商品の受入、数量確認、返品情報との照合をご相談いただけます。" },
