@@ -9,6 +9,7 @@ const japaneseNavLinks = [
   { href: "/logistics", label: "発送・EC物流" },
   { href: "/naishoku", label: "内職・検品" },
   { href: "/reverse-logistics", label: "返品・回収物流" },
+  { href: "/collect-logistics", label: "着払い物流" },
   { href: "/gift", label: "ギフト発送" },
   { href: "/creator", label: "グッズ物流" },
   { href: "/danbo", label: "梱包資材" },
