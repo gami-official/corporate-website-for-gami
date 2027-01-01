@@ -33,6 +33,8 @@ export function Header() {
     : japaneseNavLinks
   const contactHref = isInternational
     ? "/international/contact"
+    : pathname === "/reverse-logistics" ? "/company?inquiry=reverse-logistics#contact-form"
+    : pathname === "/collect-logistics" ? "/company?inquiry=collect-logistics#contact-form"
     : pathname === "/creator" ? "/company?inquiry=creator#contact" : "/company#contact"
   const contactLabel = isInternational
     ? "CONTACT US"
