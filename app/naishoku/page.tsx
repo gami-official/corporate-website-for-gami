@@ -3,8 +3,8 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { MetricsBar } from "@/components/metrics-bar"
 
-const pageTitle = "大阪・福岡の内職外注・検品代行・流通加工・セット組み｜株式会社GAMI"
-const pageDescription = "大阪府守口市の株式会社GAMI。大阪自社倉庫と福岡の協力会社との連携で、小ロットから大量スポット案件までご相談いただけます。内職外注・検品代行・袋詰め・シール貼り・セット組み・ギフト梱包に対応。作業のみ、スポット、継続、大量案件も全国からご相談いただけます。条件が整えば最短当日から作業開始。内職・検品・流通加工の単価1項目から無料診断。"
+const pageTitle = "大阪・神戸・福岡の内職外注・検品代行・流通加工・セット組み｜株式会社GAMI"
+const pageDescription = "大阪府守口市の株式会社GAMI。大阪自社倉庫と神戸・福岡の協力会社との連携で、小ロットから大量スポット案件までご相談いただけます。内職外注・検品代行・袋詰め・シール貼り・セット組み・ギフト梱包に対応。作業のみ、スポット、継続、大量案件も全国からご相談いただけます。条件が整えば最短当日から作業開始。内職・検品・流通加工の単価1項目から無料診断。"
 const image = "/images/gami-photo-inspection.webp"
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -38,9 +38,9 @@ const faqs = [
   ["検品や内職の単価1項目だけでも診断できますか？", "はい。現在の単価・数量・作業内容を分かる範囲でお知らせください。無料で見直しのポイントをご提案します。契約義務はありません。"],
   ["メーカーから直接納品できますか？", "はい。事前に入荷条件を確認したうえで、製造元から直接納品し、検品・加工・発送までご相談いただけます。長期保管契約は不要です。"],
   ["クリエイターの限定グッズやイベント商品も依頼できますか？", "はい。袋詰め・特典封入・セット組み・オリジナル梱包など、案件単位でご相談いただけます。"],
-  ["大量案件にも対応できますか？", "数万個以上の案件も作業内容・納期に応じ、大阪自社倉庫と福岡の協力会社との連携を含めて体制を検討します。"],
+  ["大量案件にも対応できますか？", "数万個以上の案件も作業内容・納期に応じ、大阪自社倉庫と神戸・福岡の協力会社との連携を含めて体制を検討します。"],
   ["物流会社からの作業外注も可能ですか？", "はい。人員不足や繁忙期の作業外注、既存委託先の切り替え相談も歓迎します。"],
-  ["大阪以外からも依頼できますか？", "はい。全国の企業様からご相談いただけます。大阪自社倉庫と福岡の協力会社との連携により、案件に応じた対応体制をご提案します。商品の搬入・納品方法は事前にご相談ください。"],
+  ["大阪以外からも依頼できますか？", "はい。全国の企業様からご相談いただけます。大阪自社倉庫と神戸・福岡の協力会社との連携により、案件に応じた対応体制をご提案します。商品の搬入・納品方法は事前にご相談ください。"],
   ["作業後に発送もお願いできますか？", "はい。保管・梱包・発送まで一括でご相談いただけます。"],
   ["化粧品のラベル貼りや検品も可能ですか？", "容器検品やセット組みなどをご相談いただけます。許可が必要な工程は同一倉庫内の協力会社の許可範囲を確認します。"],
 ]
@@ -72,7 +72,7 @@ export default function NaishokuPage() {
               <span className="block text-amber-400">内職・検品・流通加工</span>
               <span className="mt-3 block text-[0.65em]">小ロットから、大量案件まで。</span>
             </h1>
-            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">大阪・福岡で、段ボール数箱の検品から大量のセット組みまで。<br />一回きりの作業・発送も歓迎します。</p>
+            <p className="mt-5 text-sm leading-7 text-white/85 sm:text-base">大阪・神戸・福岡で、段ボール数箱の検品から大量のセット組みまで。<br />一回きりの作業・発送も歓迎します。</p>
             <a href={contactHref} className={`${button} mt-6 w-full sm:w-auto`}>まずは無料で相談する →</a>
           </div>
         </section>
@@ -98,12 +98,13 @@ export default function NaishokuPage() {
         </section>
         <section id="locations" className="scroll-mt-24 bg-[#f7f7f5] py-12 sm:py-16">
           <div className={container}>
-            <p className={label}>OSAKA &amp; FUKUOKA</p>
-            <h2 className={heading}>大阪・福岡で、柔軟な作業体制を。</h2>
+            <p className={label}>OSAKA / KOBE / FUKUOKA</p>
+            <h2 className={heading}>大阪・神戸・福岡で、柔軟な作業体制を。</h2>
             <p className="mt-4 text-sm leading-7 text-zinc-600">小ロットから大量スポット案件まで、数量・作業内容・納期に応じて対応体制をご提案します。</p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <article className="rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>OSAKA</p><h3 className="mt-2 text-xl font-bold">大阪自社倉庫</h3><p className="mt-3 text-sm leading-7 text-zinc-600">大阪府守口市の100坪の自社倉庫を拠点に、検品・流通加工・保管・発送をご相談いただけます。</p></article>
-              <article className="rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>FUKUOKA</p><h3 className="mt-2 text-xl font-bold">福岡の協力会社との連携</h3><p className="mt-3 text-sm leading-7 text-zinc-600">大量案件や短期集中作業など、案件の条件に応じて協力会社と連携し、対応体制を検討します。</p></article>
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              <article className="rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>OSAKA</p><h3 className="mt-2 text-xl font-bold">株式会社GAMI</h3><p className="mt-3 text-sm leading-7 text-zinc-600">大阪府守口市の100坪の自社倉庫を拠点に、検品・流通加工・保管・発送をご相談いただけます。</p></article>
+              <article className="rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>KOBE</p><h3 className="mt-2 text-xl font-bold">株式会社エスグロー</h3><p className="mt-3 text-sm leading-7 text-zinc-600">神戸の協力会社として、案件の条件に応じて協力会社と連携し、対応体制を検討します。</p></article>
+              <article className="rounded-xl border border-black/10 bg-white p-5 sm:p-6"><p className={label}>FUKUOKA</p><h3 className="mt-2 text-xl font-bold">株式会社マックスエクスプレス</h3><p className="mt-3 text-sm leading-7 text-zinc-600">福岡の協力会社として、案件の条件に応じて協力会社と連携し、対応体制を検討します。</p></article>
             </div>
             <p className="mt-4 text-xs leading-6 text-zinc-500">※対応場所・受入可否・納期は案件ごとに確認します。</p>
             <a href={contactHref} className={`${button} mt-5 w-full sm:w-auto`}>大量スポット案件も相談する →</a>
