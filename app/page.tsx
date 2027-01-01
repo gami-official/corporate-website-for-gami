@@ -190,6 +190,7 @@ export default function HomePage() {
                 { id: "inspection", number: "04", title: "内職・検品・流通加工", image: "gami-photo-inspection.webp", text: "検品・袋詰め・封入・シール貼り・タグ付け。保管や発送を伴わない作業だけのご依頼も歓迎します。", detail: "スポット・短期・継続案件に対応。", href: "/naishoku", quote: "naishoku", action: "作業費・納期を相談する" },
                 { id: "fulfillment", number: "02", title: "発送代行・EC物流", image: "gami-photo-shipping.webp", text: "日々のEC出荷から小型商品の大量発送まで。ピッキング・梱包・送り状作成をお任せください。", detail: "ネコポス・ゆうパケット・60〜100サイズを中心に対応。", href: "/logistics", quote: "logistics", action: "発送費を見積もる" },
                 { id: "reverse-logistics", number: "reverse", title: "返品・回収物流（リバースロジスティクス）", image: "gami-photo-inspection.webp", text: "戻る物流を、利益に変える。返品受付・回収・検品・再梱包・保管・再発送までサポートします。", detail: "小ロットから大量スポット案件までご相談ください。", href: "/reverse-logistics", quote: "reverse", action: "返品・回収物流を相談する" },
+                { id: "collect-logistics", number: "collect", title: "着払いロジスティクス", image: "gami-photo-shipping.webp", text: "着払いでも、元払い水準の運賃へ。GAMI大阪自社倉庫宛ての着払い運賃削減をご提案します。返品・商品回収から検品・再発送までご相談ください。", detail: "大阪自社倉庫宛て限定。事前相談・指定配送条件あり。運賃は個別見積り。", href: "/collect-logistics", quote: "collect", action: "着払い運賃を相談する" },
                 { id: "gifts", number: "09", title: "ギフト発送・セット組み", image: "gami-photo-gift.webp", text: "季節ギフト・記念品・ノベルティ・限定商品などの詰め合わせ、包装、個別発送。", detail: "仕様・資材・納期に合わせてご提案。", href: "/gift", quote: "gift", action: "ギフト梱包を相談する" },
               ].map(item => (
                 <article id={item.id} key={item.id} className="scroll-mt-24 overflow-hidden rounded-2xl border border-black/10 bg-[#fafaf9]">
@@ -201,7 +202,7 @@ export default function HomePage() {
                     <p className="mt-3 text-sm leading-7 text-zinc-700">{item.text}</p>
                     <p className="mt-2 text-xs leading-6 text-zinc-500">{item.detail}</p>
                     <a href={item.href} className="relative z-10 mt-3 inline-flex min-h-[44px] items-center rounded-full border border-amber-300 bg-white px-4 py-2 text-sm font-bold text-amber-800 hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-600" aria-label={`${item.title}の詳細を見る`}>サービス詳細 →</a>
-                    <a href={item.id === "reverse-logistics" ? "/company#contact" : `/company?inquiry=${item.quote}#contact`} className={`${button} mt-3 w-full`}>{item.action} →</a>
+                    <a href={(item.id === "reverse-logistics" || item.id === "collect-logistics") ? "/company#contact" : `/company?inquiry=${item.quote}#contact`} className={`${button} mt-3 w-full`}>{item.action} →</a>
                   </div>
                 </article>
               ))}
