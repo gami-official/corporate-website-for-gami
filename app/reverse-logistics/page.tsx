@@ -20,8 +20,8 @@ const button = "inline-flex min-h-[48px] items-center justify-center rounded-ful
 const contact = "/company?inquiry=reverse-logistics#contact-form"
 const booking = "https://calendar.app.google/BVm74Xj9za6xe46VA"
 const services = [
-  { title: "返品受付・受入管理", en: "RETURNS", body: "返品された商品の受入、数量確認、返品情報との照合をご相談いただけます。" },
-  { title: "商品回収", en: "COLLECTION", body: "店舗・販売先・キャンペーン終了後の商品など、指定拠点への集約方法をご提案します。" },
+  { title: "返品受付・受入管理", en: "RETURNS", body: "返品された商品の受入、数量確認、返品情報との照合をご相談いただけます。", image: "/images/gami-photo-returns-receiving.webp" },
+  { title: "商品回収", en: "COLLECTION", body: "店舗・販売先・キャンペーン終了後の商品など、指定拠点への集約方法をご提案します。", image: "/images/gami-photo-product-collection.webp" },
   { title: "検品・仕分け", en: "INSPECTION", body: "外観、数量、付属品など、事前に合意した基準に沿って確認・分類します。", image: "/images/gami-photo-inspection.webp" },
   { title: "再梱包・再商品化", en: "REPACKING", body: "再販売可能と判定された商品の袋詰め、ラベル貼り、再梱包などをご相談いただけます。", image: "/images/gami-photo-kitting.webp" },
   { title: "一時保管・在庫管理", en: "STORAGE", body: "判定待ちの商品や再発送予定の商品を、条件に応じて保管します。", image: "/images/gami-photo-storage.webp" },
@@ -68,7 +68,7 @@ export default function ReverseLogisticsPage() {
         </div></section>
         <section id="services" className={section}><div className={container}>
           <p className={label}>OUR SERVICES</p><h2 className={heading}>戻り物流の6つのサービス</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map(item => <article key={item.en} className="overflow-hidden rounded-xl border border-zinc-200 bg-white">{item.image && <img src={item.image} alt={`${item.title}のイメージ`} width={1280} height={720} loading="lazy" className="aspect-video w-full object-contain bg-zinc-100" />}<div className="p-5"><p className={label}>{item.en}</p><h3 className="mt-2 text-lg font-bold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-600">{item.body}</p></div></article>)}</div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map(item => <article key={item.en} className="overflow-hidden rounded-xl border border-zinc-200 bg-white">{item.image && <img src={item.image} alt={`${item.title}の参考イメージ（生成画像）`} width={1280} height={720} loading="lazy" className="aspect-video w-full object-contain bg-zinc-100" />}<div className="p-5"><p className={label}>{item.en}</p><h3 className="mt-2 text-lg font-bold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-600">{item.body}</p></div></article>)}</div>
         </div></section>
         <section className={`${section} bg-zinc-950 text-white`}><div className={container}>
           <p className="text-xs font-bold tracking-widest text-amber-400">SPEED &amp; FLEXIBILITY</p><h2 className={heading}>必要な作業だけでも、GAMIへ。</h2>
