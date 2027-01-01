@@ -6,7 +6,7 @@ import { UnitCostSimulator } from "@/components/unit-cost-simulator"
 import { LogisticsCostSimulator } from "@/components/logistics-cost-simulator"
 
 const pageTitle = "大阪の発送代行・EC物流・内職・検品｜株式会社GAMI"
-const pageDescription = "発送代行・EC物流、内職・検品・ギフト梱包。大阪府守口市の自社倉庫から全国へ。365日発送対応、海外企業の国内物流もご相談ください。"
+const pageDescription = "発送代行・EC物流、内職・検品・ギフト梱包。大阪府守口市の自社倉庫から全国へ。大阪・神戸・福岡の連携で小ロットから大量検品まで相談歓迎。365日発送対応、海外企業の国内物流もご相談ください。"
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },
@@ -187,7 +187,7 @@ export default function HomePage() {
             <h2 className={heading}>GAMIの物流サービス</h2>
             <div className="mt-7 grid gap-5 md:grid-cols-3">
               {[
-                { id: "inspection", number: "04", title: "内職・検品・流通加工", image: "gami-photo-inspection.webp", text: "検品・袋詰め・封入・シール貼り・タグ付け。保管や発送を伴わない作業だけのご依頼も歓迎します。", detail: "スポット・短期・継続案件に対応。", href: "/naishoku", quote: "naishoku", action: "作業費・納期を相談する" },
+                { id: "inspection", number: "04", title: "内職・検品・流通加工", image: "gami-photo-inspection.webp", text: "検品・袋詰め・封入・シール貼り・タグ付け。保管や発送を伴わない作業だけのご依頼も歓迎します。", detail: "大阪・神戸・福岡で対応。小ロットから大量スポット・継続案件まで相談歓迎。", href: "/naishoku", quote: "naishoku", action: "作業費・納期を相談する" },
                 { id: "fulfillment", number: "02", title: "発送代行・EC物流", image: "gami-photo-shipping.webp", text: "日々のEC出荷から小型商品の大量発送まで。ピッキング・梱包・送り状作成をお任せください。", detail: "ネコポス・ゆうパケット・60〜100サイズを中心に対応。", href: "/logistics", quote: "logistics", action: "発送費を見積もる" },
                 { id: "reverse-logistics", number: "reverse", title: "返品・回収物流（リバースロジスティクス）", image: "gami-photo-inspection.webp", text: "戻る物流を、利益に変える。返品受付・回収・検品・再梱包・保管・再発送までサポートします。", detail: "小ロットから大量スポット案件までご相談ください。", href: "/reverse-logistics", quote: "reverse", action: "返品・回収物流を相談する" },
                 { id: "collect-logistics", number: "collect", title: "着払いロジスティクス", image: "gami-photo-shipping.webp", text: "着払いでも、元払い水準の運賃へ。GAMI大阪自社倉庫宛ての着払い運賃削減をご提案します。返品・商品回収から検品・再発送までご相談ください。", detail: "大阪自社倉庫宛て限定。事前相談・指定配送条件あり。運賃は個別見積り。", href: "/collect-logistics", quote: "collect", action: "着払い運賃を相談する" },
@@ -206,6 +206,18 @@ export default function HomePage() {
                   </div>
                 </article>
               ))}
+            </div>
+            <div className="mt-7 rounded-2xl border border-amber-200 bg-[#fbfaf7] p-5 sm:p-8">
+              <p className={label}>INSPECTION &amp; VALUE-ADDED SERVICES</p>
+              <h3 className="mt-3 text-xl font-bold sm:text-2xl">小ロットから、大量スポット案件まで。</h3>
+              <p className="mt-3 text-sm leading-7 text-zinc-700">大阪の自社倉庫と神戸・福岡の協力会社との連携により、案件の規模や納期に応じた柔軟な作業体制をご提案します。</p>
+              <div className="mt-5 grid gap-3 md:grid-cols-3">
+                <div className="rounded-xl border border-black/10 bg-white p-4"><h4 className="text-xl font-bold">大阪</h4><p className="mt-2 text-sm text-zinc-700">株式会社GAMI（自社倉庫）</p></div>
+                <div className="rounded-xl border border-black/10 bg-white p-4"><h4 className="text-xl font-bold">神戸</h4><p className="mt-2 text-sm text-zinc-700">株式会社エスグロー（協力会社）</p></div>
+                <div className="rounded-xl border border-black/10 bg-white p-4"><h4 className="text-xl font-bold">福岡</h4><p className="mt-2 text-sm text-zinc-700">株式会社マックスエクスプレス（協力会社）</p></div>
+              </div>
+              <p className="mt-5 font-bold">その他、どんな作業でもご相談ください。</p>
+              <a href="/naishoku" className={`${button} mt-4`}>内職・検品・流通加工の詳細を見る →</a>
             </div>
             <div id="products" className="mt-7 scroll-mt-24 border-t border-black/10 pt-5">
               <h3 className="font-bold">主な取扱商品</h3>
