@@ -17,7 +17,7 @@ const section = "py-10 sm:py-16"
 const label = "text-xs font-bold tracking-widest text-amber-700"
 const heading = "mt-3 text-[clamp(1.4rem,5.5vw,2.4rem)] font-bold leading-[1.4] tracking-tight"
 const button = "inline-flex min-h-[48px] items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-center text-sm font-bold text-zinc-950 hover:bg-amber-400"
-const contact = "/company#contact"
+const contact = "/company?inquiry=collect-logistics#contact-form"
 const booking = "https://calendar.app.google/BVm74Xj9za6xe46VA"
 const services = [
   { title: "EC返品・交換", en: "RETURNS", body: "返品商品の送り先をGAMI大阪自社倉庫に集約する方法をご提案します。", image: "/images/gami-photo-inspection.webp" },
