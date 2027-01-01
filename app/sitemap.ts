@@ -41,6 +41,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
 
+    // 着払いロジスティクス
+    {
+      url: `${baseUrl}/collect-logistics`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+
     // ギフト発送・セット組み
     {
       url: `${baseUrl}/gift`,
