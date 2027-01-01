@@ -8,6 +8,7 @@ const japaneseNavLinks = [
   { href: "/", label: "トップ" },
   { href: "/logistics", label: "発送・EC物流" },
   { href: "/naishoku", label: "内職・検品" },
+  { href: "/reverse-logistics", label: "返品・回収物流" },
   { href: "/gift", label: "ギフト発送" },
   { href: "/creator", label: "グッズ物流" },
   { href: "/danbo", label: "梱包資材" },
@@ -113,7 +114,7 @@ export function Header() {
               ? "Main navigation"
               : "メインナビゲーション"
           }
-          className="hidden items-center gap-2 xl:flex 2xl:gap-3"
+          className="hidden flex-wrap justify-end items-center gap-x-2 gap-y-1 xl:flex 2xl:gap-x-3"
         >
           {navLinks.map((link) => {
             const active = isActive(link.href)
